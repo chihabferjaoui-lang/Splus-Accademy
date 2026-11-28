@@ -699,6 +699,92 @@
       padding-inline-start: 24px;
     }
 
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .testimonial-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .testimonial-stars {
+      color: #f59e0b;
+      font-size: 16px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .testimonial-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(17, 163, 165, 0.1);
+      color: #0e8688;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .testimonial-quote {
+      margin: 0;
+      padding-inline-start: 16px;
+      border-inline-start: 3px solid rgba(74, 60, 201, 0.25);
+      color: #3d435a;
+      font-size: 16px;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .testimonial-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary-2), var(--accent));
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .testimonial-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #090d2a;
+      line-height: 1.2;
+    }
+
+    .testimonial-role {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 3px;
+    }
+
     @media (max-width: 1100px) {
       .nav-links { display: none; }
       .hero-grid,
@@ -706,7 +792,8 @@
       .footer-grid,
       .teacher-lists,
       .program-grid,
-      .features-grid {
+      .features-grid,
+      .testimonials-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
@@ -716,6 +803,7 @@
       .about-grid,
       .program-grid,
       .features-grid,
+      .testimonials-grid,
       .booking-steps,
       .apply-steps,
       .teacher-lists,
@@ -926,6 +1014,108 @@
           </article>
         </div>
         <div class="section-note" data-i18n="why.note">A premium investment in your professional growth.</div>
+      </div>
+    </section>
+
+    <section id="testimonials" aria-labelledby="testimonialsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="testimonials.eyebrow">Student &amp; Alumni Stories</div>
+          <h2 id="testimonialsTitle" class="section-title" data-i18n="testimonials.title">Voices of Fluency</h2>
+          <p class="section-text" data-i18n="testimonials.text">Hear how S+ Academy learners transformed hesitation into confident, natural English across classrooms and global careers.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <figure class="card testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            </div>
+            <blockquote class="testimonial-quote" data-i18n="testimonials.t1.quote">Before joining S+ Academy, I hesitated whenever I had to speak in class. Through live Zoom sessions, I learned to lead group discussions and present my school projects fluently.</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">A</div>
+              <div>
+                <div class="testimonial-name" data-i18n="testimonials.t1.name">Aziz</div>
+                <div class="testimonial-role" data-i18n="testimonials.t1.role">Secondary School Student · Fluent English Speaker</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="card testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            </div>
+            <blockquote class="testimonial-quote" data-i18n="testimonials.t2.quote">Interactive coaching replaced silent rule memorization with real weekly conversations. Today I speak English naturally and with genuine confidence.</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">M</div>
+              <div>
+                <div class="testimonial-name" data-i18n="testimonials.t2.name">Mariam</div>
+                <div class="testimonial-role" data-i18n="testimonials.t2.role">Secondary School Student · Fluent English Speaker</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="card testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            </div>
+            <blockquote class="testimonial-quote" data-i18n="testimonials.t3.quote">Immediate instructor feedback on pronunciation and sentence structure helped me express my ideas clearly and naturally in English every day.</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">A</div>
+              <div>
+                <div class="testimonial-name" data-i18n="testimonials.t3.name">Asma</div>
+                <div class="testimonial-role" data-i18n="testimonials.t3.role">Secondary School Student · Fluent English Speaker</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="card testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            </div>
+            <blockquote class="testimonial-quote" data-i18n="testimonials.t4.quote">I used to understand written English well but struggled to speak. Now I participate fluently in school debates, oral exams, and everyday conversations.</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">N</div>
+              <div>
+                <div class="testimonial-name" data-i18n="testimonials.t4.name">Nathir</div>
+                <div class="testimonial-role" data-i18n="testimonials.t4.role">Secondary School Student · Fluent English Speaker</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="card testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            </div>
+            <blockquote class="testimonial-quote" data-i18n="testimonials.t5.quote">Within a few months, I went from short, nervous sentences to speaking smoothly and confidently in front of my entire secondary school class.</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">B</div>
+              <div>
+                <div class="testimonial-name" data-i18n="testimonials.t5.name">Balkiss</div>
+                <div class="testimonial-role" data-i18n="testimonials.t5.role">Secondary School Student · Fluent English Speaker</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="card testimonial-card">
+            <div class="testimonial-top">
+              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <span class="testimonial-badge" data-i18n="testimonials.proBadge">Business English</span>
+            </div>
+            <blockquote class="testimonial-quote" data-i18n="testimonials.t6.quote">The Business English program sharpened how I present machine learning findings and analytics insights to international stakeholders, with flexible Zoom scheduling around my data science work.</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">W</div>
+              <div>
+                <div class="testimonial-name" data-i18n="testimonials.t6.name">Walid</div>
+                <div class="testimonial-role" data-i18n="testimonials.t6.role">Data Scientist · Business English Graduate</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -1197,6 +1387,43 @@
           b2: { title: 'Instant level estimate', text: 'Get a final result from A1 to C2 as soon as you finish' },
           b3: { title: 'Professional screening', text: 'Useful for applicants, students, and placement decisions' },
           start: 'Start Level Test', submit: 'Submit Test', new: 'Load Another Quiz'
+        },
+        testimonials: {
+          eyebrow: 'Student & Alumni Stories',
+          title: 'Voices of Fluency',
+          text: 'Hear how S+ Academy learners transformed hesitation into confident, natural English across classrooms and global careers.',
+          fluentBadge: 'Fluent Speaker',
+          proBadge: 'Business English',
+          t1: {
+            name: 'Aziz',
+            role: 'Secondary School Student · Fluent English Speaker',
+            quote: 'Before joining S+ Academy, I hesitated whenever I had to speak in class. Through live Zoom sessions, I learned to lead group discussions and present my school projects fluently.'
+          },
+          t2: {
+            name: 'Mariam',
+            role: 'Secondary School Student · Fluent English Speaker',
+            quote: 'Interactive coaching replaced silent rule memorization with real weekly conversations. Today I speak English naturally and with genuine confidence.'
+          },
+          t3: {
+            name: 'Asma',
+            role: 'Secondary School Student · Fluent English Speaker',
+            quote: 'Immediate instructor feedback on pronunciation and sentence structure helped me express my ideas clearly and naturally in English every day.'
+          },
+          t4: {
+            name: 'Nathir',
+            role: 'Secondary School Student · Fluent English Speaker',
+            quote: 'I used to understand written English well but struggled to speak. Now I participate fluently in school debates, oral exams, and everyday conversations.'
+          },
+          t5: {
+            name: 'Balkiss',
+            role: 'Secondary School Student · Fluent English Speaker',
+            quote: 'Within a few months, I went from short, nervous sentences to speaking smoothly and confidently in front of my entire secondary school class.'
+          },
+          t6: {
+            name: 'Walid',
+            role: 'Data Scientist · Business English Graduate',
+            quote: 'The Business English program sharpened how I present machine learning findings and analytics insights to international stakeholders, with flexible Zoom scheduling around my data science work.'
+          }
         }
       },
       fr: {
@@ -1258,6 +1485,43 @@
           b2: { title: 'Résultat instantané', text: 'Recevez immédiatement votre estimation de niveau de A1 à C2' },
           b3: { title: 'Évaluation professionnelle', text: 'Utile pour les candidats, les étudiants et le placement' },
           start: 'Commencer le test', submit: 'Soumettre le test', new: 'Charger un autre quiz'
+        },
+        testimonials: {
+          eyebrow: 'Témoignages d’élèves et diplômés',
+          title: 'La voix de la maîtrise',
+          text: 'Découvrez comment les apprenants de S+ Academy ont transformé leur hésitation en un anglais fluide et naturel, en classe comme dans leur carrière internationale.',
+          fluentBadge: 'Expression fluide',
+          proBadge: 'Anglais des affaires',
+          t1: {
+            name: 'Aziz',
+            role: 'Lycéen · Anglais courant',
+            quote: 'Avant de rejoindre S+ Academy, j’hésitais dès qu’il fallait parler en classe. Grâce aux séances en direct sur Zoom, j’ai appris à animer des discussions de groupe et à présenter mes projets scolaires avec aisance.'
+          },
+          t2: {
+            name: 'Mariam',
+            role: 'Lycéenne · Anglais courant',
+            quote: 'L’accompagnement interactif a remplacé la mémorisation passive de règles par de vraies conversations hebdomadaires. Aujourd’hui, je parle anglais naturellement et avec une réelle assurance.'
+          },
+          t3: {
+            name: 'Asma',
+            role: 'Lycéenne · Anglais courant',
+            quote: 'Les retours immédiats des professeurs sur la prononciation et la structure des phrases m’ont aidée à exprimer mes idées clairement et naturellement au quotidien.'
+          },
+          t4: {
+            name: 'Nathir',
+            role: 'Lycéen · Anglais courant',
+            quote: 'Je comprenais bien l’anglais écrit, mais j’avais du mal à parler. Désormais, je participe avec fluidité aux débats scolaires, aux examens oraux et aux échanges de tous les jours.'
+          },
+          t5: {
+            name: 'Balkiss',
+            role: 'Lycéenne · Anglais courant',
+            quote: 'En quelques mois, je suis passée de courtes phrases hésitantes à une prise de parole fluide et assurée devant toute ma classe de lycée.'
+          },
+          t6: {
+            name: 'Walid',
+            role: 'Data Scientist · Diplômé en Anglais des affaires',
+            quote: 'Le programme d’anglais des affaires a affiné ma façon de présenter des résultats de machine learning et des analyses de données à des partenaires internationaux, avec des horaires Zoom flexibles adaptés à mon travail.'
+          }
         }
       },
       es: {
@@ -1319,6 +1583,43 @@
           b2: { title: 'Resultado inmediato', text: 'Recibe tu estimación final de A1 a C2 al terminar' },
           b3: { title: 'Evaluación profesional', text: 'Útil para postulantes, estudiantes y decisiones de nivelación' },
           start: 'Comenzar prueba', submit: 'Enviar prueba', new: 'Cargar otro cuestionario'
+        },
+        testimonials: {
+          eyebrow: 'Historias de estudiantes y egresados',
+          title: 'Voces de fluidez',
+          text: 'Descubre cómo los estudiantes de S+ Academy transformaron sus dudas en un inglés fluido y natural tanto en el aula como en carreras internacionales.',
+          fluentBadge: 'Hablante fluido',
+          proBadge: 'Inglés de negocios',
+          t1: {
+            name: 'Aziz',
+            role: 'Estudiante de secundaria · Inglés fluido',
+            quote: 'Antes de unirme a S+ Academy, dudaba cada vez que tenía que hablar en clase. Con las sesiones en vivo por Zoom, aprendí a liderar debates en grupo y presentar mis proyectos escolares con fluidez.'
+          },
+          t2: {
+            name: 'Mariam',
+            role: 'Estudiante de secundaria · Inglés fluido',
+            quote: 'El acompañamiento interactivo reemplazó memorizar reglas en silencio por conversaciones reales cada semana. Hoy hablo inglés con naturalidad y verdadera confianza.'
+          },
+          t3: {
+            name: 'Asma',
+            role: 'Estudiante de secundaria · Inglés fluido',
+            quote: 'Las correcciones inmediatas del profesor sobre pronunciación y estructura me ayudaron a expresar mis ideas en inglés con claridad y naturalidad cada día.'
+          },
+          t4: {
+            name: 'Nathir',
+            role: 'Estudiante de secundaria · Inglés fluido',
+            quote: 'Antes entendía bien el inglés escrito pero me costaba hablarlo. Ahora participo con soltura en debates escolares, exámenes orales y conversaciones cotidianas.'
+          },
+          t5: {
+            name: 'Balkiss',
+            role: 'Estudiante de secundaria · Inglés fluido',
+            quote: 'En pocos meses pasé de decir frases cortas con nervios a hablar con fluidez y seguridad frente a toda mi clase de secundaria.'
+          },
+          t6: {
+            name: 'Walid',
+            role: 'Científico de datos · Graduado en Inglés de negocios',
+            quote: 'El programa de Inglés de negocios perfeccionó cómo presento hallazgos de machine learning e insights analíticos a clientes internacionales, con horarios flexibles por Zoom adaptados a mi trabajo.'
+          }
         }
       },
       pt: {
@@ -1380,6 +1681,43 @@
           b2: { title: 'Resultado imediato', text: 'Receba sua estimativa final de A1 a C2 ao terminar' },
           b3: { title: 'Triagem profissional', text: 'Útil para candidatos, alunos e decisões de nivelamento' },
           start: 'Começar teste', submit: 'Enviar teste', new: 'Carregar outro quiz'
+        },
+        testimonials: {
+          eyebrow: 'Histórias de alunos e ex-alunos',
+          title: 'Vozes de fluência',
+          text: 'Veja como os alunos da S+ Academy transformaram a hesitação em um inglês natural e fluente nas salas de aula e em carreiras globais.',
+          fluentBadge: 'Falante fluente',
+          proBadge: 'Inglês para negócios',
+          t1: {
+            name: 'Aziz',
+            role: 'Estudante do ensino médio · Inglês fluente',
+            quote: 'Antes de entrar na S+ Academy, eu hesitava sempre que precisava falar na aula. Com as sessões ao vivo pelo Zoom, aprendi a conduzir discussões em grupo e apresentar meus projetos escolares com fluência.'
+          },
+          t2: {
+            name: 'Mariam',
+            role: 'Estudante do ensino médio · Inglês fluente',
+            quote: 'A orientação interativa substituiu a memorização silenciosa de regras por conversas reais toda semana. Hoje falo inglês naturalmente e com confiança genuína.'
+          },
+          t3: {
+            name: 'Asma',
+            role: 'Estudante do ensino médio · Inglês fluente',
+            quote: 'O retorno imediato do professor sobre pronúncia e estrutura das frases me ajudou a expressar minhas ideias em inglês com clareza e naturalidade no dia a dia.'
+          },
+          t4: {
+            name: 'Nathir',
+            role: 'Estudante do ensino médio · Inglês fluente',
+            quote: 'Eu entendia bem o inglês escrito, mas tinha dificuldade para falar. Agora participo com fluência de debates escolares, provas orais e conversas do cotidiano.'
+          },
+          t5: {
+            name: 'Balkiss',
+            role: 'Estudante do ensino médio · Inglês fluente',
+            quote: 'Em poucos meses, passei de frases curtas e nervosas para falar com tranquilidade e confiança diante de toda a minha turma do ensino médio.'
+          },
+          t6: {
+            name: 'Walid',
+            role: 'Cientista de dados · Formado em Inglês para negócios',
+            quote: 'O programa de Inglês para negócios aprimorou a forma como apresento resultados de machine learning e análises para stakeholders internacionais, com horários flexíveis no Zoom compatíveis com meu trabalho.'
+          }
         }
       },
       zh: {
@@ -1441,40 +1779,77 @@
           b2: { title: '即时等级结果', text: '完成后立即获得从 A1 到 C2 的结果' },
           b3: { title: '专业筛选工具', text: '适用于申请者、学生和分班判断' },
           start: '开始测试', submit: '提交测试', new: '加载另一套试题'
+        },
+        testimonials: {
+          eyebrow: '学员与毕业生故事',
+          title: '流利表达的声音',
+          text: '了解 S+ Academy 学员如何在课堂与国际职场中克服犹豫，自信自然地用英语交流。',
+          fluentBadge: '流利表达者',
+          proBadge: '商务英语',
+          t1: {
+            name: 'Aziz',
+            role: '中学生 · 流利英语表达者',
+            quote: '加入 S+ Academy 之前，我在课堂上每次开口都会犹豫。通过 Zoom 直播课程，我学会了主导小组讨论并流利展示学校项目。'
+          },
+          t2: {
+            name: 'Mariam',
+            role: '中学生 · 流利英语表达者',
+            quote: '互动式指导用每周真实的英语对话取代了死记硬背语法规则。如今我能自然且充满自信地用英语交流。'
+          },
+          t3: {
+            name: 'Asma',
+            role: '中学生 · 流利英语表达者',
+            quote: '导师对发音和句型的即时反馈，帮助我每天都能用英语清晰自然地表达自己的想法。'
+          },
+          t4: {
+            name: 'Nathir',
+            role: '中学生 · 流利英语表达者',
+            quote: '我过去能看懂英文读写，却很难开口说。现在我能在校园辩论、口语考试和日常对话中流利表达。'
+          },
+          t5: {
+            name: 'Balkiss',
+            role: '中学生 · 流利英语表达者',
+            quote: '短短几个月内，我从紧张地讲出零星短句，进步到能够在全班同学面前从容流利地用英语发言。'
+          },
+          t6: {
+            name: 'Walid',
+            role: '数据科学家 · 商务英语毕业生',
+            quote: '商务英语课程大幅提升了我向国际合作方展示机器学习成果与数据分析洞察的能力，灵活的 Zoom 排课也完美契合我的数据科学工作。'
+          }
         }
       },
       ar: {
         brandName: 'أكاديمية +S',
         nav: { home: 'الرئيسية', about: 'من نحن', programs: 'البرامج', blog: 'المدونة', book: 'احجز درسًا', apply: 'التقديم', studentLogin: 'تسجيل دخول الطالب', adminLogin: 'تسجيل دخول المسؤول', payments: 'المدفوعات', test: 'اختبر مستواك' },
-        hero: { eyebrow: 'أكاديمية إنجليزية راقية عبر الإنترنت', title: 'أتقن اللغة الإنجليزية بثقة وإتقان', text: 'أكاديمية إنجليزية راقية عبر الإنترنت للطلاب الطموحين والمهنيين الذين يسعون إلى الطلاقة والثقة والتقدم المهني.', subtext: 'جميع برامجنا تُقدَّم مباشرة عبر Zoom، بما يضمن تعليمًا منظمًا وتفاعليًا واحترافيًا من أي مكان.', ctaPrimary: 'سجل الآن', ctaSecondary: 'استكشف البرامج' },
-        about: { eyebrow: 'عن أكاديميتنا', title: 'عن أكاديمية +S', text: 'نحن لا نعلّم الكلمات فحسب، بل نعيد صياغة علاقتك باللغة. نؤمن أن الطلاقة ليست رفاهًا، بل ضرورة، وأن الثقة تُكتسب بالتدريب والممارسة.', b1: 'أكاديمية إنجليزية تركّز على النتائج', b2: 'مصممة للطلاب الطموحين والمهنيين', b3: 'تركيز على الطلاقة والثقة والتقدم الوظيفي', b4: 'جلسات مباشرة منظمة وتفاعلية عبر Zoom', highlight: 'تُضاهي أرقى الأكاديميات الدولية لتعليم اللغات عبر الإنترنت.' },
+        hero: { eyebrow: 'أكاديمية راقية لتعليم اللغة الإنجليزية عبر الإنترنت', title: 'أتقن اللغة الإنجليزية بثقة وتمكّن', text: 'أكاديمية متخصصة في تعليم اللغة الإنجليزية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتطور المهني.', subtext: 'تُقدَّم جميع برامجنا في حصص مباشرة عبر Zoom، مما يضمن تعلّمًا منظمًا وتفاعليًا واحترافيًا من أي مكان.', ctaPrimary: 'سجّل الآن', ctaSecondary: 'استكشف البرامج' },
+        about: { eyebrow: 'عن أكاديميتنا', title: 'عن أكاديمية +S', text: 'نحن لا نعلّم الكلمات فحسب، بل نعيد صياغة علاقتك باللغة. نؤمن بأن الطلاقة ليست رفاهيةً، بل ضرورة، وأن الثقة تُبنى بالتدريب والممارسة.', b1: 'أكاديمية لتعليم الإنجليزية تركّز على النتائج', b2: 'مصممة للطلاب الطموحين والمهنيين', b3: 'تركيز على الطلاقة والثقة والتقدم الوظيفي', b4: 'جلسات مباشرة منظمة وتفاعلية عبر Zoom', highlight: 'تُضاهي أرقى الأكاديميات الدولية لتعليم اللغات عبر الإنترنت.' },
         programs: {
-          eyebrow: 'البرامج المتميزة', title: 'برامجنا المتميزة', text: 'اختر البرنامج الذي ينسجم مع أهدافك وابدأ رحلتك التحولية لإتقان اللغة الإنجليزية.',
+          eyebrow: 'البرامج المتميزة', title: 'برامجنا المتميزة', text: 'اختر البرنامج الذي يناسب أهدافك وابدأ رحلة تحوّل حقيقية نحو إتقان اللغة الإنجليزية.',
           business: { title: 'الإنجليزية للأعمال', text: 'أتقن التواصل المهني باللغة الإنجليزية واصنع حضورًا مؤثرًا في البيئات الدولية.' },
           exam: { title: 'التحضير للاختبارات', text: 'تدريب موجّه لمساعدتك على التفوق في أهم اختبارات اللغة الإنجليزية باستراتيجيات فعّالة.' },
-          day: { title: 'الإنجليزية اليومية', text: 'طوّر طلاقتك وثقتك في الإنجليزية اليومية للتواصل الاجتماعي والمهني.' },
-          private: { title: 'التدريب الفردي', text: 'توجيه شخصي واحد لواحد وفق أهدافك الخاصة وسرعة تعلمك.' },
-          speaking: { title: 'دروس المحادثة', price: 'تواصل معنا لمعرفة السعر', text: 'تركيز خاص على تنمية مهارات التحدث الواثق والواضح باللغة الإنجليزية في بيئة جماعية.' }
+          day: { title: 'الإنجليزية اليومية', text: 'طوّر طلاقتك وثقتك في استخدام الإنجليزية يوميًا للتواصل الاجتماعي والمهني.' },
+          private: { title: 'التدريب الفردي', text: 'توجيه شخصي فردي مصمّم وفق أهدافك الخاصة ووتيرة تعلّمك.' },
+          speaking: { title: 'دروس المحادثة', price: 'تواصل معنا لمعرفة السعر', text: 'تطوير مهارات التحدث بثقة ووضوح باللغة الإنجليزية في بيئة جماعية تفاعلية.' }
         },
-        common: { liveZoom: 'مباشر عبر Zoom', enroll: 'سجل الآن', perMonth: 'شهريًا' },
+        common: { liveZoom: 'مباشر عبر Zoom', enroll: 'سجّل الآن', perMonth: 'شهريًا' },
         why: {
-          eyebrow: 'تميزنا', title: 'لماذا تختار أكاديمية +S؟', text: 'لأننا نزاوج بين صرامة المعايير ودفء التوجيه الشخصي لنمنحك علمًا راسخًا وصوتًا حاضرًا وخطوة أكثر ثقة في دربك المهني.',
-          f1: { title: 'تدريب على التواصل المهني الرفيع', text: 'معايير دولية مصممة للمهنيين الطموحين الساعين إلى التقدم المهني.' },
-          f2: { title: 'جلسات Zoom مباشرة وتفاعلية', text: 'تعلم منظم في الوقت الفعلي مع تفاعل مباشر وملاحظات فورية من المدرس.' },
-          f3: { title: 'مسارات تعلم مخصصة', text: 'مناهج مصممة وفق أهدافك وسرعتك وأسلوبك في التعلم.' },
-          f4: { title: 'مواعيد مرنة', text: 'تعلّم وفق وقتك الخاص مع جداول قابلة للتكيف مع حياتك المهنية.' },
-          f5: { title: 'معايير تدريس دولية', text: 'مدرسون مدربون وفق معايير عالمية لضمان جودة تعليم عالية.' },
-          note: 'استثمار متميز في نموك المهني.'
+          eyebrow: 'ما يميزنا', title: 'لماذا تختار أكاديمية +S؟', text: 'نجمع بين صرامة المعايير الدولية ودفء التوجيه الشخصي لنمنحك أساسًا لغويًا راسخًا وحضورًا واثقًا في مسيرتك المهنية.',
+          f1: { title: 'تدريب على التواصل المهني الرفيع', text: 'معايير دولية مصممة للمهنيين الطموحين الساعين إلى الارتقاء الوظيفي.' },
+          f2: { title: 'جلسات Zoom مباشرة وتفاعلية', text: 'تعلّم مباشر ومنظّم مع تفاعل فوري وتوجيه مستمر من المدرّس.' },
+          f3: { title: 'مسارات تعلّم مخصصة', text: 'مناهج مصممة وفق أهدافك ووتيرتك وأسلوبك في التعلّم.' },
+          f4: { title: 'مواعيد مرنة', text: 'تعلّم وفق جدولك الخاص مع مواعيد مرنة تتكيف مع التزاماتك المهنية.' },
+          f5: { title: 'معايير تدريس دولية', text: 'مدرّسون مؤهلون وفق معايير عالمية لضمان أعلى جودة تعليمية.' },
+          note: 'استثمار قيّم في تطورك المهني.'
         },
         booking: {
-          eyebrow: 'جدولة تعلمك', title: 'احجز درسك', text: 'اختر برنامجك المفضل وتاريخك ووقتك. جميع الجلسات تقدم مباشرة عبر Zoom مع معلمين خبراء. ستتلقى التأكيد وإمكانية الوصول إلى Zoom خلال 24 ساعة.',
+          eyebrow: 'جدولة تعلّمك', title: 'احجز درسك', text: 'اختر برنامجك المفضل والتاريخ والوقت المناسبين لك. جميع الجلسات تُقدَّم مباشرة عبر Zoom مع مدرّسين خبراء، وستتلقى التأكيد ورابط الدخول إلى Zoom خلال 24 ساعة.',
           s1: { title: 'اختر البرنامج', text: 'اختر من بين برامجنا المتميزة' },
-          s2: { title: 'اختر الوقت', text: 'حدد التاريخ والوقت المناسبين لك' },
-          s3: { title: 'استلم التأكيد', text: 'احصل على ملف PDF مع رقم المرجع' },
+          s2: { title: 'اختر الوقت', text: 'حدّد التاريخ والوقت المناسبين لك' },
+          s3: { title: 'استلم التأكيد', text: 'احصل على ملف PDF يتضمن رقم المرجع' },
           chatTitle: 'احجز عبر واتساب', chatText: 'راسلنا عبر واتساب لحجز درسك في الإنجليزية. أخبرنا بالبرنامج والوقت المناسبين لك، وسيتواصل معك فريقنا.', chatBtn: 'احجز عبر واتساب'
         },
         apply: {
-          eyebrow: 'مستعد للتحول', title: 'قدّم طلبك واحجز مقعدك', text: 'المقاعد محدودة في كل مجموعة. قدّم طلبك الآن لتأمين مكانك. سيرسل لك فريقنا تفاصيل التأكيد ومعلومات الدخول إلى Zoom.',
+          eyebrow: 'مستعد للانطلاق', title: 'قدّم طلبك واحجز مقعدك', text: 'المقاعد محدودة في كل مجموعة. قدّم طلبك الآن لتأمين مكانك، وسيرسل لك فريقنا تفاصيل التأكيد وبيانات الدخول إلى Zoom.',
           s1: { title: 'اختر البرنامج', text: 'اختر المسار التعليمي المناسب لك' },
           s2: { title: 'شارك جدولك الزمني', text: 'أخبرنا بالأوقات التي تناسبك' },
           s3: { title: 'استلم التأكيد', text: 'احصل على وثيقة تأكيد التسجيل' },
@@ -1485,23 +1860,60 @@
           button: 'ابدأ التسجيل الآن'
         },
         teachers: {
-          eyebrow: 'فرصة مهنية', title: 'انضم إلى فريق التدريس لدينا', text: 'هل أنت مدرس لغة إنجليزية معتمد؟ نحن نبحث عن تربويين شغوفين للانضمام إلى أكاديمية +S وتقديم دورات مباشرة متميزة للمتعلمين حول العالم.',
-          boxTitle: 'هل أنت مدرس لغة إنجليزية معتمد؟', boxText: 'انضم إلى نخبة المدرسين في أكاديمية +S. نحن نوظف مدرسين معتمدين لديهم خبرة في التدريس عبر الإنترنت.',
-          needTitle: 'نبحث عن', need1: '✓ مدرسين لغة إنجليزية معتمدين', need2: '✓ خبرة مهنية في التدريس عبر الإنترنت', need3: '✓ شغف بنجاح الطلاب', need4: '✓ مرونة وموثوقية',
-          offerTitle: 'نقدّم', offer1: '✓ تعويضات تنافسية', offer2: '✓ جداول مرنة', offer3: '✓ تطوير مهني', offer4: '✓ قاعدة طلاب عالمية',
-          applyText: 'قدّم طلبك باستخدام مساعدنا التفاعلي وسنراجع مؤهلاتك خلال 24 ساعة.', button: 'قدّم للانضمام إلى فريقنا'
+          eyebrow: 'فرصة مهنية', title: 'انضم إلى فريق التدريس لدينا', text: 'هل أنت مدرّس لغة إنجليزية معتمد؟ نبحث عن معلمين شغوفين للانضمام إلى أكاديمية +S وتقديم دورات مباشرة متميزة للمتعلمين حول العالم.',
+          boxTitle: 'هل أنت مدرّس لغة إنجليزية معتمد؟', boxText: 'انضم إلى نخبة المدرّسين في أكاديمية +S. نوظّف مدرّسين معتمدين من ذوي الخبرة في التدريس عبر الإنترنت.',
+          needTitle: 'نبحث عن', need1: '✓ مدرّسي لغة إنجليزية معتمدين', need2: '✓ خبرة مهنية في التدريس عبر الإنترنت', need3: '✓ شغف بنجاح الطلاب', need4: '✓ مرونة والتزام وموثوقية',
+          offerTitle: 'نقدّم', offer1: '✓ رواتب ومزايا تنافسية', offer2: '✓ جداول عمل مرنة', offer3: '✓ فرص للتطوير المهني', offer4: '✓ قاعدة طلاب عالمية',
+          applyText: 'قدّم طلبك عبر مساعدنا التفاعلي وسنراجع مؤهلاتك خلال 24 ساعة.', button: 'قدّم للانضمام إلى فريقنا'
         },
         footer: {
-          about: 'أكاديمية إنجليزية راقية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتقدم الوظيفي.',
-          quick: 'روابط سريعة', contact: 'تواصل معنا', email: 'البريد الإلكتروني:', phone: 'الهاتف:', newsletter: 'النشرة البريدية', newsText: 'احصل على نصائح أسبوعية لإتقان الإنجليزية وآخر أخبار الأكاديمية.', emailPlaceholder: 'أدخل بريدك الإلكتروني', subscribe: 'اشترك', newsConsent: 'أوافق على تلقي تحديثات S+ Academy عبر البريد الإلكتروني.', newsSub: 'احصل على نصائح حصرية وتحديثات ومحتوى مفيد كل أسبوع.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', refund: 'سياسة الاسترجاع', cookies: 'سياسة ملفات تعريف الارتباط', copy: '© 2026 أكاديمية +S. جميع الحقوق محفوظة. مباشر عبر Zoom.'
+          about: 'أكاديمية راقية لتعليم اللغة الإنجليزية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتطور الوظيفي.',
+          quick: 'روابط سريعة', contact: 'تواصل معنا', email: 'البريد الإلكتروني:', phone: 'الهاتف:', newsletter: 'النشرة البريدية', newsText: 'احصل على نصائح أسبوعية لإتقان الإنجليزية وآخر أخبار الأكاديمية.', emailPlaceholder: 'أدخل بريدك الإلكتروني', subscribe: 'اشترك', newsConsent: 'أوافق على تلقي تحديثات أكاديمية +S عبر البريد الإلكتروني.', newsSub: 'احصل على نصائح حصرية وتحديثات ومحتوى مفيد كل أسبوع.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', refund: 'سياسة الاسترجاع', cookies: 'سياسة ملفات تعريف الارتباط', copy: '© 2026 أكاديمية +S. جميع الحقوق محفوظة. حصص مباشرة عبر Zoom.'
         },
         test: {
-          eyebrow: 'اختبار تحديد المستوى', title: 'اختبر مستواك في اللغة الإنجليزية', text: 'اخضع لواحد من 10 اختبارات قصيرة لتقدير مستواك من A1 إلى C2. في كل مرة يبدأ اختبار جديد يتم اختيار نموذج عشوائي وتظهر النتيجة النهائية فورًا.',
-          boxTitle: 'بنك من 10 اختبارات', boxText: 'يعتمد نظام تحديد المستوى لدينا على 10 نماذج عشوائية تشمل القواعد والمفردات والقراءة والاستخدام العملي للغة. اختر الإجابة الأفضل في كل سؤال، وفي النهاية ستحصل على تقدير لمستواك من A1 إلى C2.',
-          b1: { title: '10 نماذج عشوائية', text: 'قد يظهر لك اختبار مختلف في كل مرة' },
-          b2: { title: 'نتيجة فورية', text: 'احصل على تقييم نهائي من A1 إلى C2 فور الانتهاء' },
-          b3: { title: 'أداة فرز احترافية', text: 'مناسبة للمتقدمين والطلاب وقرارات التسكين' },
-          start: 'ابدأ الاختبار', submit: 'إرسال الاختبار', new: 'تحميل اختبار آخر'
+          eyebrow: 'اختبار تحديد المستوى', title: 'اختبر مستواك في اللغة الإنجليزية', text: 'أجب عن 25 سؤالًا بنظام الاختيار من متعدد، مختارة من بنك يضم 7,500 سؤال لكل مستوى من مستويات الإطار الأوروبي (CEFR)، واحصل على تقدير فوري لمستواك من A1 إلى C2.',
+          boxTitle: 'بنك يضم 7,500 سؤال لكل مستوى', boxText: 'يعتمد نظام تحديد المستوى لدينا على 7,500 سؤال لكل مستوى (CEFR) تغطي القواعد والمفردات والقراءة واللغة الوظيفية. يتكوّن كل نموذج من 25 سؤالًا بنظام الاختيار من متعدد، وفي النهاية تحصل على تقدير لمستواك من A1 إلى C2.',
+          b1: { title: '7,500 سؤال لكل مستوى', text: 'نموذج مختلف من 25 سؤالًا في كل مرة تبدأ فيها الاختبار' },
+          b2: { title: 'تقدير فوري للمستوى', text: 'احصل على نتيجتك النهائية من A1 إلى C2 فور الانتهاء' },
+          b3: { title: 'تقييم احترافي دقيق', text: 'أداة مثالية للمتقدمين والطلاب وتحديد المسار الدراسي المناسب' },
+          start: 'ابدأ الاختبار', submit: 'إرسال الإجابات', new: 'تحميل اختبار آخر'
+        },
+        testimonials: {
+          eyebrow: 'قصص طلابنا وخريجينا',
+          title: 'أصوات الطلاقة والنجاح',
+          text: 'اكتشف كيف حوّل متعلمو أكاديمية +S التردد إلى إنجليزية واثقة وطبيعية في الفصول الدراسية والمسارات المهنية العالمية.',
+          fluentBadge: 'متحدث بطلاقة',
+          proBadge: 'الإنجليزية للأعمال',
+          t1: {
+            name: 'عزيز',
+            role: 'طالب في المرحلة الثانوية · متحدث بطلاقة بالإنجليزية',
+            quote: 'قبل انضمامي إلى أكاديمية +S، كنت أتردد كلما اضطررت للتحدث في الفصل. ومن خلال جلسات Zoom المباشرة، تعلّمت قيادة النقاشات الجماعية وتقديم مشاريعي المدرسية بطلاقة.'
+          },
+          t2: {
+            name: 'مريم',
+            role: 'طالبة في المرحلة الثانوية · متحدثة بطلاقة بالإنجليزية',
+            quote: 'استبدل التوجيه التفاعلي حفظ القواعد الصامت بمحادثات أسبوعية حقيقية. واليوم أتحدث الإنجليزية بشكل طبيعي وبثقة حقيقية.'
+          },
+          t3: {
+            name: 'أسماء',
+            role: 'طالبة في المرحلة الثانوية · متحدثة بطلاقة بالإنجليزية',
+            quote: 'ساعدني التوجيه الفوري من المدرّس حول النطق وبناء الجمل على التعبير عن أفكاري بوضوح وسلاسة باللغة الإنجليزية كل يوم.'
+          },
+          t4: {
+            name: 'نذير',
+            role: 'طالب في المرحلة الثانوية · متحدث بطلاقة بالإنجليزية',
+            quote: 'كنت أفهم الإنجليزية المكتوبة جيدًا لكنني أجد صعوبة في التحدث. أما الآن فأشارك بطلاقة في المناظرات المدرسية والامتحانات الشفوية والمحادثات اليومية.'
+          },
+          t5: {
+            name: 'بلقيس',
+            role: 'طالبة في المرحلة الثانوية · متحدثة بطلاقة بالإنجليزية',
+            quote: 'خلال بضعة أشهر فقط، انتقلت من جمل قصيرة متوترة إلى التحدث بسلاسة وثقة أمام جميع زملائي في المدرسة الثانوية.'
+          },
+          t6: {
+            name: 'وليد',
+            role: 'عالم بيانات · خريج برنامج الإنجليزية للأعمال',
+            quote: 'صقل برنامج الإنجليزية للأعمال طريقتي في عرض نتائج تعلّم الآلة ورؤى تحليل البيانات أمام الشركاء الدوليين، مع مرونة كاملة في مواعيد Zoom تناسب عملي في علم البيانات.'
+          }
         }
       }
     };
