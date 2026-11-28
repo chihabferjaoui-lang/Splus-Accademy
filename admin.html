@@ -174,44 +174,75 @@
         <header class="admin-view-header">
           <div class="admin-view-titles">
             <h1>Genius · Lessons &amp; Course Designer</h1>
-            <p>Build individual lessons or design complete courses with exercises, then push them directly to learners.</p>
+            <p>Import faithful materials &amp; videos, design gamified courses, test in Interactive Mode, and dispatch to learners.</p>
           </div>
           <div class="admin-view-actions">
-            <button type="button" class="btn-admin-outline" id="btnGeniusNewCourse">+ New course</button>
-            <button type="button" class="btn-admin-primary" data-modal-open="new_lesson">Create lesson</button>
+            <button type="button" class="btn-admin-outline" id="btnLaunchInteractiveMode">▶ Launch Interactive Mode</button>
+            <button type="button" class="btn-admin-primary" data-modal-open="new_lesson">New Lesson / Import Material</button>
           </div>
         </header>
 
-        <div class="genius-subtabs" style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;">
-          <button type="button" class="btn-admin-primary genius-tab-btn active" data-genius-tab="lessons">Lessons</button>
-          <button type="button" class="btn-admin-outline genius-tab-btn" data-genius-tab="courses">Course Designer</button>
-          <button type="button" class="btn-admin-outline genius-tab-btn" data-genius-tab="dispatches">Sent to Learners</button>
+        <!-- 4-Card KPI Strip -->
+        <div class="genius-kpi-strip" id="geniusKpiStrip">
+          <div class="genius-kpi-card">
+            <div class="genius-kpi-label">Lessons in Library</div>
+            <div class="genius-kpi-value" id="kpiLessonsCount">0</div>
+            <div class="genius-kpi-sub" id="kpiLessonsSpan">CEFR A2–C1</div>
+          </div>
+          <div class="genius-kpi-card">
+            <div class="genius-kpi-label">Interactive Courses</div>
+            <div class="genius-kpi-value" id="kpiCoursesCount">0</div>
+            <div class="genius-kpi-sub" id="kpiCoursesSpan">0 modules · 0 activities</div>
+          </div>
+          <div class="genius-kpi-card">
+            <div class="genius-kpi-label">Built-in Activities</div>
+            <div class="genius-kpi-value" id="kpiActivitiesCount">0</div>
+            <div class="genius-kpi-sub" id="kpiActivitiesSpan">Across lessons &amp; courses</div>
+          </div>
+          <div class="genius-kpi-card">
+            <div class="genius-kpi-label">Sent to Learners</div>
+            <div class="genius-kpi-value" id="kpiDispatchesCount">0</div>
+            <div class="genius-kpi-sub" id="kpiDispatchesSpan">Dispatched lessons &amp; courses</div>
+          </div>
         </div>
 
-        <!-- GENIUS TAB 1: LESSONS -->
+        <!-- 4 Sub-Tabs with Live Count Badges -->
+        <div class="genius-subtabs">
+          <button type="button" class="btn-admin-primary genius-tab-btn active" data-genius-tab="lessons">
+            Lessons Library <span class="genius-tab-badge" id="badgeTabLessons">0</span>
+          </button>
+          <button type="button" class="btn-admin-outline genius-tab-btn" data-genius-tab="courses">
+            Course Designer <span class="genius-tab-badge" id="badgeTabCourses">0</span>
+          </button>
+          <button type="button" class="btn-admin-outline genius-tab-btn" data-genius-tab="player">
+            ▶ Interactive Player
+          </button>
+          <button type="button" class="btn-admin-outline genius-tab-btn" data-genius-tab="dispatches">
+            Sent to Learners <span class="genius-tab-badge" id="badgeTabDispatches">0</span>
+          </button>
+        </div>
+
+        <!-- GENIUS TAB 1: LESSONS LIBRARY -->
         <div data-genius-panel="lessons">
           <div class="grid-2col-65-35">
-            <!-- Lesson table -->
+            <!-- Left Column (65%): Filter Chips + Search + Card Grid -->
             <div class="admin-card">
-              <div class="admin-table-wrap">
-                <table class="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Lesson</th>
-                      <th>Level</th>
-                      <th>Program</th>
-                      <th>Duration</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody data-tbody="genius_lessons">
-                    <!-- Populated dynamically -->
-                  </tbody>
-                </table>
+              <div class="genius-library-toolbar">
+                <div class="genius-filter-chips" id="geniusLevelChips">
+                  <button type="button" class="genius-chip active" data-level-filter="ALL">All Levels</button>
+                  <button type="button" class="genius-chip" data-level-filter="A2">A2</button>
+                  <button type="button" class="genius-chip" data-level-filter="B1">B1</button>
+                  <button type="button" class="genius-chip" data-level-filter="B2">B2</button>
+                  <button type="button" class="genius-chip" data-level-filter="C1">C1</button>
+                </div>
+                <input type="search" id="geniusLessonSearch" class="admin-input genius-search-input" placeholder="Search lessons by title, program, or notes...">
+              </div>
+              <div class="genius-lessons-grid" id="geniusLessonsGrid">
+                <!-- Populated dynamically -->
               </div>
             </div>
 
-            <!-- Push to learner Card -->
+            <!-- Right Column (35%): Push to Learner Panel -->
             <div class="admin-card">
               <h2 class="admin-card-title">Push lesson to learner</h2>
               <div style="font-weight: 650; font-size: 13px; margin-bottom: 12px; color: var(--admin-muted);" id="geniusSelectedLessonTitle">
@@ -241,31 +272,67 @@
               </div>
 
               <div style="display: flex; flex-direction: column; gap: 10px;">
-                <button type="button" class="btn-admin-primary btn-full" id="btnPushLesson">Push lesson to learner</button>
-                <button type="button" class="btn-admin-danger btn-full" id="btnDeleteLesson">Delete selected lesson</button>
+                <button type="button" class="btn-admin-outline btn-full" id="btnPlaySelectedLesson">▶ Preview &amp; Play Lesson</button>
+                <button type="button" class="btn-admin-primary btn-full" id="btnPushLesson">Push Lesson to Learner</button>
+                <button type="button" class="btn-admin-danger btn-full" id="btnDeleteLesson">Delete Selected Lesson</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- GENIUS TAB 2: COURSE DESIGNER -->
+        <!-- GENIUS TAB 2: COURSE DESIGNER (GAMIFIED STUDIO) -->
         <div data-genius-panel="courses" hidden>
           <div class="grid-2col-35-65" style="display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:20px;align-items:start;">
-            <!-- Saved Courses List -->
-            <div class="admin-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-                <h2 class="admin-card-title" style="margin:0;">Courses</h2>
-                <button type="button" class="btn-xs btn-xs-primary" id="btnCourseCreateQuick">+ New</button>
+            <!-- Left Column: Saved Courses + Quick-Start Fun Templates -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div class="admin-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                  <h2 class="admin-card-title" style="margin:0;">Saved Courses</h2>
+                  <button type="button" class="btn-xs btn-xs-primary" id="btnCourseCreateQuick">+ Blank</button>
+                </div>
+                <div id="geniusCoursesList" style="display:flex;flex-direction:column;gap:10px;">
+                  <!-- Populated dynamically -->
+                </div>
               </div>
-              <div id="geniusCoursesList" style="display:flex;flex-direction:column;gap:10px;">
-                <!-- Populated dynamically -->
+
+              <div class="admin-card">
+                <h3 style="margin:0 0 10px;font-size:14px;font-weight:750;">Quick-Start Fun Templates</h3>
+                <div class="genius-templates-strip">
+                  <button type="button" class="genius-template-btn" data-template-id="tpl-speaking">
+                    <strong>🎤 Speaking Confidence Quest</strong>
+                    <span>B1–B2 · 3D flashcards, 45s timer, debate challenge</span>
+                  </button>
+                  <button type="button" class="genius-template-btn" data-template-id="tpl-grammar">
+                    <strong>🕹️ Grammar Arcade: Past &amp; Storytelling</strong>
+                    <span>A2–B1 · Word scrambles, blank tiles, quick quiz</span>
+                  </button>
+                  <button type="button" class="genius-template-btn" data-template-id="tpl-exec">
+                    <strong>💼 Executive Pitch &amp; Meetings</strong>
+                    <span>B2–C1 · Roleplay phrases, idioms, email sprint</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <!-- Course Studio Editor -->
+            <!-- Right Column: Course Studio Editor -->
             <div class="admin-card" id="geniusCourseEditorCard">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
-                <h2 class="admin-card-title" style="margin:0;">Course Studio</h2>
+              <!-- Live Gradient Course Banner Preview -->
+              <div class="genius-course-banner theme-indigo" id="geniusCourseBanner">
+                <div class="genius-banner-top">
+                  <div class="genius-theme-dots" aria-label="Course theme color">
+                    <button type="button" class="genius-theme-dot active" data-theme-color="indigo" style="background:#4338ca;" title="Indigo"></button>
+                    <button type="button" class="genius-theme-dot" data-theme-color="teal" style="background:#0d9488;" title="Teal"></button>
+                    <button type="button" class="genius-theme-dot" data-theme-color="amber" style="background:#d97706;" title="Amber"></button>
+                    <button type="button" class="genius-theme-dot" data-theme-color="rose" style="background:#e11d48;" title="Rose"></button>
+                  </div>
+                  <button type="button" class="genius-banner-play-btn" id="btnPlayCurrentCourse">▶ Play &amp; Test Course</button>
+                </div>
+                <div class="genius-banner-title" id="bannerCourseTitle">Course Studio</div>
+                <div class="genius-banner-meta" id="bannerCourseMeta">B1 · Business English · 0 modules · 0 activities</div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap;">
+                <h2 class="admin-card-title" style="margin:0;">Course Details</h2>
                 <div style="display:flex;gap:8px;">
                   <button type="button" class="btn-admin-primary" id="btnSaveCourse">Save Course</button>
                   <button type="button" class="btn-admin-danger" id="btnDeleteCourse">Delete Course</button>
@@ -300,15 +367,21 @@
                 <textarea id="courseDescInput" class="admin-input" rows="2" placeholder="Describe what the learner will achieve in this course..."></textarea>
               </div>
 
-              <!-- Course Lessons / Modules -->
+              <!-- Section 1: Course Modules & Storyline -->
               <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--admin-border);">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                  <h3 style="margin:0;font-size:15px;font-weight:700;">1. Course Lessons / Modules</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+                  <h3 style="margin:0;font-size:15px;font-weight:700;">1. Course Modules &amp; Storyline <span class="genius-xp-tag">+50 XP / module</span></h3>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <select id="courseInsertLibrarySelect" class="admin-select" style="min-width:190px;padding:6px 10px;font-size:12.5px;">
+                      <option value="">Insert from Library...</option>
+                    </select>
+                    <button type="button" class="btn-xs btn-xs-primary" id="btnInsertLibraryLesson">+ Insert Library Lesson</button>
+                  </div>
                 </div>
                 <div id="courseLessonsBuilderList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
                 <div style="display:grid;grid-template-columns:2fr 1fr 2fr auto;gap:8px;align-items:end;">
                   <div>
-                    <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Lesson Title</label>
+                    <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Module Title</label>
                     <input type="text" id="courseAddLessonTitle" class="admin-input" placeholder="e.g. Module 1: Formal Emails">
                   </div>
                   <div>
@@ -316,44 +389,47 @@
                     <input type="text" id="courseAddLessonDuration" class="admin-input" placeholder="45 min" value="45 min">
                   </div>
                   <div>
-                    <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Lesson Content / Notes</label>
+                    <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Teaching Notes</label>
                     <input type="text" id="courseAddLessonNotes" class="admin-input" placeholder="Key grammar, vocabulary, or link...">
                   </div>
-                  <button type="button" class="btn-admin-outline" id="btnAddLessonToCourse">+ Add Lesson</button>
+                  <button type="button" class="btn-admin-outline" id="btnAddLessonToCourse">+ Add Module</button>
                 </div>
               </div>
 
-              <!-- Course Exercises -->
+              <!-- Section 2: Interactive Activities & Challenges -->
               <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--admin-border);">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                  <h3 style="margin:0;font-size:15px;font-weight:700;">2. Course Exercises &amp; Practice</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+                  <h3 style="margin:0;font-size:15px;font-weight:700;">2. Interactive Activities &amp; Challenges</h3>
+                  <button type="button" class="btn-xs btn-xs-primary" id="btnFillFunExample">✨ Fill Fun Example</button>
                 </div>
                 <div id="courseExercisesBuilderList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
-                <div style="display:grid;grid-template-columns:1.2fr 2fr 1.5fr auto;gap:8px;align-items:end;">
+                <div style="display:grid;grid-template-columns:1.2fr 2fr 1.6fr auto;gap:8px;align-items:end;">
                   <div>
-                    <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Exercise Type</label>
+                    <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Activity Type</label>
                     <select id="courseAddExType" class="admin-select">
                       <option value="Multiple Choice">Multiple Choice</option>
                       <option value="Fill in the Blank">Fill in the Blank</option>
-                      <option value="Writing Prompt">Writing Prompt</option>
+                      <option value="Word Scramble">Word Scramble</option>
+                      <option value="Flashcard Flip">Flashcard Flip</option>
                       <option value="Speaking Task">Speaking Task</option>
+                      <option value="Writing Prompt">Writing Prompt</option>
                     </select>
                   </div>
                   <div>
                     <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Question / Prompt</label>
-                    <input type="text" id="courseAddExPrompt" class="admin-input" placeholder="e.g. Write a follow-up email to a client...">
+                    <input type="text" id="courseAddExPrompt" class="admin-input" placeholder="e.g. Which closing is best?">
                   </div>
                   <div>
                     <label style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Options / Answer Key</label>
-                    <input type="text" id="courseAddExAnswer" class="admin-input" placeholder="A) ... B) ... or Answer">
+                    <input type="text" id="courseAddExAnswer" class="admin-input" placeholder="A) ... B) ... -> Answer: A">
                   </div>
-                  <button type="button" class="btn-admin-outline" id="btnAddExToCourse">+ Add Exercise</button>
+                  <button type="button" class="btn-admin-outline" id="btnAddExToCourse">+ Add Activity</button>
                 </div>
               </div>
 
-              <!-- Send Whole Course to Learner -->
+              <!-- Section 3: Send Whole Course to Learner -->
               <div style="margin-top:20px;padding:16px;background:#f8fafc;border:1px solid var(--admin-border);border-radius:10px;">
-                <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">3. Send Entire Course to Learner</h3>
+                <h3 style="margin:0 0 10px 0;font-size:15px;font-weight:700;">3. Send Entire Interactive Course to Learner</h3>
                 <div style="display:grid;grid-template-columns:1.5fr 1fr auto;gap:10px;align-items:end;">
                   <div>
                     <label style="font-size:12px;color:var(--admin-muted);display:block;margin-bottom:4px;" for="courseSendStudentSelect">Select Learner (type or choose customer)</label>
@@ -363,14 +439,38 @@
                     <label style="font-size:12px;color:var(--admin-muted);display:block;margin-bottom:4px;" for="courseSendDueDate">Due / Start Date</label>
                     <input type="text" id="courseSendDueDate" class="admin-input" value="Fri 20 Nov">
                   </div>
-                  <button type="button" class="btn-admin-primary" id="btnSendWholeCourse">Send Whole Course</button>
+                  <button type="button" class="btn-admin-primary" id="btnSendWholeCourse">🚀 Send Whole Course</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- GENIUS TAB 3: SENT TO LEARNERS -->
+        <!-- GENIUS TAB 3: INTERACTIVE PLAYER (GAME MODE) -->
+        <div data-genius-panel="player" hidden>
+          <div class="admin-card genius-player-shell" id="geniusPlayerContainer">
+            <div class="genius-player-hud">
+              <div class="genius-player-hud-left">
+                <label for="playerSourceSelect" style="font-size:12px;font-weight:700;color:var(--admin-muted);">Playing:</label>
+                <select id="playerSourceSelect" class="admin-select" style="min-width:240px;"></select>
+                <button type="button" class="btn-admin-outline" id="btnPlayerRestart">↻ Restart</button>
+              </div>
+              <div class="genius-player-pills">
+                <span class="genius-hud-pill xp" id="playerXpPill">⚡ 0 XP</span>
+                <span class="genius-hud-pill streak" id="playerStreakPill">🔥 0 Streak</span>
+                <span class="genius-hud-pill step" id="playerStepPill">Step 1 of 1</span>
+              </div>
+            </div>
+            <div class="genius-player-progress-track">
+              <div class="genius-player-progress-fill" id="playerProgressBar" style="width:0%;"></div>
+            </div>
+            <div class="genius-player-stage" id="playerStage">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- GENIUS TAB 4: SENT TO LEARNERS -->
         <div data-genius-panel="dispatches" hidden>
           <div class="admin-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -790,27 +890,48 @@
     </div>
   </div>
 
-  <!-- Modal: Create Lesson & Exercise Designer -->
+  <!-- Modal: Create Lesson & Faithful Material / Video Importer -->
   <div class="admin-modal-backdrop" id="modalNewLesson" hidden>
-    <div class="admin-modal-card" style="width:min(640px, calc(100% - 32px));max-height:90vh;overflow-y:auto;">
+    <div class="admin-modal-card" style="width:min(720px, calc(100% - 32px));max-height:90vh;overflow-y:auto;">
       <div class="admin-modal-header">
-        <h2>Create Lesson &amp; Exercises (Genius)</h2>
+        <h2>Create Lesson &amp; Import Faithful Material</h2>
         <button type="button" class="admin-modal-close" data-modal-close>&times;</button>
       </div>
       <form id="formNewLesson">
-        <div style="margin-bottom:14px;padding:12px;background:#f5f3ff;border:1.5px dashed var(--admin-primary);border-radius:10px;">
-          <label for="newLessonFileInput" style="font-weight:700;font-size:13.5px;display:block;margin-bottom:4px;color:var(--admin-primary);">Import from Book Page / File (Image, PDF, or Text)</label>
-          <p style="font-size:12px;color:var(--admin-muted);margin:0 0 8px 0;">Upload a photo/scan of a Cambridge book page, PDF, or text file. The site attaches the material and automatically extracts text &amp; exercises into the lesson.</p>
-          <input type="file" id="newLessonFileInput" class="admin-input" accept="image/*,.pdf,.txt,.md" style="padding:6px;background:#fff;">
-          <div id="newLessonOcrStatus" style="font-size:12px;color:var(--admin-primary);margin-top:6px;display:none;"></div>
-          <div id="newLessonFilePreview" style="margin-top:8px;display:none;"></div>
+        <!-- Faithful Multi-Format Import Dropzone (Zero Plain-Text Conversion) -->
+        <div class="genius-import-dropzone" id="newLessonDropzone">
+          <label for="newLessonFileInput" class="genius-import-label">Import Faithful Lesson Material (PDF, Images, HTML, Markdown, JSON, or Video)</label>
+          <p class="genius-import-hint">Drop or select Cambridge book page photos, PDFs (rendered page-by-page onto canvas), HTML worksheets, or Markdown sheets. Original layout &amp; visuals are preserved—no plain-text flattening.</p>
+          <input type="file" id="newLessonFileInput" class="admin-input" accept="image/*,video/*,.pdf,.html,.htm,.md,.txt,.json" multiple style="padding:6px;background:#fff;">
+          <div id="newLessonImportStatus" style="font-size:12.5px;color:var(--admin-primary);font-weight:600;margin-top:8px;display:none;"></div>
+          <div id="newLessonFilePreview" style="margin-top:10px;display:none;"></div>
+        </div>
+
+        <!-- Dedicated Video Upload Section -->
+        <div class="genius-video-upload-box" id="newLessonVideoDropzone">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:13.5px;color:var(--admin-text);">🎬 Lesson Video (Optional)</strong>
+            <button type="button" class="btn-xs btn-xs-danger" id="btnClearLessonVideo" style="display:none;">Remove video</button>
+          </div>
+          <div class="genius-video-upload-inputs">
+            <div>
+              <label for="newLessonVideoInput" style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Upload MP4 / WebM / MOV</label>
+              <input type="file" id="newLessonVideoInput" class="admin-input" accept="video/mp4,video/webm,video/quicktime,video/*" style="padding:5px;background:#fff;">
+            </div>
+            <div>
+              <label for="newLessonVideoUrl" style="font-size:11.5px;color:var(--admin-muted);display:block;margin-bottom:4px;">Or paste YouTube / Vimeo / HTTPS MP4 URL</label>
+              <input type="url" id="newLessonVideoUrl" class="admin-input" placeholder="https://youtube.com/watch?v=... or .mp4">
+            </div>
+          </div>
+          <div id="newLessonVideoStatus" style="font-size:12px;color:var(--admin-primary);margin-top:6px;display:none;"></div>
+          <div id="newLessonVideoPreview" style="margin-top:10px;display:none;"></div>
         </div>
 
         <div class="admin-field-group">
-          <label>How do you want to create this lesson?</label>
+          <label for="newLessonFormat">Lesson Format</label>
           <select id="newLessonFormat" class="admin-select" required>
             <option value="Structured Lesson + Exercises">Structured Lesson + Exercises</option>
-            <option value="Imported Book Page / File">Imported Book Page / File</option>
+            <option value="Faithful Imported Material">Faithful Imported Material</option>
             <option value="Speaking & Conversation Practice">Speaking &amp; Conversation Practice</option>
             <option value="Grammar & Vocabulary Drill">Grammar &amp; Vocabulary Drill</option>
             <option value="Reading & Comprehension">Reading &amp; Comprehension</option>
@@ -819,11 +940,11 @@
         </div>
         <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;">
           <div class="admin-field-group">
-            <label>Lesson Title</label>
+            <label for="newLessonTitle">Lesson Title</label>
             <input type="text" id="newLessonTitle" class="admin-input" placeholder="e.g. Negotiation Techniques" required>
           </div>
           <div class="admin-field-group">
-            <label>Level (CEFR)</label>
+            <label for="newLessonLevel">Level (CEFR)</label>
             <select id="newLessonLevel" class="admin-select" required>
               <option value="A1">A1 - Beginner</option>
               <option value="A2">A2 - Elementary</option>
@@ -836,21 +957,24 @@
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div class="admin-field-group">
-            <label>Program</label>
+            <label for="newLessonProgram">Program</label>
             <input type="text" id="newLessonProgram" class="admin-input" value="Business English" required>
           </div>
           <div class="admin-field-group">
-            <label>Estimated Duration (e.g. 45 min)</label>
+            <label for="newLessonDuration">Estimated Duration (e.g. 45 min)</label>
             <input type="text" id="newLessonDuration" class="admin-input" value="45 min" required>
           </div>
         </div>
         <div class="admin-field-group">
-          <label>Lesson Content / Teaching Notes</label>
+          <label for="newLessonNotes">Teaching Notes / Objectives</label>
           <textarea id="newLessonNotes" class="admin-input" rows="2" placeholder="Explain the topic, rules, vocabulary, or instructions for the learner..."></textarea>
         </div>
 
         <div style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid var(--admin-border);border-radius:10px;">
-          <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">Design Exercises for this Lesson</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-weight:700;font-size:13.5px;">Design Interactive Activities</span>
+            <button type="button" class="btn-xs btn-xs-primary" id="btnFillLessonFunExample">✨ Fill Fun Example</button>
+          </div>
           <div id="newLessonExercisesList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;"></div>
           <div style="display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px;align-items:end;">
             <div>
@@ -858,8 +982,10 @@
               <select id="lessonExType" class="admin-select">
                 <option value="Multiple Choice">Multiple Choice</option>
                 <option value="Fill in the Blank">Fill in the Blank</option>
-                <option value="Writing Prompt">Writing Prompt</option>
+                <option value="Word Scramble">Word Scramble</option>
+                <option value="Flashcard Flip">Flashcard Flip</option>
                 <option value="Speaking Task">Speaking Task</option>
+                <option value="Writing Prompt">Writing Prompt</option>
               </select>
             </div>
             <div>
@@ -1077,12 +1203,32 @@
 
   <!-- Modal: Preview Dispatched Course / Lesson -->
   <div class="admin-modal-backdrop" id="modalDispatchPreview" hidden>
-    <div class="admin-modal-card" style="width:min(680px, calc(100% - 32px));max-height:88vh;overflow-y:auto;">
+    <div class="admin-modal-card" style="width:min(820px, calc(100% - 32px));max-height:90vh;overflow-y:auto;">
       <div class="admin-modal-header">
         <h2 id="dispatchPreviewTitle">Dispatched Material</h2>
         <button type="button" class="admin-modal-close" data-modal-close>&times;</button>
       </div>
       <div id="dispatchPreviewBody" style="font-size:14px;line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Fullscreen Material Lightbox -->
+  <div class="admin-modal-backdrop" id="modalMaterialLightbox" hidden>
+    <div class="admin-modal-card genius-lightbox-card">
+      <div class="admin-modal-header">
+        <div>
+          <h2 id="lightboxTitle" style="margin:0;">Material Page</h2>
+          <div id="lightboxCounter" style="font-size:12px;color:var(--admin-muted);margin-top:2px;">Page 1 of 1</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn-admin-outline" id="btnLightboxPrev">← Prev</button>
+          <button type="button" class="btn-admin-outline" id="btnLightboxNext">Next →</button>
+          <button type="button" class="admin-modal-close" data-modal-close>&times;</button>
+        </div>
+      </div>
+      <div class="genius-lightbox-body">
+        <img id="lightboxImg" src="" alt="Material page fullscreen">
+      </div>
     </div>
   </div>
 
