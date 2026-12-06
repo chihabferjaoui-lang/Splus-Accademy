@@ -5,51 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Programs | S+ English Academy</title>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/site-i18n.js"></script>
 <script src="js/main.js" defer></script>
+<style>
+  body.rtl { direction: rtl; text-align: right; }
+  header nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  body.rtl header nav a { margin-left: 0; }
+</style>
 </head>
 <body>
 
 <header>
   <div class="logo">S+ English Academy</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="programs.html">Programs</a>
-    <a href="blog.html">Blog</a>
-    <a href="apply.html" class="btn">Apply Now</a>
+  <nav id="programsNav">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="programs.html" data-i18n="nav.programs">Programs</a>
+    <a href="blog.html" data-i18n="nav.blog">Blog</a>
+    <a href="apply.html" class="btn" data-i18n="nav.apply">Apply Now</a>
   </nav>
 </header>
 
 <section class="page-title">
-  <h1>Our Premium Programs</h1>
+  <h1 data-i18n="title">Our Premium Programs</h1>
 </section>
 
 <section class="program-grid">
 
-<div class="card" onclick="goToApply('Business English')">
-  <h3>Business English</h3>
-  <p>MAD 800</p>
+<div class="card" onclick="goToApply('Business English')" role="button" tabindex="0">
+  <h3 data-i18n="cards.business">Business English</h3>
+  <p data-i18n="prices.business">MAD 800</p>
 </div>
 
-<div class="card" onclick="goToApply('Exam Preparation')">
-  <h3>Exam Preparation</h3>
-  <p>MAD 500</p>
+<div class="card" onclick="goToApply('Exam Preparation')" role="button" tabindex="0">
+  <h3 data-i18n="cards.exam">Exam Preparation</h3>
+  <p data-i18n="prices.exam">MAD 500</p>
 </div>
 
-<div class="card" onclick="goToApply('Day-to-Day English')">
-  <h3>Day-to-Day English</h3>
-  <p>MAD 600</p>
+<div class="card" onclick="goToApply('Day-to-Day English')" role="button" tabindex="0">
+  <h3 data-i18n="cards.daily">Day-to-Day English</h3>
+  <p data-i18n="prices.daily">MAD 600</p>
 </div>
 
-<div class="card" onclick="goToApply('Private Tutoring')">
-  <h3>Private Tutoring</h3>
-  <p>MAD 350</p>
+<div class="card" onclick="goToApply('Private Tutoring')" role="button" tabindex="0">
+  <h3 data-i18n="cards.tutoring">Private Tutoring</h3>
+  <p data-i18n="prices.tutoring">MAD 350</p>
 </div>
 
 </section>
 
 <footer>
-  <p>Email: contact.englishcourse94@gmail.com</p>
+  <p><span data-i18n="footer.emailLabel">Email:</span> contact.englishcourse94@gmail.com</p>
 </footer>
+
+<script>
+  const programsDict = {
+    en: {
+      pageTitle: "Programs | S+ English Academy",
+      nav: { home: "Home", programs: "Programs", blog: "Blog", apply: "Apply Now" },
+      title: "Our Premium Programs",
+      cards: { business: "Business English", exam: "Exam Preparation", daily: "Day-to-Day English", tutoring: "Private Tutoring" },
+      prices: { business: "MAD 800", exam: "MAD 500", daily: "MAD 600", tutoring: "MAD 350" },
+      footer: { emailLabel: "Email:" }
+    },
+    fr: {
+      pageTitle: "Programmes | S+ English Academy",
+      nav: { home: "Accueil", programs: "Programmes", blog: "Blog", apply: "Postuler" },
+      title: "Nos programmes d'excellence",
+      cards: { business: "Anglais des affaires", exam: "Préparation aux examens", daily: "Anglais quotidien", tutoring: "Cours particuliers" },
+      prices: { business: "800 MAD", exam: "500 MAD", daily: "600 MAD", tutoring: "350 MAD" },
+      footer: { emailLabel: "E-mail :" }
+    },
+    es: {
+      pageTitle: "Programas | S+ English Academy",
+      nav: { home: "Inicio", programs: "Programas", blog: "Blog", apply: "Solicitar ahora" },
+      title: "Nuestros programas premium",
+      cards: { business: "Inglés de negocios", exam: "Preparación de exámenes", daily: "Inglés cotidiano", tutoring: "Clases privadas" },
+      prices: { business: "MAD 800", exam: "MAD 500", daily: "MAD 600", tutoring: "MAD 350" },
+      footer: { emailLabel: "Correo:" }
+    },
+    pt: {
+      pageTitle: "Programas | S+ English Academy",
+      nav: { home: "Início", programs: "Programas", blog: "Blog", apply: "Inscreva-se" },
+      title: "Nossos programas premium",
+      cards: { business: "Inglês para Negócios", exam: "Preparatório para Exames", daily: "Inglês do Dia a Dia", tutoring: "Aulas Particulares" },
+      prices: { business: "MAD 800", exam: "MAD 500", daily: "MAD 600", tutoring: "MAD 350" },
+      footer: { emailLabel: "E-mail:" }
+    },
+    zh: {
+      pageTitle: "课程项目 | S+ English Academy",
+      nav: { home: "首页", programs: "课程项目", blog: "博客", apply: "立即报名" },
+      title: "我们的精品课程",
+      cards: { business: "商务英语", exam: "考试备考", daily: "日常实用英语", tutoring: "一对一私教" },
+      prices: { business: "800 迪拉姆", exam: "500 迪拉姆", daily: "600 迪拉姆", tutoring: "350 迪拉姆" },
+      footer: { emailLabel: "电子邮箱：" }
+    },
+    ar: {
+      pageTitle: "البرامج | S+ English Academy",
+      nav: { home: "الرئيسية", programs: "البرامج", blog: "المدونة", apply: "قدّم الآن" },
+      title: "برامجنا المتميزة",
+      cards: { business: "إنجليزية الأعمال", exam: "التحضير للامتحانات", daily: "الإنجليزية اليومية", tutoring: "دروس خصوصية فردية" },
+      prices: { business: "800 درهم", exam: "500 درهم", daily: "600 درهم", tutoring: "350 درهم" },
+      footer: { emailLabel: "البريد الإلكتروني:" }
+    }
+  };
+
+  function applyProgramsI18n(lang) {
+    if (!window.SplusI18n) return;
+    const valid = window.SplusI18n.applyDictionary(programsDict, lang);
+    document.title = (programsDict[valid] || programsDict.en).pageTitle;
+  }
+
+  if (window.SplusI18n) {
+    window.SplusI18n.mountLanguageSelect('#programsNav');
+    applyProgramsI18n(window.SplusI18n.getLang());
+    window.addEventListener('splus:langchange', (e) => applyProgramsI18n(e.detail?.lang));
+  }
+</script>
 
 </body>
 </html>

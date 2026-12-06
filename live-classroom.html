@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Live Classroom | S+ English Academy</title>
+  <link rel="stylesheet" href="css/live-classroom.css?v=20261130b">
+</head>
+<body class="lc-body">
+
+  <!-- =========================================================
+       1. PRE-JOIN GREEN ROOM (Device Check + Role + Name)
+       ========================================================= -->
+  <main id="greenRoomView" class="lc-greenroom">
+    <div class="lc-greenroom-card">
+      <div class="lc-gr-header">
+        <div class="lc-brand-lockup">
+          <img src="logo.png" alt="S+ Academy" onerror="this.style.display='none'">
+          <div>
+            <div class="lc-brand-kicker">S+ LIVE CLASSROOM · INTEGRATED STUDIO</div>
+            <h1 id="grRoomTitle">S+ Live English Session</h1>
+          </div>
+        </div>
+        <div class="lc-room-pill">
+          <span>Room</span>
+          <strong id="grRoomCodeBadge">SPLUS-LIVE</strong>
+          <button type="button" class="lc-icon-chip" id="btnCopyPrejoinLink" title="Copy Student Invite Link" hidden>Copy Invite</button>
+        </div>
+      </div>
+
+      <div class="lc-gr-grid">
+        <div class="lc-gr-preview-col">
+          <div class="lc-gr-video-box">
+            <video id="previewVideo" autoplay muted playsinline></video>
+            <div id="previewAvatar" class="lc-gr-avatar" hidden>
+              <div class="lc-avatar-circle" id="previewAvatarInitials">S+</div>
+              <div class="lc-gr-cam-off-label" id="previewMediaStatus">Camera is off</div>
+            </div>
+            <div class="lc-gr-meter-wrap" title="Microphone input level">
+              <span class="lc-meter-icon">🎙️</span>
+              <div class="lc-meter-track">
+                <div class="lc-meter-fill" id="previewAudioMeterFill"></div>
+              </div>
+            </div>
+            <div class="lc-gr-preview-controls">
+              <button type="button" class="lc-circle-toggle active" id="btnPreAudio" aria-pressed="true">
+                <span id="preAudioIcon">🎙️</span>
+                <span id="preAudioLabel">Mic On</span>
+              </button>
+              <button type="button" class="lc-circle-toggle active" id="btnPreVideo" aria-pressed="true">
+                <span id="preVideoIcon">📹</span>
+                <span id="preVideoLabel">Cam On</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lc-gr-device-row">
+            <label>
+              <span>Microphone</span>
+              <select id="selectMicDevice" class="lc-select"></select>
+            </label>
+            <label>
+              <span>Camera</span>
+              <select id="selectCamDevice" class="lc-select"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="lc-gr-join-col">
+          <div class="lc-gr-notice" id="grDeviceNoticeBox">
+            <div id="grDeviceNotice">Checking your microphone and camera…</div>
+            <div class="lc-notice-actions">
+              <button type="button" class="lc-icon-chip" id="btnRetryMedia">🎥 Allow Mic &amp; Camera</button>
+              <a class="lc-icon-chip lc-chip-alt" id="btnOpenDirectRoom" href="live-classroom.html" target="_blank" rel="noopener noreferrer" hidden>↗ Open Dedicated Tab</a>
+            </div>
+          </div>
+
+          <label class="lc-field">
+            <span>Your display name</span>
+            <input type="text" id="inputDisplayName" class="lc-input" placeholder="e.g. Sara B." maxlength="60">
+          </label>
+
+          <label class="lc-field" id="selectRoleWrap" hidden>
+            <span>Join as</span>
+            <select id="selectRole" class="lc-select">
+              <option value="student" selected>Student / Learner</option>
+              <option value="host" id="roleOptionHost" hidden>Teacher / Host (Full Classroom Controls)</option>
+            </select>
+          </label>
+
+          <div class="lc-field" id="grCustomCodeWrap">
+            <label for="inputRoomCode">Room code</label>
+            <div class="lc-code-row">
+              <input type="text" id="inputRoomCode" class="lc-input" placeholder="Enter code from your teacher" maxlength="24">
+              <button type="button" class="lc-btn-ghost lc-btn-randomize" id="btnRandomizeRoomCode" title="Generate new random room code" hidden>🎲 Randomize</button>
+            </div>
+          </div>
+
+          <div class="lc-gr-actions">
+            <button type="button" class="lc-btn-primary" id="btnJoinRoom">Join Live Class</button>
+            <button type="button" class="lc-btn-ghost" id="btnExitToPortal">Back</button>
+          </div>
+
+          <div class="lc-gr-features">
+            <span>✓ HD Video &amp; Audio</span>
+            <span>✓ Screen Sharing</span>
+            <span>✓ Up to 100 Participants</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       2. WAITING ROOM VIEW
+       ========================================================= -->
+  <section id="waitingRoomView" class="lc-status-screen" hidden>
+    <div class="lc-status-card">
+      <div class="lc-pulse-crest">S+</div>
+      <h2>You're in the Waiting Room</h2>
+      <p id="waitingRoomDesc">Please wait — your S+ teacher will admit you to the live lesson shortly.</p>
+      <div class="lc-status-actions">
+        <button type="button" class="lc-btn-ghost" id="btnLeaveWaiting">Leave Waiting Room</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ENDED / REJECTED VIEW
+       ========================================================= -->
+  <section id="endedRoomView" class="lc-status-screen" hidden>
+    <div class="lc-status-card">
+      <div class="lc-pulse-crest is-ended">✓</div>
+      <h2 id="endedTitle">You left the classroom</h2>
+      <p id="endedMessage">Your live English session has ended.</p>
+      <div class="lc-status-actions">
+        <button type="button" class="lc-btn-primary" id="btnRejoinRoom">Rejoin Classroom</button>
+        <button type="button" class="lc-btn-ghost" id="btnCloseEnded">Return to Portal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. IN-MEETING LIVE VIDEO STUDIO
+       ========================================================= -->
+  <div id="meetingRoomView" class="lc-studio" hidden>
+    <!-- Top Studio Bar -->
+    <header class="lc-topbar">
+      <div class="lc-topbar-left">
+        <button type="button" class="lc-info-btn" id="btnRoomInfo" title="Classroom & Invite Info">
+          <span class="lc-shield-badge">🛡️</span>
+          <span id="topRoomTitle" class="lc-top-title">S+ Live English Class</span>
+          <span class="lc-top-code" id="topRoomCode">SPLUS-LIVE</span>
+        </button>
+
+        <span id="wsConnBadge" class="lc-conn-pill is-connected">● Live</span>
+        <span id="recIndicator" class="lc-rec-pill" hidden>● REC</span>
+        <span id="lockIndicator" class="lc-lock-pill" hidden>🔒 Locked</span>
+      </div>
+
+      <div class="lc-topbar-right">
+        <span class="lc-timer" id="meetingTimer">00:00</span>
+        <button type="button" class="lc-top-btn" id="btnCopyInviteTop">🔗 Copy Invite</button>
+        <div class="lc-view-switch" role="group" aria-label="Classroom layout">
+          <button type="button" class="lc-view-opt active" data-layout="gallery">Gallery</button>
+          <button type="button" class="lc-view-opt" data-layout="speaker">Speaker</button>
+        </div>
+      </div>
+
+      <!-- Room Info Popover -->
+      <div id="roomInfoPopover" class="lc-popover lc-info-popover" hidden>
+        <div class="lc-pop-title">S+ Integrated Live Classroom</div>
+        <div class="lc-info-row"><span>Room Code:</span> <strong id="infoRoomCode">—</strong></div>
+        <div class="lc-info-row"><span>Host:</span> <strong id="infoHostName">—</strong></div>
+        <div class="lc-info-row"><span>Invite Link:</span></div>
+        <div class="lc-copy-row">
+          <input type="text" id="infoInviteUrl" class="lc-input lc-input-sm" readonly>
+          <button type="button" class="lc-btn-sm" id="btnInfoCopyUrl">Copy</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Stage + Video Grid + Collapsible Side Panel -->
+    <div class="lc-main-area">
+      <div class="lc-stage-column" id="stageColumn">
+        <!-- Presentation / Interactive Teaching Stage (Screen Share / S+ Lesson) -->
+        <section id="stagePresentationArea" class="lc-presentation-stage" hidden>
+          <!-- Screen Share View -->
+          <div id="screenShareStage" class="lc-stage-pane" hidden>
+            <div class="lc-stage-banner">
+              <span id="screenShareLabel">🖥️ Screen Share Active</span>
+              <button type="button" class="lc-btn-xs" id="btnStopScreenStage" hidden>Stop Sharing</button>
+            </div>
+            <video id="screenShareVideo" autoplay playsinline></video>
+            <canvas id="screenShareRelayCanvas" hidden></canvas>
+          </div>
+
+          <!-- S+ Live Lesson Stage (Genius Material) -->
+          <div id="lessonStage" class="lc-stage-pane lc-lesson-pane" hidden>
+            <div class="lc-lesson-stage-head">
+              <div>
+                <span class="lc-lesson-pill" id="stageLessonBadge">S+ Live Lesson</span>
+                <h2 id="stageLessonTitle">Lesson Title</h2>
+              </div>
+              <div class="lc-lesson-head-actions">
+                <button type="button" class="lc-btn-xs lc-btn-listen" id="btnSpeakLessonNote">🔊 Read Aloud</button>
+                <button type="button" class="lc-btn-xs" id="btnCloseLessonStage" hidden>Hide Slide</button>
+              </div>
+            </div>
+            <div class="lc-lesson-notes-box" id="stageLessonNotes"></div>
+            <div class="lc-lesson-ex-list" id="stageLessonExercises"></div>
+          </div>
+        </section>
+
+        <!-- Gallery Pagination & Large-Room Mode Bar -->
+        <div id="videoPaginationBar" class="lc-pagination-bar" hidden>
+          <div class="lc-pagination-left">
+            <span id="relayModeBadge" class="lc-relay-pill" hidden>⚡ Large Class Mode</span>
+            <span id="galleryCountInfo" class="lc-page-meta">Showing 1–12 of 12</span>
+          </div>
+          <div class="lc-pagination-controls">
+            <button type="button" class="lc-btn-xs" id="btnPagePrev">◀ Prev</button>
+            <span id="galleryPageLabel" class="lc-page-label">Page 1 / 1</span>
+            <button type="button" class="lc-btn-xs" id="btnPageNext">Next ▶</button>
+          </div>
+        </div>
+
+        <!-- Video Tiles Grid (Full Stage or Filmstrip when presenting) -->
+        <section id="videoGrid" class="lc-video-grid" aria-label="Participant videos"></section>
+
+        <!-- Floating Active Poll Overlay -->
+        <aside id="floatingPollBanner" class="lc-poll-toast" hidden>
+          <div class="lc-poll-head">
+            <span>📊 Live Class Poll</span>
+            <button type="button" class="lc-btn-xs" id="btnOpenPollSidebar">View</button>
+          </div>
+          <div id="floatingPollQuestion" class="lc-poll-q"></div>
+        </aside>
+      </div>
+
+      <!-- Collapsible Right Side Panel -->
+      <aside id="classroomSidePanel" class="lc-sidebar" hidden>
+        <div class="lc-side-tabs">
+          <button type="button" class="lc-side-tab active" data-side-tab="participants">Participants</button>
+          <button type="button" class="lc-side-tab" data-side-tab="chat">Chat</button>
+          <button type="button" class="lc-side-tab" data-side-tab="teach">Lesson &amp; Poll</button>
+          <button type="button" class="lc-side-tab" data-side-tab="security" id="tabSecurityBtn" hidden>Security</button>
+          <button type="button" class="lc-side-close" id="btnCloseSidebar" title="Close panel">&times;</button>
+        </div>
+
+        <!-- TAB: PARTICIPANTS -->
+        <div class="lc-side-body" data-side-panel="participants">
+          <div id="waitingQueueSection" class="lc-waiting-box" hidden>
+            <div class="lc-waiting-head">
+              <strong>Waiting Room (<span id="waitingQueueCount">0</span>)</strong>
+              <button type="button" class="lc-btn-xs" id="btnAdmitAll">Admit All</button>
+            </div>
+            <div id="waitingQueueList" class="lc-waiting-list"></div>
+          </div>
+
+          <div id="hostParticipantBar" class="lc-host-bar" hidden>
+            <button type="button" class="lc-btn-sm lc-btn-full" id="btnMuteAll">🔇 Mute All Students</button>
+          </div>
+
+          <div class="lc-participants-tools">
+            <input type="search" id="participantsSearchInput" class="lc-input lc-input-sm" placeholder="Filter participants..." autocomplete="off">
+            <span id="participantsCapacityLabel" class="lc-capacity-badge">1 / 100</span>
+          </div>
+
+          <div id="participantsList" class="lc-participants-list"></div>
+        </div>
+
+        <!-- TAB: CHAT -->
+        <div class="lc-side-body lc-chat-panel" data-side-panel="chat" hidden>
+          <div id="chatMessages" class="lc-chat-feed"></div>
+          <form id="chatForm" class="lc-chat-composer">
+            <div class="lc-chat-target-row">
+              <span>To:</span>
+              <select id="chatTargetSelect" class="lc-select lc-select-xs">
+                <option value="">Everyone</option>
+              </select>
+            </div>
+            <div class="lc-chat-input-row">
+              <input type="text" id="chatInput" class="lc-input" placeholder="Type a message to class..." maxlength="1000" autocomplete="off">
+              <button type="submit" class="lc-btn-sm">Send</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB: LESSON & POLL -->
+        <div class="lc-side-body" data-side-panel="teach" hidden>
+          <div id="activePollCard" class="lc-side-card" hidden>
+            <div class="lc-side-card-head">
+              <strong>📊 Live Poll</strong>
+              <button type="button" class="lc-btn-xs" id="btnClosePoll" hidden>End Poll</button>
+            </div>
+            <div id="pollQuestionDisplay" class="lc-poll-question"></div>
+            <div id="pollOptionsDisplay" class="lc-poll-options"></div>
+            <div id="pollMetaDisplay" class="lc-poll-meta"></div>
+          </div>
+
+          <div id="hostTeachTools" hidden>
+            <div class="lc-side-card">
+              <div class="lc-side-card-head">
+                <strong>📚 Project S+ Lesson</strong>
+              </div>
+              <select id="hostLessonSelect" class="lc-select" style="margin-bottom:8px;"></select>
+              <button type="button" class="lc-btn-sm lc-btn-full" id="btnProjectSelectedLesson">Project on Class Stage</button>
+            </div>
+
+            <div class="lc-side-card" style="margin-top:12px;">
+              <div class="lc-side-card-head">
+                <strong>⚡ Quick Live Poll</strong>
+              </div>
+              <input type="text" id="pollQuestionInput" class="lc-input" placeholder="Question (e.g. Present Perfect or Past Simple?)" style="margin-bottom:8px;">
+              <input type="text" id="pollOptionsInput" class="lc-input" placeholder="Options separated by | (e.g. since | for | ago)" style="margin-bottom:8px;">
+              <button type="button" class="lc-btn-sm lc-btn-full" id="btnLaunchCustomPoll">Launch Poll to Class</button>
+            </div>
+          </div>
+
+          <div id="studentTeachNotice" class="lc-side-card">
+            <strong>📖 Live Classroom Stage</strong>
+            <p class="lc-muted-text">When your teacher shares a lesson slide or launches a live poll, it will appear right here and on the main stage.</p>
+          </div>
+        </div>
+
+        <!-- TAB: SECURITY (Host) -->
+        <div class="lc-side-body" data-side-panel="security" hidden>
+          <div class="lc-side-card">
+            <div class="lc-side-card-head"><strong>🛡️ Classroom Security</strong></div>
+            <label class="lc-switch-row">
+              <span>Lock Classroom (block new joins)</span>
+              <input type="checkbox" id="chkLockRoom">
+            </label>
+            <label class="lc-switch-row">
+              <span>Enable Waiting Room</span>
+              <input type="checkbox" id="chkWaitingRoom">
+            </label>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Video Control Dock -->
+    <footer class="lc-dock">
+      <div class="lc-dock-group">
+        <button type="button" class="lc-dock-btn is-on" id="btnToggleAudio">
+          <span class="lc-dock-icon" id="dockAudioIcon">🎙️</span>
+          <span class="lc-dock-lbl" id="dockAudioLbl">Mute</span>
+        </button>
+        <button type="button" class="lc-dock-btn is-on" id="btnToggleVideo">
+          <span class="lc-dock-icon" id="dockVideoIcon">📹</span>
+          <span class="lc-dock-lbl" id="dockVideoLbl">Stop Video</span>
+        </button>
+      </div>
+
+      <div class="lc-dock-group">
+        <button type="button" class="lc-dock-btn" id="btnDockSecurity" hidden>
+          <span class="lc-dock-icon">🛡️</span>
+          <span class="lc-dock-lbl">Security</span>
+        </button>
+        <button type="button" class="lc-dock-btn" id="btnDockParticipants">
+          <span class="lc-dock-icon">👥</span>
+          <span class="lc-dock-lbl">Participants</span>
+          <span class="lc-dock-badge" id="participantsCountBadge">1</span>
+          <span class="lc-dock-badge is-alert" id="waitingCountBadge" hidden>0</span>
+        </button>
+        <button type="button" class="lc-dock-btn" id="btnDockChat">
+          <span class="lc-dock-icon">💬</span>
+          <span class="lc-dock-lbl">Chat</span>
+          <span class="lc-dock-badge is-alert" id="chatUnreadBadge" hidden>0</span>
+        </button>
+        <button type="button" class="lc-dock-btn" id="btnToggleScreen">
+          <span class="lc-dock-icon">🖥️</span>
+          <span class="lc-dock-lbl" id="dockScreenLbl">Share Screen</span>
+        </button>
+        <button type="button" class="lc-dock-btn" id="btnDockLesson">
+          <span class="lc-dock-icon">📚</span>
+          <span class="lc-dock-lbl">Lesson &amp; Poll</span>
+        </button>
+        <button type="button" class="lc-dock-btn" id="btnToggleRecord">
+          <span class="lc-dock-icon">⏺️</span>
+          <span class="lc-dock-lbl" id="dockRecordLbl">Record</span>
+        </button>
+        <div class="lc-react-wrap">
+          <button type="button" class="lc-dock-btn" id="btnDockReactions">
+            <span class="lc-dock-icon">😊</span>
+            <span class="lc-dock-lbl">Reactions</span>
+          </button>
+          <div id="reactionsPopover" class="lc-popover lc-reactions-popover" hidden>
+            <div class="lc-emoji-row">
+              <button type="button" class="lc-emoji-btn" data-emoji="👏">👏</button>
+              <button type="button" class="lc-emoji-btn" data-emoji="👍">👍</button>
+              <button type="button" class="lc-emoji-btn" data-emoji="❤️">❤️</button>
+              <button type="button" class="lc-emoji-btn" data-emoji="🎉">🎉</button>
+              <button type="button" class="lc-emoji-btn" data-emoji="😂">😂</button>
+            </div>
+            <button type="button" class="lc-btn-sm lc-btn-full" id="btnToggleHand">✋ Raise Hand</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lc-dock-group lc-leave-wrap">
+        <button type="button" class="lc-leave-btn" id="btnLeaveOrEnd">Leave</button>
+        <div id="hostLeavePopover" class="lc-popover lc-leave-popover" hidden>
+          <button type="button" class="lc-btn-danger-full" id="btnEndForAll">End Class for All</button>
+          <button type="button" class="lc-btn-ghost-full" id="btnLeaveOnly">Leave Classroom</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="lcToast" class="lc-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/live-classroom.js?v=20261202"></script>
+</body>
+</html>
