@@ -51,23 +51,49 @@ export async function checkAuthService() {
 }
 
 export async function getSignedInUser(supabase) {
-  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-  if (sessionError) throw sessionError;
-  if (!sessionData.session) return null;
+  try {
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !sessionData?.session) return null;
 
-  const { data, error } = await supabase.auth.getUser();
-  if (error) throw error;
-  return data.user;
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data?.user) {
+      await supabase.auth.signOut({ scope: "local" }).catch(() => null);
+      return null;
+    }
+    return data.user;
+  } catch {
+    await supabase.auth.signOut({ scope: "local" }).catch(() => null);
+    return null;
+  }
 }
 
-export async function hasAdminRole(supabase, userId) {
+export async function getUserRoles(supabase, userId) {
   const { data, error } = await supabase
     .from("user_roles")
     .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
+    .eq("user_id", userId);
 
   if (error) throw error;
-  return Boolean(data);
+  return Array.isArray(data) ? data.map((row) => row.role) : [];
 }
+
+export async function getStaffRole(supabase, userId) {
+  const roles = await getUserRoles(supabase, userId);
+  if (roles.includes("admin")) return "admin";
+  if (roles.includes("teacher")) return "teacher";
+  return null;
+}
+
+export async function getStaffRoleSafe(supabase, userId) {
+  try {
+    return await getStaffRole(supabase, userId);
+  } catch {
+    return null;
+  }
+}
+
+export async function hasAdminRole(supabase, userId) {
+  const roles = await getUserRoles(supabase, userId);
+  return roles.includes("admin");
+}
+

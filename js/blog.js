@@ -378,6 +378,215 @@
     }
   ];
 
+  const blogI18n = {
+    en: {
+      readArticle: "Read article",
+      articleOne: "article",
+      articleMany: "articles",
+      allArticles: "← All articles",
+      tryThis: "Try this",
+      readyTitle: "Ready for your next step?",
+      readyCopy: "Find a learning path that fits your goals with S+ Academy.",
+      checkLevel: "Check your English level",
+      noMatch: "No articles match that search. Try another word or choose a different topic.",
+      notFound: "That article could not be found. Browse all of our English learning guides below.",
+      minRead: "min read",
+      blogSuffix: "S+ Academy Blog",
+      categories: {}
+    },
+    fr: {
+      readArticle: "Lire l’article",
+      articleOne: "article",
+      articleMany: "articles",
+      allArticles: "← Tous les articles",
+      tryThis: "À pratiquer",
+      readyTitle: "Prêt pour la prochaine étape ?",
+      readyCopy: "Trouvez un parcours adapté à vos objectifs avec S+ Academy.",
+      checkLevel: "Tester votre niveau d’anglais",
+      noMatch: "Aucun article ne correspond à votre recherche. Essayez un autre mot ou thème.",
+      notFound: "Cet article est introuvable. Parcourez nos guides d’apprentissage ci-dessous.",
+      minRead: "min de lecture",
+      blogSuffix: "Blog S+ Academy",
+      categories: {
+        "Everyday English": "Anglais du quotidien",
+        "Exam preparation": "Préparation aux examens",
+        "Grammar": "Grammaire",
+        "Learning goals": "Objectifs d’apprentissage",
+        "Listening": "Compréhension orale",
+        "Professional English": "Anglais professionnel",
+        "Reading": "Compréhension écrite",
+        "Speaking": "Expression orale",
+        "Study habits": "Méthodes d’étude",
+        "Vocabulary": "Vocabulaire",
+        "Writing": "Expression écrite"
+      }
+    },
+    es: {
+      readArticle: "Leer artículo",
+      articleOne: "artículo",
+      articleMany: "artículos",
+      allArticles: "← Todos los artículos",
+      tryThis: "Ponlo en práctica",
+      readyTitle: "¿Listo para tu siguiente paso?",
+      readyCopy: "Encuentra una ruta de aprendizaje adaptada a tus metas con S+ Academy.",
+      checkLevel: "Comprueba tu nivel de inglés",
+      noMatch: "Ningún artículo coincide con esa búsqueda. Prueba otra palabra o tema.",
+      notFound: "No se encontró ese artículo. Explora nuestras guías de estudio abajo.",
+      minRead: "min de lectura",
+      blogSuffix: "Blog de S+ Academy",
+      categories: {
+        "Everyday English": "Inglés cotidiano",
+        "Exam preparation": "Preparación de exámenes",
+        "Grammar": "Gramática",
+        "Learning goals": "Objetivos de aprendizaje",
+        "Listening": "Comprensión auditiva",
+        "Professional English": "Inglés profesional",
+        "Reading": "Lectura",
+        "Speaking": "Expresión oral",
+        "Study habits": "Hábitos de estudio",
+        "Vocabulary": "Vocabulario",
+        "Writing": "Escritura"
+      }
+    },
+    pt: {
+      readArticle: "Ler artigo",
+      articleOne: "artigo",
+      articleMany: "artigos",
+      allArticles: "← Todos os artigos",
+      tryThis: "Experimente",
+      readyTitle: "Pronto para o próximo passo?",
+      readyCopy: "Encontre um plano de estudos alinhado aos seus objetivos com a S+ Academy.",
+      checkLevel: "Verifique seu nível de inglês",
+      noMatch: "Nenhum artigo corresponde à busca. Tente outra palavra ou outro tópico.",
+      notFound: "Não foi possível encontrar esse artigo. Veja todos os nossos guias abaixo.",
+      minRead: "min de leitura",
+      blogSuffix: "Blog da S+ Academy",
+      categories: {
+        "Everyday English": "Inglês do dia a dia",
+        "Exam preparation": "Preparação para exames",
+        "Grammar": "Gramática",
+        "Learning goals": "Metas de aprendizagem",
+        "Listening": "Compreensão auditiva",
+        "Professional English": "Inglês profissional",
+        "Reading": "Leitura",
+        "Speaking": "Conversação",
+        "Study habits": "Hábitos de estudo",
+        "Vocabulary": "Vocabulário",
+        "Writing": "Escrita"
+      }
+    },
+    zh: {
+      readArticle: "阅读文章",
+      articleOne: "篇文章",
+      articleMany: "篇文章",
+      allArticles: "← 返回全部文章",
+      tryThis: "实践建议",
+      readyTitle: "准备好迈出下一步了吗？",
+      readyCopy: "在 S+ Academy 找到适合您目标的英语学习路径。",
+      checkLevel: "测试您的英语水平",
+      noMatch: "没有找到匹配的文章，请尝试其他关键词或主题。",
+      notFound: "未找到该文章，请在下方浏览全部英语学习指南。",
+      minRead: "分钟阅读",
+      blogSuffix: "S+ Academy 英语学习博客",
+      categories: {
+        "Everyday English": "日常英语",
+        "Exam preparation": "考试备考",
+        "Grammar": "语法",
+        "Learning goals": "学习目标",
+        "Listening": "听力训练",
+        "Professional English": "商务英语",
+        "Reading": "阅读训练",
+        "Speaking": "口语表达",
+        "Study habits": "学习习惯",
+        "Vocabulary": "词汇积累",
+        "Writing": "写作训练"
+      }
+    },
+    ar: {
+      readArticle: "اقرأ المقال",
+      articleOne: "مقال",
+      articleMany: "مقالات",
+      allArticles: "← جميع المقالات",
+      tryThis: "جرّب هذا",
+      readyTitle: "هل أنت مستعد للخطوة التالية؟",
+      readyCopy: "اكتشف مسار التعلم المناسب لأهدافك مع أكاديمية +S.",
+      checkLevel: "اختبر مستواك في الإنجليزية",
+      noMatch: "لا توجد مقالات مطابقة لبحثك. جرّب كلمة أخرى أو موضوعًا مختلفًا.",
+      notFound: "تعذّر العثور على هذا المقال. تصفّح جميع أدلة تعلّم الإنجليزية أدناه.",
+      minRead: "دقائق قراءة",
+      blogSuffix: "مدونة أكاديمية +S",
+      categories: {
+        "Everyday English": "الإنجليزية اليومية",
+        "Exam preparation": "التحضير للامتحانات",
+        "Grammar": "القواعد",
+        "Learning goals": "أهداف التعلم",
+        "Listening": "الاستماع",
+        "Professional English": "الإنجليزية المهنية",
+        "Reading": "القراءة",
+        "Speaking": "المحادثة",
+        "Study habits": "عادات الدراسة",
+        "Vocabulary": "المفردات",
+        "Writing": "الكتابة"
+      }
+    }
+  };
+
+  function getActiveLang() {
+    return window.SplusI18n ? window.SplusI18n.getLang() : (localStorage.getItem("splus-lang") || "en");
+  }
+
+  function getBlogLocale() {
+    const lang = getActiveLang();
+    return blogI18n[lang] || blogI18n.en;
+  }
+
+  const loadingLangScripts = {};
+  function ensureBlogLanguage(lang) {
+    if (!lang || lang === "en") return Promise.resolve();
+    if (window.SPLUS_BLOG_TRANSLATIONS && window.SPLUS_BLOG_TRANSLATIONS[lang]) {
+      return Promise.resolve();
+    }
+    if (loadingLangScripts[lang]) return loadingLangScripts[lang];
+    loadingLangScripts[lang] = new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = `js/blog-${lang}.js`;
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => resolve();
+      document.head.appendChild(script);
+    });
+    return loadingLangScripts[lang];
+  }
+
+  function getLocalizedPost(post) {
+    const lang = getActiveLang();
+    if (lang === "en") return post;
+    const translated = window.SPLUS_BLOG_TRANSLATIONS &&
+      window.SPLUS_BLOG_TRANSLATIONS[lang] &&
+      window.SPLUS_BLOG_TRANSLATIONS[lang][post.slug];
+    if (!translated) return post;
+    return {
+      ...post,
+      title: translated.title || post.title,
+      summary: translated.summary || post.summary,
+      alt: translated.alt || post.alt,
+      paragraphs: Array.isArray(translated.paragraphs) && translated.paragraphs.length ? translated.paragraphs : post.paragraphs,
+      takeaway: translated.takeaway || post.takeaway
+    };
+  }
+
+  function translateCategory(cat) {
+    const t = getBlogLocale();
+    return (t.categories && t.categories[cat]) || cat;
+  }
+
+  function translateTime(timeStr) {
+    const t = getBlogLocale();
+    const num = String(timeStr || "").match(/\d+/);
+    if (!num) return timeStr;
+    return `${num[0]} ${t.minRead}`;
+  }
+
   const postGrid = document.getElementById("postGrid");
   const searchInput = document.getElementById("searchInput");
   const categoryFilter = document.getElementById("categoryFilter");
@@ -385,29 +594,41 @@
   const blogContent = document.getElementById("blogContent");
   const articleView = document.getElementById("articleView");
   const blogSection = document.getElementById("blog");
-  const pageTitle = document.title;
   const categories = [...new Set(posts.map((post) => post.category))].sort();
+  let homeDocTitle = document.title;
+  let isViewingArticle = false;
 
   const currentYear = document.getElementById("currentYear");
   if (currentYear) currentYear.textContent = String(new Date().getFullYear());
-  categories.forEach((category) => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categoryFilter.appendChild(option);
-  });
 
-  function makeCard(post) {
+  function populateCategories() {
+    const selected = categoryFilter.value || "all";
+    const allOpt = categoryFilter.querySelector('option[value="all"]');
+    categoryFilter.replaceChildren();
+    if (allOpt) categoryFilter.appendChild(allOpt);
+    categories.forEach((category) => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = translateCategory(category);
+      categoryFilter.appendChild(option);
+    });
+    categoryFilter.value = selected;
+  }
+  populateCategories();
+
+  function makeCard(rawPost) {
+    const post = getLocalizedPost(rawPost);
+    const t = getBlogLocale();
     const card = document.createElement("article");
     card.className = "blog-card";
     const link = document.createElement("a");
     link.className = "blog-read-link";
     link.href = `#blog/${encodeURIComponent(post.slug)}`;
-    link.setAttribute("aria-label", `Read ${post.title}`);
-    link.textContent = "Read article";
+    link.setAttribute("aria-label", `${t.readArticle}: ${post.title}`);
+    link.textContent = t.readArticle;
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "→";
+    arrow.textContent = (document.documentElement.dir === "rtl") ? "←" : "→";
     link.appendChild(arrow);
 
     const img = document.createElement("img");
@@ -426,9 +647,9 @@
     meta.className = "blog-meta";
     const category = document.createElement("span");
     category.className = "blog-category";
-    category.textContent = post.category;
+    category.textContent = translateCategory(post.category);
     const time = document.createElement("span");
-    time.textContent = post.time;
+    time.textContent = translateTime(post.time);
     meta.append(category, time);
 
     const title = document.createElement("h3");
@@ -441,15 +662,26 @@
   }
 
   function renderPosts() {
+    const t = getBlogLocale();
+    if (isViewingArticle && homeDocTitle) {
+      document.title = homeDocTitle;
+    }
+    isViewingArticle = false;
     blogContent.hidden = false;
     articleView.hidden = true;
     articleView.replaceChildren();
-    document.title = pageTitle;
     const query = searchInput.value.trim().toLocaleLowerCase();
     const category = categoryFilter.value;
-    const visiblePosts = posts.filter((post) => {
+    const visiblePosts = posts.filter((rawPost) => {
+      const post = getLocalizedPost(rawPost);
       const matchesCategory = category === "all" || post.category === category;
-      const searchableText = [post.title, post.summary, post.category, ...post.paragraphs]
+      const searchableText = [
+        post.title,
+        post.summary,
+        post.category,
+        translateCategory(post.category),
+        ...post.paragraphs
+      ]
         .join(" ")
         .toLocaleLowerCase();
       return matchesCategory && searchableText.includes(query);
@@ -459,21 +691,27 @@
     if (visiblePosts.length === 0) {
       const empty = document.createElement("p");
       empty.className = "blog-empty-state";
-      empty.textContent = "No articles match that search. Try another word or choose a different topic.";
+      empty.textContent = t.noMatch;
       postGrid.appendChild(empty);
     } else {
       visiblePosts.forEach((post) => postGrid.appendChild(makeCard(post)));
     }
-    postCount.textContent = `${visiblePosts.length} ${visiblePosts.length === 1 ? "article" : "articles"}`;
+    postCount.textContent = `${visiblePosts.length} ${visiblePosts.length === 1 ? t.articleOne : t.articleMany}`;
   }
 
-  function renderArticle(post) {
+  function renderArticle(rawPost) {
+    const post = getLocalizedPost(rawPost);
+    const t = getBlogLocale();
+    if (!isViewingArticle) {
+      homeDocTitle = document.title;
+    }
+    isViewingArticle = true;
     blogContent.hidden = true;
     articleView.hidden = false;
     const back = document.createElement("a");
     back.className = "blog-article-back";
     back.href = "#blog";
-    back.textContent = "← All articles";
+    back.textContent = t.allArticles;
 
     const cover = document.createElement("img");
     cover.className = "blog-article-cover";
@@ -487,9 +725,9 @@
     const meta = document.createElement("div");
     meta.className = "blog-article-meta";
     const category = document.createElement("strong");
-    category.textContent = post.category;
+    category.textContent = translateCategory(post.category);
     const time = document.createElement("span");
-    time.textContent = post.time;
+    time.textContent = translateTime(post.time);
     meta.append(category, time);
 
     const title = document.createElement("h1");
@@ -509,7 +747,7 @@
     const takeaway = document.createElement("div");
     takeaway.className = "blog-takeaway";
     const takeawayLabel = document.createElement("strong");
-    takeawayLabel.textContent = "Try this";
+    takeawayLabel.textContent = t.tryThis;
     const takeawayText = document.createElement("span");
     takeawayText.textContent = post.takeaway;
     takeaway.append(takeawayLabel, takeawayText);
@@ -518,19 +756,20 @@
     const cta = document.createElement("aside");
     cta.className = "blog-article-cta";
     const ctaTitle = document.createElement("h2");
-    ctaTitle.textContent = "Ready for your next step?";
+    ctaTitle.textContent = t.readyTitle;
     const ctaCopy = document.createElement("p");
-    ctaCopy.textContent = "Find a learning path that fits your goals with S+ Academy.";
+    ctaCopy.textContent = t.readyCopy;
     const ctaLink = document.createElement("a");
-    ctaLink.href = "test.html";
-    ctaLink.textContent = "Check your English level";
+    ctaLink.href = window.SplusI18n ? window.SplusI18n.withLang("test.html") : "test.html";
+    ctaLink.textContent = t.checkLevel;
     cta.append(ctaTitle, ctaCopy, ctaLink);
 
     articleView.replaceChildren(back, cover, meta, title, intro, body, cta);
-    document.title = `${post.title} | S+ Academy Blog`;
+    document.title = `${post.title} | ${t.blogSuffix || "S+ Academy Blog"}`;
   }
 
-  function renderRoute() {
+  function renderRoute(shouldScroll = true) {
+    const t = getBlogLocale();
     const articlePrefix = "#blog/";
     const postSlug = window.location.hash.startsWith(articlePrefix)
       ? decodeURIComponent(window.location.hash.slice(articlePrefix.length))
@@ -543,22 +782,40 @@
         renderPosts();
         const empty = document.createElement("p");
         empty.className = "blog-empty-state";
-        empty.textContent = "That article could not be found. Browse all of our English learning guides below.";
+        empty.textContent = t.notFound;
         postGrid.prepend(empty);
       }
-      blogSection.scrollIntoView({ block: "start" });
+      if (shouldScroll) blogSection.scrollIntoView({ block: "start" });
       return;
     }
 
     renderPosts();
   }
 
+  function syncAndRender(shouldScroll = false) {
+    const lang = getActiveLang();
+    renderRoute(shouldScroll);
+    if (lang !== "en" && !(window.SPLUS_BLOG_TRANSLATIONS && window.SPLUS_BLOG_TRANSLATIONS[lang])) {
+      ensureBlogLanguage(lang).then(() => {
+        if (getActiveLang() === lang) {
+          populateCategories();
+          renderRoute(false);
+        }
+      });
+    }
+  }
+
   searchInput.addEventListener("input", renderPosts);
   categoryFilter.addEventListener("change", renderPosts);
+  window.addEventListener("splus:langchange", () => {
+    homeDocTitle = document.title;
+    populateCategories();
+    syncAndRender(false);
+  });
   window.addEventListener("hashchange", () => {
     if (window.location.hash === "#blog" || window.location.hash.startsWith("#blog/")) {
-      renderRoute();
+      syncAndRender(true);
     }
   });
-  renderRoute();
+  syncAndRender(false);
 })();

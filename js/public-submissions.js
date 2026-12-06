@@ -92,6 +92,26 @@ function syncSubmissionToWorkspace(functionName, payload, reference) {
       attempts: 1,
       status: "Received"
     });
+
+    // Queue an in-app notice for the student who submitted the booking.
+    try {
+      const studentKey = "splus_student_notifications_v1";
+      const studentNotifications = JSON.parse(localStorage.getItem(studentKey) || "[]");
+      const list = Array.isArray(studentNotifications) ? studentNotifications : [];
+      list.unshift({
+        id: `local-${Date.now()}`,
+        email: payload.email || "",
+        reference,
+        title: "Booking request received",
+        body: `We received your ${progTitle} booking request for ${payload.requestedDate || "a date to be confirmed"} at ${payload.requestedTime || "a time to be confirmed"}. Reference: ${reference}.`,
+        status: "pending",
+        created_at: new Date().toISOString(),
+        read_at: null
+      });
+      localStorage.setItem(studentKey, JSON.stringify(list.slice(0, 100)));
+    } catch (e) {
+      console.warn("Could not queue student booking notification:", e);
+    }
   } else if (functionName === "submit-student-application") {
     store.student_applications = store.student_applications || [];
     store.student_applications.unshift({
@@ -113,6 +133,7 @@ function syncSubmissionToWorkspace(functionName, payload, reference) {
       phone: payload.phone,
       country: payload.country || "Morocco",
       spec: payload.specialization || "English Instructor",
+      techCheck: payload.techCheck || null,
       status: "Under Review",
       submitted: new Date().toLocaleDateString("fr-FR")
     });
