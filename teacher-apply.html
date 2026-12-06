@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teacher Application | S+ English Academy</title>
   <meta name="description" content="Apply to join S+ English Academy as an English teacher through our guided chat-style application form." />
+  <script src="js/site-i18n.js"></script>
 
   <style>
     :root {
@@ -14,9 +15,10 @@
       --text: #0f1230;
       --muted: #697086;
       --line: #d8dff0;
-      --primary: #5e2ca5;
-      --primary-2: #3d66e6;
-      --accent: #35d0c8;
+      --primary: #642B83;
+      --orchid: #B753D2;
+      --primary-2: #2D67E8;
+      --accent: #2ED1C7;
       --shadow: 0 18px 50px rgba(22, 26, 68, 0.12);
       --radius: 24px;
       --serif: Georgia, "Times New Roman", serif;
@@ -33,6 +35,42 @@
       color: var(--text);
       background: linear-gradient(135deg, #f7f8fd 0%, #f3f5ff 30%, #f9fbff 100%);
       line-height: 1.6;
+    }
+
+    body.rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    body.rtl .bubble.bot {
+      border-top-left-radius: 18px;
+      border-top-right-radius: 6px;
+    }
+
+    body.rtl .bubble.user {
+      border-top-right-radius: 18px;
+      border-top-left-radius: 6px;
+    }
+
+    body.rtl .choice-btn {
+      text-align: right;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      border-radius: 12px;
+      border: 1px solid #d8dff0;
+      background: #fff;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -438,6 +476,387 @@
       display: none !important;
     }
 
+    /* =========================================================
+       S+ TEACHER TECHNICAL READINESS CHECK (LOGO PALETTE)
+       ========================================================= */
+    .tc-suite {
+      display: grid;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .tc-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(45, 103, 232, 0.22);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 28px rgba(15, 18, 48, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tc-card.is-passed {
+      border-color: rgba(46, 209, 199, 0.65);
+      box-shadow: 0 10px 28px rgba(46, 209, 199, 0.12);
+    }
+
+    .tc-card.is-failed {
+      border-color: rgba(183, 83, 210, 0.65);
+      box-shadow: 0 10px 28px rgba(100, 43, 131, 0.10);
+    }
+
+    .tc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .tc-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(100, 43, 131, 0.11), rgba(45, 103, 232, 0.12));
+      color: var(--primary);
+      border: 1px solid rgba(100, 43, 131, 0.16);
+    }
+
+    .tc-card.is-passed .tc-icon-badge {
+      background: linear-gradient(135deg, rgba(46, 209, 199, 0.2), rgba(45, 103, 232, 0.14));
+      color: #0f766e;
+      border-color: rgba(46, 209, 199, 0.45);
+    }
+
+    .tc-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .tc-sub {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tc-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(45, 103, 232, 0.09);
+      color: var(--primary-2);
+      border: 1px solid rgba(45, 103, 232, 0.2);
+    }
+
+    .tc-pill.is-passed {
+      background: rgba(46, 209, 199, 0.16);
+      color: #0f766e;
+      border-color: rgba(46, 209, 199, 0.55);
+    }
+
+    .tc-pill.is-failed {
+      background: rgba(183, 83, 210, 0.14);
+      color: var(--primary);
+      border-color: rgba(183, 83, 210, 0.48);
+    }
+
+    .tc-btn {
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .tc-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    .tc-btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(100, 43, 131, 0.22);
+    }
+
+    .tc-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(45, 103, 232, 0.28);
+    }
+
+    .tc-btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: rgba(100, 43, 131, 0.35);
+    }
+
+    .tc-btn-outline:hover:not(:disabled) {
+      border-color: var(--primary-2);
+      color: var(--primary-2);
+    }
+
+    .tc-cam-preview-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tc-cam-video {
+      width: 176px;
+      height: 100px;
+      border-radius: 12px;
+      background: #0f1230;
+      object-fit: cover;
+      border: 1.5px solid rgba(45, 103, 232, 0.28);
+    }
+
+    .tc-cam-meta {
+      display: grid;
+      gap: 4px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tc-cam-meta strong {
+      color: var(--text);
+    }
+
+    .tc-mic-body {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .tc-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tc-meter-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #eef1fb;
+      overflow: hidden;
+      border: 1px solid rgba(45, 103, 232, 0.16);
+    }
+
+    .tc-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--orchid), var(--primary-2), var(--accent));
+      transition: width 0.08s linear;
+    }
+
+    .tc-audio-player {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+    }
+
+    .tc-mic-confirm {
+      text-align: center;
+      display: grid;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .tc-mic-confirm-q {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .tc-mic-confirm-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tc-net-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tc-metric-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #f8faff;
+      border: 1.5px solid rgba(45, 103, 232, 0.18);
+      display: grid;
+      gap: 8px;
+    }
+
+    .tc-metric-box.is-pass {
+      background: rgba(46, 209, 199, 0.09);
+      border-color: rgba(46, 209, 199, 0.55);
+    }
+
+    .tc-metric-box.is-fail {
+      background: rgba(183, 83, 210, 0.07);
+      border-color: rgba(183, 83, 210, 0.45);
+    }
+
+    .tc-metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tc-metric-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .tc-metric-mini-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .tc-metric-box.is-pass .tc-metric-mini-ico {
+      background: linear-gradient(135deg, #0d9488, var(--accent));
+    }
+
+    .tc-metric-state-ico {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .tc-metric-box.is-pass .tc-metric-state-ico {
+      color: #0f766e;
+    }
+
+    .tc-metric-box.is-fail .tc-metric-state-ico {
+      color: var(--primary);
+    }
+
+    .tc-metric-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tc-metric-box.is-pass .tc-metric-val {
+      color: #0f766e;
+    }
+
+    .tc-metric-box.is-fail .tc-metric-val {
+      color: var(--primary);
+    }
+
+    .tc-metric-val small {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-left: 3px;
+    }
+
+    .tc-metric-target {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .tc-metric-box.is-pass .tc-metric-target {
+      color: #0f766e;
+    }
+
+    .tc-metric-warn {
+      margin-top: 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(183, 83, 210, 0.10);
+      border: 1px solid rgba(183, 83, 210, 0.34);
+      color: var(--primary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .tc-inline-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(100, 43, 131, 0.08);
+      color: var(--primary);
+      border: 1px solid rgba(183, 83, 210, 0.32);
+    }
+
+    .tc-inline-note.is-ok {
+      background: rgba(46, 209, 199, 0.14);
+      color: #0f766e;
+      border-color: rgba(46, 209, 199, 0.45);
+    }
+
+    .tc-footer-gate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(100, 43, 131, 0.07), rgba(45, 103, 232, 0.07), rgba(46, 209, 199, 0.09));
+      border: 1px solid rgba(45, 103, 232, 0.22);
+    }
+
+    .tc-gate-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     @media (max-width: 980px) {
       .hero-grid,
       .info-grid,
@@ -455,7 +874,8 @@
       .hero-grid,
       .info-grid,
       .footer-grid,
-      .choice-grid {
+      .choice-grid,
+      .tc-net-grid {
         grid-template-columns: 1fr;
       }
 
@@ -490,28 +910,30 @@
       </a>
 
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#programs">Programs</a>
-        <a href="booking.html">Book a Class</a>
-        <a href="teacher-apply.html" class="active">Apply</a>
-        <a href="test.html">Test Your Level</a>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#about" data-i18n="nav.about">About</a>
+        <a href="index.html#programs" data-i18n="nav.programs">Programs</a>
+        <a href="booking.html" data-i18n="nav.booking">Book a Class</a>
+        <a href="teacher-apply.html" class="active" data-i18n="nav.apply">Apply</a>
+        <a href="test.html" data-i18n="nav.test">Test Your Level</a>
       </nav>
 
-      <a class="btn btn-primary" href="test.html">Test Your Level</a>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="test.html" data-i18n="nav.cta">Test Your Level</a>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Teaching Opportunity</div>
-        <h1>Join the S+ Academy teaching team.</h1>
-        <p class="lead">We are looking for strong, professional English teachers who can deliver high-quality live Zoom lessons to ambitious students and professionals.</p>
-        <p class="sub">Instead of filling in a cold form, applicants can complete a guided chat-style application. The assistant asks one question at a time, keeps the process simple, and submits everything directly by email.</p>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Teaching Opportunity</div>
+        <h1 data-i18n="hero.title">Join the S+ Academy teaching team.</h1>
+        <p class="lead" data-i18n="hero.lead">We are looking for strong, professional English teachers who can deliver high-quality live lessons through our built-in website video service to ambitious students and professionals.</p>
+        <p class="sub" data-i18n="hero.sub">Instead of filling in a cold form, applicants can complete a guided chat-style application. The assistant asks one question at a time, keeps the process simple, and submits everything directly by email.</p>
         <div class="hero-actions">
-          <a href="#teacherAssistant" class="btn btn-primary">Start Application</a>
-          <a href="index.html#teachers" class="btn btn-outline">View Teacher Section</a>
+          <a href="#teacherAssistant" class="btn btn-primary" data-i18n="hero.startBtn">Start Application</a>
+          <a href="index.html#teachers" class="btn btn-outline" data-i18n="hero.teachersBtn">View Teacher Section</a>
         </div>
       </div>
 
@@ -524,23 +946,23 @@
   <section>
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">What We Need</div>
-        <h2>A guided teacher application</h2>
-        <p>The assistant asks clear questions step by step, then securely stores your application for the academy to review.</p>
+        <div class="eyebrow" data-i18n="what.eyebrow">What We Need</div>
+        <h2 data-i18n="what.title">A guided teacher application</h2>
+        <p data-i18n="what.sub">The assistant asks clear questions step by step, then securely stores your application for the academy to review.</p>
       </div>
 
       <div class="info-grid">
         <div class="info-card">
-          <h3>Easy to complete</h3>
-          <p>Applicants answer one question at a time instead of dealing with a long form all at once.</p>
+          <h3 data-i18n="what.c1Title">Easy to complete</h3>
+          <p data-i18n="what.c1Text">Applicants answer one question at a time instead of dealing with a long form all at once.</p>
         </div>
         <div class="info-card">
-          <h3>Professional screening</h3>
-          <p>The questions cover teaching background, certification, experience, availability, and motivation.</p>
+          <h3 data-i18n="what.c2Title">Professional screening</h3>
+          <p data-i18n="what.c2Text">The questions cover teaching background, certification, experience, availability, and motivation.</p>
         </div>
         <div class="info-card">
-          <h3>Direct submission</h3>
-          <p>Once the chat is complete, the application is submitted to your email automatically.</p>
+          <h3 data-i18n="what.c3Title">Camera, mic &amp; speed check</h3>
+          <p data-i18n="what.c3Text">Every candidate passes an integrated 720p+ camera, clear microphone playback, and high-speed internet check.</p>
         </div>
       </div>
     </div>
@@ -549,15 +971,15 @@
   <section id="teacherAssistant">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">Interactive Application</div>
-        <h2>Teacher application assistant</h2>
-        <p>This assistant asks the candidate the right questions, shows a final summary, and then sends the completed application.</p>
+        <div class="eyebrow" data-i18n="assistant.eyebrow">Interactive Application</div>
+        <h2 data-i18n="assistant.title">Teacher application assistant</h2>
+        <p data-i18n="assistant.sub">This assistant asks the candidate the right questions, shows a final summary, and then sends the completed application.</p>
       </div>
 
       <div class="assistant-shell">
         <div class="assistant-top">
-          <h3>S+ Teacher Application Assistant</h3>
-          <p>Answer the questions • Review your application • Submit to S+ Academy</p>
+          <h3 data-i18n="assistant.topTitle">S+ Teacher Application Assistant</h3>
+          <p data-i18n="assistant.topSub">Answer the questions • Review your application • Submit to S+ Academy</p>
         </div>
 
         <div class="assistant-body">
@@ -575,32 +997,1149 @@
       <div class="footer-grid">
         <div>
           <h4>S+ Academy</h4>
-          <p>An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
+          <p data-i18n="footer.about">An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4 data-i18n="footer.linksTitle">Quick Links</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#programs">Programs</a></li>
-            <li><a href="booking.html">Book a Class</a></li>
-            <li><a href="test.html">Test Your Level</a></li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="index.html#programs" data-i18n="nav.programs">Programs</a></li>
+            <li><a href="booking.html" data-i18n="nav.booking">Book a Class</a></li>
+            <li><a href="test.html" data-i18n="nav.test">Test Your Level</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
-          <p><strong>Email:</strong><br>contact.englishcourse94@gmail.com</p>
-          <p><strong>Phone / WhatsApp:</strong><br>+212 718 613 036</p>
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <p><strong data-i18n="footer.emailLabel">Email:</strong><br>contact.englishcourse94@gmail.com</p>
+          <p><strong data-i18n="footer.phoneLabel">Phone / WhatsApp:</strong><br>+212 718 613 036</p>
         </div>
       </div>
       <div class="bottom">
-        <span>© 2026 S+ English Academy. All rights reserved.</span>
-        <span>Live via Zoom</span>
+        <span data-i18n="footer.copyright">© 2026 S+ English Academy. All rights reserved.</span>
       </div>
     </div>
   </footer>
 
   <script type="module">
     import { submitPublicRequest } from "./js/public-submissions.js";
+
+    const teacherDict = {
+      en: {
+        pageTitle: "Teacher Application | S+ English Academy",
+        nav: { home: "Home", about: "About", programs: "Programs", booking: "Book a Class", apply: "Apply", test: "Test Your Level", cta: "Test Your Level" },
+        hero: {
+          eyebrow: "Teaching Opportunity",
+          title: "Join the S+ Academy teaching team.",
+          lead: "We are looking for strong, professional English teachers who can deliver high-quality live lessons through our built-in website video service to ambitious students and professionals.",
+          sub: "Instead of filling in a cold form, applicants can complete a guided chat-style application. The assistant asks one question at a time, keeps the process simple, and submits everything directly by email.",
+          startBtn: "Start Application",
+          teachersBtn: "View Teacher Section"
+        },
+        what: {
+          eyebrow: "What We Need",
+          title: "A guided teacher application",
+          sub: "The assistant asks clear questions step by step, then securely stores your application for the academy to review.",
+          c1Title: "Easy to complete",
+          c1Text: "Applicants answer one question at a time instead of dealing with a long form all at once.",
+          c2Title: "Professional screening",
+          c2Text: "The questions cover teaching background, certification, experience, availability, and motivation.",
+          c3Title: "Camera, mic & speed check",
+          c3Text: "Every candidate passes an integrated 720p+ camera, clear microphone playback, and high-speed internet check."
+        },
+        assistant: {
+          eyebrow: "Interactive Application",
+          title: "Teacher application assistant",
+          sub: "This assistant asks the candidate the right questions, shows a final summary, and then sends the completed application.",
+          topTitle: "S+ Teacher Application Assistant",
+          topSub: "Answer the questions • Review your application • Submit to S+ Academy"
+        },
+        footer: {
+          about: "An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.",
+          linksTitle: "Quick Links",
+          contactTitle: "Contact",
+          emailLabel: "Email:",
+          phoneLabel: "Phone / WhatsApp:",
+          copyright: "© 2026 S+ English Academy. All rights reserved."
+        },
+        experienceOpts: [
+          { value: "Less than 1 year", label: "Less than 1 year" },
+          { value: "1 to 2 years", label: "1 to 2 years" },
+          { value: "3 to 5 years", label: "3 to 5 years" },
+          { value: "More than 5 years", label: "More than 5 years" }
+        ],
+        certOpts: [
+          { value: "Yes — TESOL / TEFL / CELTA / equivalent", label: "Yes — TESOL / TEFL / CELTA / equivalent" },
+          { value: "Yes — other teaching qualification", label: "Yes — other teaching qualification" },
+          { value: "No certificate yet", label: "No certificate yet" }
+        ],
+        specOpts: [
+          { value: "Business English", label: "Business English" },
+          { value: "Exam Preparation", label: "Exam Preparation" },
+          { value: "General English", label: "General English" },
+          { value: "Conversation / Speaking", label: "Conversation / Speaking" },
+          { value: "Private Tutoring", label: "Private Tutoring" }
+        ],
+        flow: {
+          welcome: "Welcome to S+ Academy. Thank you for your interest in joining our teaching team.",
+          intro: "I will ask you a few short questions, run a quick camera/mic/internet readiness test, and submit your application.",
+          continueBtn: "Continue",
+          askName: "What is your full name?",
+          nameLabel: "Full name",
+          namePlaceholder: "Your full name",
+          errName: "Please enter your full name.",
+          askEmail: "What is your email address?",
+          emailLabel: "Email address",
+          emailPlaceholder: "name@example.com",
+          errEmail: "Please enter a valid email address.",
+          askPhone: "What is your phone or WhatsApp number?",
+          phoneLabel: "Phone / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          errPhone: "Please enter your phone number.",
+          askCountry: "Which country are you based in?",
+          countryLabel: "Country",
+          countryPlaceholder: "Your country",
+          errCountry: "Please enter your country.",
+          askExperience: "How much English teaching experience do you have?",
+          askCert: "Do you hold an English teaching certificate?",
+          askSpec: "Which area do you feel most comfortable teaching?",
+          askAvailability: "Please describe your general availability for teaching classes.",
+          availLabel: "Availability",
+          availPlaceholder: "Example: Monday to Friday evenings, weekends flexible...",
+          errAvail: "Please enter your availability.",
+          askWhyJoin: "Why would you like to join S+ Academy?",
+          whyLabel: "Why do you want to join?",
+          whyPlaceholder: "Tell us briefly why you would like to teach with S+ Academy...",
+          errWhy: "Please enter your answer.",
+          techBot: "Before you submit, please complete and pass our mandatory Teacher Readiness Check: 720p+ Camera, clear 5-second Microphone playback, and Network Speed (Ping ≤ 100 ms, Jitter < 30 ms, Download > 50 Mbps, Upload > 10 Mbps).",
+          techPassedUser: "All Readiness Checks Passed ✓",
+          summaryBot: "Thank you. Please review your application and verified technical readiness results before submitting.",
+          sumName: "Full Name:",
+          sumEmail: "Email:",
+          sumPhone: "Phone:",
+          sumCountry: "Country:",
+          sumExp: "Teaching Experience:",
+          sumCert: "Certification:",
+          sumSpec: "Specialization:",
+          sumAvail: "Availability:",
+          sumWhy: "Why Join S+ Academy:",
+          sumTech: "Technical Readiness Check:",
+          sumTechPassed: "✓ Passed",
+          sumCam: "Camera:",
+          sumMic: "Mic: Verified Clear",
+          sumPing: "Ping:",
+          sumJitter: "Jitter:",
+          sumDown: "Download:",
+          sumUp: "Upload:",
+          submitBtn: "Submit Application",
+          retestTechBtn: "Re-run Tech Check",
+          restartBtn: "Start Over",
+          readyBot: "Your application is ready to submit securely to S+ Academy.",
+          readyTitle: "Application ready",
+          readyDesc: "Complete the security check to submit your application.",
+          finalSubmitBtn: "Send Application",
+          newAppBtn: "Start New Application",
+          submitting: "Submitting your application...",
+          submitted: "Your application was submitted successfully. S+ Academy will contact you soon."
+        },
+        tech: {
+          camTitle: "Camera Check",
+          camSub: "Resolution (720p+) & brightness",
+          readyPill: "Ready",
+          camBtn: "Test Camera",
+          micTitle: "Microphone Check",
+          micSub: "5-second record & clear playback check",
+          micBtn: "Record 5s",
+          micRecordingLbl: "Recording 5s…",
+          micSpeakLbl: "Speak clearly ({s}s)…",
+          micConfirmQ: "Did you hear yourself clearly without static?",
+          micYesBtn: "Yes, sounds good",
+          micNoBtn: "No, Try Again",
+          netTitle: "Network Speed",
+          netSub: "Ping, jitter, download & upload",
+          testingPill: "Testing…",
+          retestBtn: "Retest",
+          pingLbl: "Ping",
+          pingTitle: "Round-trip latency",
+          pingTarget: "TARGET: <= 100 MS",
+          pingTargetPass: "✓ MEETS <= 100 MS REQUIREMENT",
+          pingWarn: "⚠ We require a ping of 100ms or less for stable live classes. High latency causes audio delays.",
+          jitterLbl: "Jitter",
+          jitterTitle: "Latency variation",
+          jitterTarget: "TARGET: < 30 MS",
+          jitterTargetPass: "✓ MEETS < 30 MS REQUIREMENT",
+          jitterWarn: "⚠ High jitter causes choppy audio and video. A stable connection is essential.",
+          downLbl: "Download",
+          downTitle: "Download bandwidth",
+          downTarget: "TARGET: > 50 MBPS",
+          downTargetPass: "✓ MEETS > 50 MBPS REQUIREMENT",
+          downWarn: "⚠ Download speed must exceed 50 Mbps for smooth multi-participant HD video.",
+          upLbl: "Upload",
+          upTitle: "Upload bandwidth",
+          upTarget: "TARGET: > 10 MBPS",
+          upTargetPass: "✓ MEETS > 10 MBPS REQUIREMENT",
+          upWarn: "⚠ Upload speed must exceed 10 Mbps for crisp outgoing HD video & screen sharing.",
+          gatePending: "Complete all 3 checks above to unlock application submission.",
+          gateProgress: "{done} of 3 checks passed. Pass Camera (720p+), Microphone, and Network Speed to continue.",
+          gateAllOk: "✓ All 3 readiness checks passed! You can now review and submit your application.",
+          continueReview: "Continue to Review",
+          passedPill: "✓ Passed",
+          failedPill: "✕ Failed",
+          checkingPill: "Checking…",
+          recordingPill: "Recording…",
+          confirmAudioPill: "Confirm Audio",
+          tooQuietPill: "✕ Too Quiet",
+          retryBtn: "Retry",
+          rerecordBtn: "Re-record",
+          camHttpsErr: "Camera access requires HTTPS or localhost and browser camera permission.",
+          resLabel: "Resolution:",
+          resMeets: "(Meets 720p+)",
+          resBelow: "(Below 720p)",
+          lightLabel: "Lighting:",
+          lightGood: "Good ({b}/255)",
+          lightDark: "Too dark ({b}/255)",
+          camBelow720: "Detected {w}×{h}, which is below 720p (1280×720). Switch to an HD webcam and click Retry.",
+          camTooDark: "Camera image looks too dark. Uncover your lens or improve lighting and click Retry.",
+          camErr: "Camera error ({err}): Allow camera permission in your browser and click Retry.",
+          micHttpsErr: "Microphone access requires HTTPS or localhost and browser mic permission.",
+          micTooQuietNote: "No clear voice volume was detected. Please check your microphone and click Re-record while speaking normally.",
+          micDetectedNote: "Voice detected clearly! Press play above, then confirm below.",
+          micConfirmedNote: "Microphone clarity confirmed!",
+          micErr: "Microphone error ({err}): Allow microphone access in your browser and click Retry.",
+          unavailable: "Unavailable"
+        }
+      },
+      fr: {
+        pageTitle: "Candidature Enseignant | S+ English Academy",
+        nav: { home: "Accueil", about: "À propos", programs: "Programmes", booking: "Réserver un cours", apply: "Postuler", test: "Tester votre niveau", cta: "Tester votre niveau" },
+        hero: {
+          eyebrow: "Opportunité d'enseignement",
+          title: "Rejoignez l'équipe pédagogique S+ Academy.",
+          lead: "Nous recherchons des professeurs d'anglais compétents et professionnels pour animer des cours en direct via notre service vidéo intégré sur le site auprès d'étudiants et professionnels motivés.",
+          sub: "Plutôt que de remplir un long formulaire impersonnel, complétez une candidature guidée étape par étape et soumettez votre dossier facilement.",
+          startBtn: "Commencer la candidature",
+          teachersBtn: "Voir la section enseignants"
+        },
+        what: {
+          eyebrow: "Notre démarche",
+          title: "Une candidature enseignant guidée",
+          sub: "L'assistant pose des questions claires étape par étape puis enregistre votre candidature pour examen.",
+          c1Title: "Simple à compléter",
+          c1Text: "Répondez à une question à la fois au lieu de gérer un long formulaire d'un seul coup.",
+          c2Title: "Évaluation professionnelle",
+          c2Text: "Les questions couvrent parcours pédagogique, certifications, expérience, disponibilités et motivation.",
+          c3Title: "Test caméra, micro et débit",
+          c3Text: "Chaque candidat valide une caméra 720p+, un son micro clair et une connexion haut débit."
+        },
+        assistant: {
+          eyebrow: "Candidature interactive",
+          title: "Assistant de candidature enseignant",
+          sub: "Cet assistant pose les questions essentielles, affiche un récapitulatif final et envoie le dossier.",
+          topTitle: "Assistant S+ Candidature Enseignant",
+          topSub: "Répondez aux questions • Vérifiez le récapitulatif • Envoyez à S+ Academy"
+        },
+        footer: {
+          about: "Une académie d'anglais en ligne d'excellence pour les étudiants et professionnels ambitieux.",
+          linksTitle: "Liens rapides",
+          contactTitle: "Contact",
+          emailLabel: "E-mail :",
+          phoneLabel: "Téléphone / WhatsApp :",
+          copyright: "© 2026 S+ English Academy. Tous droits réservés."
+        },
+        experienceOpts: [
+          { value: "Less than 1 year", label: "Moins d'un an" },
+          { value: "1 to 2 years", label: "1 à 2 ans" },
+          { value: "3 to 5 years", label: "3 à 5 ans" },
+          { value: "More than 5 years", label: "Plus de 5 ans" }
+        ],
+        certOpts: [
+          { value: "Yes — TESOL / TEFL / CELTA / equivalent", label: "Oui — TESOL / TEFL / CELTA / équivalent" },
+          { value: "Yes — other teaching qualification", label: "Oui — autre diplôme d'enseignement" },
+          { value: "No certificate yet", label: "Pas encore de certification" }
+        ],
+        specOpts: [
+          { value: "Business English", label: "Anglais des affaires" },
+          { value: "Exam Preparation", label: "Préparation aux examens" },
+          { value: "General English", label: "Anglais général" },
+          { value: "Conversation / Speaking", label: "Conversation / Expression orale" },
+          { value: "Private Tutoring", label: "Cours particuliers" }
+        ],
+        flow: {
+          welcome: "Bienvenue à S+ Academy. Merci pour votre intérêt envers notre équipe pédagogique.",
+          intro: "Je vais vous poser quelques questions courtes, effectuer un test rapide caméra/micro/connexion et transmettre votre candidature.",
+          continueBtn: "Continuer",
+          askName: "Quel est votre nom complet ?",
+          nameLabel: "Nom complet",
+          namePlaceholder: "Votre nom complet",
+          errName: "Veuillez saisir votre nom complet.",
+          askEmail: "Quelle est votre adresse e-mail ?",
+          emailLabel: "Adresse e-mail",
+          emailPlaceholder: "nom@exemple.com",
+          errEmail: "Veuillez saisir une adresse e-mail valide.",
+          askPhone: "Quel est votre numéro de téléphone ou WhatsApp ?",
+          phoneLabel: "Téléphone / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          errPhone: "Veuillez saisir votre numéro de téléphone.",
+          askCountry: "Dans quel pays résidez-vous ?",
+          countryLabel: "Pays",
+          countryPlaceholder: "Votre pays",
+          errCountry: "Veuillez saisir votre pays.",
+          askExperience: "Quelle est votre expérience dans l'enseignement de l'anglais ?",
+          askCert: "Possédez-vous une certification d'enseignement de l'anglais ?",
+          askSpec: "Dans quel domaine êtes-vous le plus à l'aise pour enseigner ?",
+          askAvailability: "Décrivez vos disponibilités générales pour donner des cours.",
+          availLabel: "Disponibilités",
+          availPlaceholder: "Exemple : Lundi au vendredi en soirée, week-ends flexibles...",
+          errAvail: "Veuillez indiquer vos disponibilités.",
+          askWhyJoin: "Pourquoi souhaitez-vous rejoindre S+ Academy ?",
+          whyLabel: "Votre motivation",
+          whyPlaceholder: "Expliquez brièvement pourquoi vous souhaitez enseigner avec S+ Academy...",
+          errWhy: "Veuillez saisir votre réponse.",
+          techBot: "Avant d'envoyer votre dossier, veuillez réussir notre contrôle technique obligatoire : caméra 720p+, lecture claire du micro (5s) et débit réseau (Ping ≤ 100 ms, Gigue < 30 ms, Descendant > 50 Mbps, Montant > 10 Mbps).",
+          techPassedUser: "Tous les tests techniques sont réussis ✓",
+          summaryBot: "Merci. Veuillez vérifier votre candidature et vos résultats techniques avant l'envoi.",
+          sumName: "Nom complet :",
+          sumEmail: "E-mail :",
+          sumPhone: "Téléphone :",
+          sumCountry: "Pays :",
+          sumExp: "Expérience :",
+          sumCert: "Certification :",
+          sumSpec: "Spécialité :",
+          sumAvail: "Disponibilités :",
+          sumWhy: "Motivation :",
+          sumTech: "Contrôle technique :",
+          sumTechPassed: "✓ Validé",
+          sumCam: "Caméra :",
+          sumMic: "Micro : vérifié clair",
+          sumPing: "Ping :",
+          sumJitter: "Gigue :",
+          sumDown: "Descendant :",
+          sumUp: "Montant :",
+          submitBtn: "Envoyer la candidature",
+          retestTechBtn: "Refaire le test technique",
+          restartBtn: "Recommencer",
+          readyBot: "Votre candidature est prête à être envoyée en toute sécurité à S+ Academy.",
+          readyTitle: "Candidature prête",
+          readyDesc: "Effectuez la vérification de sécurité pour soumettre votre dossier.",
+          finalSubmitBtn: "Envoyer la candidature",
+          newAppBtn: "Nouvelle candidature",
+          submitting: "Envoi de votre candidature...",
+          submitted: "Votre candidature a été envoyée avec succès. S+ Academy vous contactera bientôt."
+        },
+        tech: {
+          camTitle: "Test caméra",
+          camSub: "Résolution (720p+) et luminosité",
+          readyPill: "Prêt",
+          camBtn: "Tester la caméra",
+          micTitle: "Test microphone",
+          micSub: "Enregistrement 5s et écoute",
+          micBtn: "Enregistrer 5s",
+          micRecordingLbl: "Enregistrement 5s…",
+          micSpeakLbl: "Parlez clairement ({s}s)…",
+          micConfirmQ: "Vous êtes-vous entendu(e) clairement sans parasite ?",
+          micYesBtn: "Oui, son clair",
+          micNoBtn: "Non, réessayer",
+          netTitle: "Débit réseau",
+          netSub: "Ping, gigue, descendant et montant",
+          testingPill: "Test en cours…",
+          retestBtn: "Retester",
+          pingLbl: "Ping",
+          pingTitle: "Latence aller-retour",
+          pingTarget: "OBJECTIF : <= 100 MS",
+          pingTargetPass: "✓ CONFORME <= 100 MS",
+          pingWarn: "⚠ Un ping de 100 ms ou moins est requis pour des cours en direct fluides.",
+          jitterLbl: "Gigue",
+          jitterTitle: "Variation de latence",
+          jitterTarget: "OBJECTIF : < 30 MS",
+          jitterTargetPass: "✓ CONFORME < 30 MS",
+          jitterWarn: "⚠ Une gigue élevée rend l'audio et la vidéo saccadés.",
+          downLbl: "Descendant",
+          downTitle: "Bande passante descendante",
+          downTarget: "OBJECTIF : > 50 MBPS",
+          downTargetPass: "✓ CONFORME > 50 MBPS",
+          downWarn: "⚠ Le débit descendant doit dépasser 50 Mbps pour une vidéo HD fluide.",
+          upLbl: "Montant",
+          upTitle: "Bande passante montante",
+          upTarget: "OBJECTIF : > 10 MBPS",
+          upTargetPass: "✓ CONFORME > 10 MBPS",
+          upWarn: "⚠ Le débit montant doit dépasser 10 Mbps pour une image HD et un partage d'écran nets.",
+          gatePending: "Validez les 3 tests ci-dessus pour débloquer l'envoi.",
+          gateProgress: "{done} sur 3 tests réussis. Validez caméra (720p+), micro et réseau pour continuer.",
+          gateAllOk: "✓ Les 3 contrôles sont validés ! Vous pouvez vérifier et envoyer votre candidature.",
+          continueReview: "Passer au récapitulatif",
+          passedPill: "✓ Réussi",
+          failedPill: "✕ Échec",
+          checkingPill: "Vérification…",
+          recordingPill: "Enregistrement…",
+          confirmAudioPill: "Confirmer l'audio",
+          tooQuietPill: "✕ Trop faible",
+          retryBtn: "Réessayer",
+          rerecordBtn: "Réenregistrer",
+          camHttpsErr: "L'accès à la caméra nécessite HTTPS ou localhost et l'autorisation du navigateur.",
+          resLabel: "Résolution :",
+          resMeets: "(Conforme 720p+)",
+          resBelow: "(Sous 720p)",
+          lightLabel: "Luminosité :",
+          lightGood: "Bonne ({b}/255)",
+          lightDark: "Trop sombre ({b}/255)",
+          camBelow720: "Détecté {w}×{h}, inférieur au 720p (1280×720). Utilisez une webcam HD puis réessayez.",
+          camTooDark: "L'image est trop sombre. Améliorez l'éclairage puis cliquez sur Réessayer.",
+          camErr: "Erreur caméra ({err}) : autorisez l'accès à la caméra puis réessayez.",
+          micHttpsErr: "L'accès au micro nécessite HTTPS ou localhost et l'autorisation du navigateur.",
+          micTooQuietNote: "Aucune voix claire détectée. Vérifiez votre micro et réessayez en parlant normalement.",
+          micDetectedNote: "Voix détectée clairement ! Écoutez l'enregistrement ci-dessus puis confirmez.",
+          micConfirmedNote: "Clarté du microphone confirmée !",
+          micErr: "Erreur microphone ({err}) : autorisez le micro dans votre navigateur puis réessayez.",
+          unavailable: "Indisponible"
+        }
+      },
+      es: {
+        pageTitle: "Solicitud de Profesor | S+ English Academy",
+        nav: { home: "Inicio", about: "Nosotros", programs: "Programas", booking: "Reservar clase", apply: "Solicitar", test: "Prueba tu nivel", cta: "Prueba tu nivel" },
+        hero: {
+          eyebrow: "Oportunidad docente",
+          title: "Únete al equipo docente de S+ Academy.",
+          lead: "Buscamos profesores de inglés profesionales capaces de impartir clases en vivo mediante nuestro servicio de video integrado en el sitio web para estudiantes y profesionales ambiciosos.",
+          sub: "En lugar de un formulario frío, completa una solicitud guiada paso a paso y envíala directamente en minutos.",
+          startBtn: "Iniciar solicitud",
+          teachersBtn: "Ver sección de profesores"
+        },
+        what: {
+          eyebrow: "Qué buscamos",
+          title: "Una solicitud docente guiada",
+          sub: "El asistente formula preguntas claras paso a paso y guarda tu solicitud de forma segura para revisión.",
+          c1Title: "Fácil de completar",
+          c1Text: "Respondes una pregunta a la vez en lugar de enfrentarte a un formulario largo.",
+          c2Title: "Evaluación profesional",
+          c2Text: "Las preguntas cubren formación, certificación, experiencia, disponibilidad y motivación.",
+          c3Title: "Prueba de cámara, micro y red",
+          c3Text: "Cada candidato valida cámara 720p+, audio claro de micrófono y conexión de alta velocidad."
+        },
+        assistant: {
+          eyebrow: "Solicitud interactiva",
+          title: "Asistente de solicitud docente",
+          sub: "Este asistente realiza las preguntas clave, muestra un resumen final y envía tu candidatura.",
+          topTitle: "Asistente S+ de Solicitud Docente",
+          topSub: "Responde las preguntas • Revisa tu solicitud • Envía a S+ Academy"
+        },
+        footer: {
+          about: "Una academia de inglés en línea para estudiantes y profesionales que buscan fluidez, confianza y progreso.",
+          linksTitle: "Enlaces rápidos",
+          contactTitle: "Contacto",
+          emailLabel: "Correo:",
+          phoneLabel: "Teléfono / WhatsApp:",
+          copyright: "© 2026 S+ English Academy. Todos los derechos reservados."
+        },
+        experienceOpts: [
+          { value: "Less than 1 year", label: "Menos de 1 año" },
+          { value: "1 to 2 years", label: "De 1 a 2 años" },
+          { value: "3 to 5 years", label: "De 3 a 5 años" },
+          { value: "More than 5 years", label: "Más de 5 años" }
+        ],
+        certOpts: [
+          { value: "Yes — TESOL / TEFL / CELTA / equivalent", label: "Sí — TESOL / TEFL / CELTA / equivalente" },
+          { value: "Yes — other teaching qualification", label: "Sí — otra titulación docente" },
+          { value: "No certificate yet", label: "Aún sin certificación" }
+        ],
+        specOpts: [
+          { value: "Business English", label: "Inglés de negocios" },
+          { value: "Exam Preparation", label: "Preparación de exámenes" },
+          { value: "General English", label: "Inglés general" },
+          { value: "Conversation / Speaking", label: "Conversación / Expresión oral" },
+          { value: "Private Tutoring", label: "Clases privadas" }
+        ],
+        flow: {
+          welcome: "Bienvenido a S+ Academy. Gracias por tu interés en unirte a nuestro equipo docente.",
+          intro: "Te haré unas breves preguntas, realizaremos una prueba rápida de cámara/micrófono/internet y enviaremos tu solicitud.",
+          continueBtn: "Continuar",
+          askName: "¿Cuál es tu nombre completo?",
+          nameLabel: "Nombre completo",
+          namePlaceholder: "Tu nombre completo",
+          errName: "Por favor escribe tu nombre completo.",
+          askEmail: "¿Cuál es tu correo electrónico?",
+          emailLabel: "Correo electrónico",
+          emailPlaceholder: "nombre@ejemplo.com",
+          errEmail: "Por favor introduce un correo válido.",
+          askPhone: "¿Cuál es tu número de teléfono o WhatsApp?",
+          phoneLabel: "Teléfono / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          errPhone: "Por favor introduce tu número de teléfono.",
+          askCountry: "¿En qué país resides?",
+          countryLabel: "País",
+          countryPlaceholder: "Tu país",
+          errCountry: "Por favor indica tu país.",
+          askExperience: "¿Cuánta experiencia tienes enseñando inglés?",
+          askCert: "¿Cuentas con un certificado de enseñanza de inglés?",
+          askSpec: "¿En qué área te sientes más cómodo enseñando?",
+          askAvailability: "Describe tu disponibilidad general para impartir clases.",
+          availLabel: "Disponibilidad",
+          availPlaceholder: "Ejemplo: Lunes a viernes por la tarde, fines de semana flexibles...",
+          errAvail: "Por favor indica tu disponibilidad.",
+          askWhyJoin: "¿Por qué te gustaría unirte a S+ Academy?",
+          whyLabel: "¿Por qué quieres unirte?",
+          whyPlaceholder: "Cuéntanos brevemente por qué deseas enseñar en S+ Academy...",
+          errWhy: "Por favor escribe tu respuesta.",
+          techBot: "Antes de enviar, supera nuestra comprobación técnica obligatoria: Cámara 720p+, grabación clara de 5s de micrófono y velocidad de red (Ping ≤ 100 ms, Jitter < 30 ms, Descarga > 50 Mbps, Subida > 10 Mbps).",
+          techPassedUser: "Todas las pruebas técnicas aprobadas ✓",
+          summaryBot: "Gracias. Revisa tu solicitud y los resultados técnicos verificados antes de enviarla.",
+          sumName: "Nombre completo:",
+          sumEmail: "Correo:",
+          sumPhone: "Teléfono:",
+          sumCountry: "País:",
+          sumExp: "Experiencia docente:",
+          sumCert: "Certificación:",
+          sumSpec: "Especialidad:",
+          sumAvail: "Disponibilidad:",
+          sumWhy: "Motivación:",
+          sumTech: "Comprobación técnica:",
+          sumTechPassed: "✓ Aprobada",
+          sumCam: "Cámara:",
+          sumMic: "Micro: audio verificado",
+          sumPing: "Ping:",
+          sumJitter: "Jitter:",
+          sumDown: "Descarga:",
+          sumUp: "Subida:",
+          submitBtn: "Enviar solicitud",
+          retestTechBtn: "Repetir prueba técnica",
+          restartBtn: "Empezar de nuevo",
+          readyBot: "Tu solicitud está lista para enviarse de forma segura a S+ Academy.",
+          readyTitle: "Solicitud lista",
+          readyDesc: "Completa la verificación de seguridad para enviar tu solicitud.",
+          finalSubmitBtn: "Enviar solicitud",
+          newAppBtn: "Nueva solicitud",
+          submitting: "Enviando tu solicitud...",
+          submitted: "Tu solicitud fue enviada con éxito. S+ Academy se pondrá en contacto pronto."
+        },
+        tech: {
+          camTitle: "Prueba de cámara",
+          camSub: "Resolución (720p+) e iluminación",
+          readyPill: "Listo",
+          camBtn: "Probar cámara",
+          micTitle: "Prueba de micrófono",
+          micSub: "Grabación de 5s y reproducción clara",
+          micBtn: "Grabar 5s",
+          micRecordingLbl: "Grabando 5s…",
+          micSpeakLbl: "Habla con claridad ({s}s)…",
+          micConfirmQ: "¿Te escuchaste con claridad y sin interferencias?",
+          micYesBtn: "Sí, suena bien",
+          micNoBtn: "No, reintentar",
+          netTitle: "Velocidad de red",
+          netSub: "Ping, jitter, descarga y subida",
+          testingPill: "Probando…",
+          retestBtn: "Repetir prueba",
+          pingLbl: "Ping",
+          pingTitle: "Latencia de ida y vuelta",
+          pingTarget: "OBJETIVO: <= 100 MS",
+          pingTargetPass: "✓ CUMPLE <= 100 MS",
+          pingWarn: "⚠ Requerimos un ping de 100 ms o menos para clases estables en vivo.",
+          jitterLbl: "Jitter",
+          jitterTitle: "Variación de latencia",
+          jitterTarget: "OBJETIVO: < 30 MS",
+          jitterTargetPass: "✓ CUMPLE < 30 MS",
+          jitterWarn: "⚠ Un jitter alto provoca audio y video entrecortados.",
+          downLbl: "Descarga",
+          downTitle: "Ancho de banda de descarga",
+          downTarget: "OBJETIVO: > 50 MBPS",
+          downTargetPass: "✓ CUMPLE > 50 MBPS",
+          downWarn: "⚠ La descarga debe superar los 50 Mbps para video HD fluido.",
+          upLbl: "Subida",
+          upTitle: "Ancho de banda de subida",
+          upTarget: "OBJETIVO: > 10 MBPS",
+          upTargetPass: "✓ CUMPLE > 10 MBPS",
+          upWarn: "⚠ La subida debe superar los 10 Mbps para transmitir video HD y compartir pantalla.",
+          gatePending: "Completa las 3 pruebas anteriores para desbloquear el envío.",
+          gateProgress: "{done} de 3 pruebas aprobadas. Supera cámara (720p+), micrófono y red para continuar.",
+          gateAllOk: "✓ ¡Las 3 comprobaciones aprobadas! Ya puedes revisar y enviar tu solicitud.",
+          continueReview: "Continuar al resumen",
+          passedPill: "✓ Aprobado",
+          failedPill: "✕ Fallido",
+          checkingPill: "Comprobando…",
+          recordingPill: "Grabando…",
+          confirmAudioPill: "Confirmar audio",
+          tooQuietPill: "✕ Muy bajo",
+          retryBtn: "Reintentar",
+          rerecordBtn: "Volver a grabar",
+          camHttpsErr: "El acceso a la cámara requiere HTTPS o localhost y permiso en el navegador.",
+          resLabel: "Resolución:",
+          resMeets: "(Cumple 720p+)",
+          resBelow: "(Menor a 720p)",
+          lightLabel: "Iluminación:",
+          lightGood: "Buena ({b}/255)",
+          lightDark: "Muy oscura ({b}/255)",
+          camBelow720: "Detectado {w}×{h}, inferior a 720p (1280×720). Usa una cámara HD y haz clic en Reintentar.",
+          camTooDark: "La imagen se ve muy oscura. Mejora la iluminación y pulsa Reintentar.",
+          camErr: "Error de cámara ({err}): permite el acceso a la cámara en tu navegador y pulsa Reintentar.",
+          micHttpsErr: "El acceso al micrófono requiere HTTPS o localhost y permiso en el navegador.",
+          micTooQuietNote: "No se detectó voz clara. Revisa tu micrófono y vuelve a grabar hablando normalmente.",
+          micDetectedNote: "¡Voz detectada con claridad! Reproduce arriba y confirma abajo.",
+          micConfirmedNote: "¡Claridad del micrófono confirmada!",
+          micErr: "Error de micrófono ({err}): permite el micrófono en tu navegador y pulsa Reintentar.",
+          unavailable: "No disponible"
+        }
+      },
+      pt: {
+        pageTitle: "Candidatura para Professor | S+ English Academy",
+        nav: { home: "Início", about: "Sobre", programs: "Programas", booking: "Agendar aula", apply: "Inscrever-se", test: "Testar nível", cta: "Testar nível" },
+        hero: {
+          eyebrow: "Oportunidade docente",
+          title: "Junte-se à equipe de professores da S+ Academy.",
+          lead: "Buscamos professores de inglês dedicados e profissionais para ministrar aulas ao vivo pelo nosso serviço de vídeo integrado no site para alunos e profissionais ambiciosos.",
+          sub: "Em vez de preencher um formulário longo, conclua uma candidatura guiada em estilo chat, passo a passo.",
+          startBtn: "Iniciar candidatura",
+          teachersBtn: "Ver seção de professores"
+        },
+        what: {
+          eyebrow: "O que precisamos",
+          title: "Uma candidatura docente guiada",
+          sub: "O assistente faz perguntas claras passo a passo e armazena sua candidatura com segurança para revisão.",
+          c1Title: "Fácil de preencher",
+          c1Text: "Responda a uma pergunta por vez sem precisar encarar um formulário gigante.",
+          c2Title: "Triagem profissional",
+          c2Text: "As perguntas cobrem formação, certificação, experiência, disponibilidade e motivação.",
+          c3Title: "Teste de câmera, micro e rede",
+          c3Text: "Cada candidato passa por verificação de câmera 720p+, áudio claro e internet rápida."
+        },
+        assistant: {
+          eyebrow: "Candidatura interativa",
+          title: "Assistente de candidatura docente",
+          sub: "Este assistente faz as perguntas certas, mostra um resumo final e envia sua candidatura.",
+          topTitle: "Assistente S+ de Candidatura Docente",
+          topSub: "Responda às perguntas • Revise seus dados • Envie para a S+ Academy"
+        },
+        footer: {
+          about: "Uma academia de inglês online para estudantes e profissionais que buscam fluência, confiança e crescimento.",
+          linksTitle: "Links rápidos",
+          contactTitle: "Contato",
+          emailLabel: "E-mail:",
+          phoneLabel: "Telefone / WhatsApp:",
+          copyright: "© 2026 S+ English Academy. Todos os direitos reservados."
+        },
+        experienceOpts: [
+          { value: "Less than 1 year", label: "Menos de 1 ano" },
+          { value: "1 to 2 years", label: "1 a 2 anos" },
+          { value: "3 to 5 years", label: "3 a 5 anos" },
+          { value: "More than 5 years", label: "Mais de 5 anos" }
+        ],
+        certOpts: [
+          { value: "Yes — TESOL / TEFL / CELTA / equivalent", label: "Sim — TESOL / TEFL / CELTA / equivalente" },
+          { value: "Yes — other teaching qualification", label: "Sim — outra qualificação docente" },
+          { value: "No certificate yet", label: "Ainda sem certificação" }
+        ],
+        specOpts: [
+          { value: "Business English", label: "Inglês para Negócios" },
+          { value: "Exam Preparation", label: "Preparatório para Exames" },
+          { value: "General English", label: "Inglês Geral" },
+          { value: "Conversation / Speaking", label: "Conversação / Fala" },
+          { value: "Private Tutoring", label: "Aulas Particulares" }
+        ],
+        flow: {
+          welcome: "Bem-vindo à S+ Academy. Obrigado pelo interesse em integrar nossa equipe de professores.",
+          intro: "Farei algumas perguntas rápidas, executarei um teste breve de câmera/microfone/internet e enviarei sua candidatura.",
+          continueBtn: "Continuar",
+          askName: "Qual é o seu nome completo?",
+          nameLabel: "Nome completo",
+          namePlaceholder: "Seu nome completo",
+          errName: "Informe seu nome completo.",
+          askEmail: "Qual é o seu endereço de e-mail?",
+          emailLabel: "Endereço de e-mail",
+          emailPlaceholder: "nome@exemplo.com",
+          errEmail: "Informe um e-mail válido.",
+          askPhone: "Qual é o seu telefone ou WhatsApp?",
+          phoneLabel: "Telefone / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          errPhone: "Informe seu número de telefone.",
+          askCountry: "Em qual país você está?",
+          countryLabel: "País",
+          countryPlaceholder: "Seu país",
+          errCountry: "Informe seu país.",
+          askExperience: "Quanto tempo de experiência no ensino de inglês você possui?",
+          askCert: "Você possui certificado de ensino de inglês?",
+          askSpec: "Em qual área você se sente mais confortável ensinando?",
+          askAvailability: "Descreva sua disponibilidade geral para dar aulas.",
+          availLabel: "Disponibilidade",
+          availPlaceholder: "Exemplo: Segunda a sexta à noite, fins de semana flexíveis...",
+          errAvail: "Informe sua disponibilidade.",
+          askWhyJoin: "Por que você gostaria de entrar para a S+ Academy?",
+          whyLabel: "Por que deseja se juntar?",
+          whyPlaceholder: "Conte brevemente por que gostaria de dar aulas na S+ Academy...",
+          errWhy: "Escreva sua resposta.",
+          techBot: "Antes de enviar, conclua nosso teste técnico obrigatório: câmera 720p+, gravação clara de 5s no microfone e velocidade de internet (Ping ≤ 100 ms, Jitter < 30 ms, Download > 50 Mbps, Upload > 10 Mbps).",
+          techPassedUser: "Todos os testes técnicos aprovados ✓",
+          summaryBot: "Obrigado. Revise sua candidatura e os resultados técnicos antes de enviar.",
+          sumName: "Nome completo:",
+          sumEmail: "E-mail:",
+          sumPhone: "Telefone:",
+          sumCountry: "País:",
+          sumExp: "Experiência docente:",
+          sumCert: "Certificação:",
+          sumSpec: "Especialidade:",
+          sumAvail: "Disponibilidade:",
+          sumWhy: "Motivação:",
+          sumTech: "Verificação técnica:",
+          sumTechPassed: "✓ Aprovada",
+          sumCam: "Câmera:",
+          sumMic: "Microfone: verificado",
+          sumPing: "Ping:",
+          sumJitter: "Jitter:",
+          sumDown: "Download:",
+          sumUp: "Upload:",
+          submitBtn: "Enviar candidatura",
+          retestTechBtn: "Refazer teste técnico",
+          restartBtn: "Recomeçar",
+          readyBot: "Sua candidatura está pronta para ser enviada com segurança à S+ Academy.",
+          readyTitle: "Candidatura pronta",
+          readyDesc: "Conclua a verificação de segurança para enviar sua candidatura.",
+          finalSubmitBtn: "Enviar candidatura",
+          newAppBtn: "Nova candidatura",
+          submitting: "Enviando sua candidatura...",
+          submitted: "Sua candidatura foi enviada com sucesso. A S+ Academy entrará em contato em breve."
+        },
+        tech: {
+          camTitle: "Teste de câmera",
+          camSub: "Resolução (720p+) e iluminação",
+          readyPill: "Pronto",
+          camBtn: "Testar câmera",
+          micTitle: "Teste de microfone",
+          micSub: "Gravação de 5s e reprodução clara",
+          micBtn: "Gravar 5s",
+          micRecordingLbl: "Gravando 5s…",
+          micSpeakLbl: "Fale com clareza ({s}s)…",
+          micConfirmQ: "Você se ouviu claramente sem ruídos?",
+          micYesBtn: "Sim, está claro",
+          micNoBtn: "Não, tentar novamente",
+          netTitle: "Velocidade da rede",
+          netSub: "Ping, jitter, download e upload",
+          testingPill: "Testando…",
+          retestBtn: "Retestar",
+          pingLbl: "Ping",
+          pingTitle: "Latência de ida e volta",
+          pingTarget: "META: <= 100 MS",
+          pingTargetPass: "✓ ATENDE <= 100 MS",
+          pingWarn: "⚠ Exigimos ping de 100 ms ou menos para aulas ao vivo estáveis.",
+          jitterLbl: "Jitter",
+          jitterTitle: "Variação da latência",
+          jitterTarget: "META: < 30 MS",
+          jitterTargetPass: "✓ ATENDE < 30 MS",
+          jitterWarn: "⚠ Jitter alto causa cortes de áudio e vídeo.",
+          downLbl: "Download",
+          downTitle: "Velocidade de download",
+          downTarget: "META: > 50 MBPS",
+          downTargetPass: "✓ ATENDE > 50 MBPS",
+          downWarn: "⚠ O download deve exceder 50 Mbps para vídeo HD fluido.",
+          upLbl: "Upload",
+          upTitle: "Velocidade de upload",
+          upTarget: "META: > 10 MBPS",
+          upTargetPass: "✓ ATENDE > 10 MBPS",
+          upWarn: "⚠ O upload deve exceder 10 Mbps para vídeo HD e compartilhamento de tela.",
+          gatePending: "Conclua todas as 3 verificações acima para liberar o envio.",
+          gateProgress: "{done} de 3 testes aprovados. Aprove câmera (720p+), microfone e rede para continuar.",
+          gateAllOk: "✓ Todos os 3 testes aprovados! Agora você pode revisar e enviar.",
+          continueReview: "Continuar para revisão",
+          passedPill: "✓ Aprovado",
+          failedPill: "✕ Reprovado",
+          checkingPill: "Verificando…",
+          recordingPill: "Gravando…",
+          confirmAudioPill: "Confirmar áudio",
+          tooQuietPill: "✕ Muito baixo",
+          retryBtn: "Tentar novamente",
+          rerecordBtn: "Regravar",
+          camHttpsErr: "O acesso à câmera requer HTTPS ou localhost e permissão do navegador.",
+          resLabel: "Resolução:",
+          resMeets: "(Atende 720p+)",
+          resBelow: "(Abaixo de 720p)",
+          lightLabel: "Iluminação:",
+          lightGood: "Boa ({b}/255)",
+          lightDark: "Muito escura ({b}/255)",
+          camBelow720: "Detectado {w}×{h}, abaixo de 720p (1280×720). Troque para webcam HD e tente novamente.",
+          camTooDark: "A imagem está muito escura. Melhore a luz e tente novamente.",
+          camErr: "Erro de câmera ({err}): permita o acesso à câmera no navegador e tente novamente.",
+          micHttpsErr: "O acesso ao microfone requer HTTPS ou localhost e permissão do navegador.",
+          micTooQuietNote: "Nenhum som de voz claro detectado. Verifique o microfone e grave falando normalmente.",
+          micDetectedNote: "Voz detectada claramente! Ouça acima e confirme abaixo.",
+          micConfirmedNote: "Clareza do microfone confirmada!",
+          micErr: "Erro de microfone ({err}): permita o microfone no navegador e tente novamente.",
+          unavailable: "Indisponível"
+        }
+      },
+      zh: {
+        pageTitle: "教师职位申请 | S+ English Academy",
+        nav: { home: "首页", about: "关于我们", programs: "课程项目", booking: "预约课程", apply: "申请", test: "水平测试", cta: "水平测试" },
+        hero: {
+          eyebrow: "教师招聘",
+          title: "加入 S+ Academy 教学团队。",
+          lead: "我们正在寻找专业优秀的英语教师，通过我们网站内置的直播视频服务，为积极进取的学员和职场人士提供高质量实时课程。",
+          sub: "无需填写枯燥的传统表格，通过逐步对话引导完成申请，轻松核对并提交完整资料。",
+          startBtn: "开始申请",
+          teachersBtn: "查看师资介绍"
+        },
+        what: {
+          eyebrow: "招聘说明",
+          title: "引导式教师职位申请",
+          sub: "助手将逐步询问关键信息，并安全保存您的申请以供学院审核。",
+          c1Title: "轻松填写",
+          c1Text: "每次只回答一个问题，告别繁琐冗长的传统表单。",
+          c2Title: "专业筛选",
+          c2Text: "问题涵盖教学背景、资质证书、授课经验、时间安排与加入动机。",
+          c3Title: "摄像头、麦克风与网速检测",
+          c3Text: "每位候选人需通过 720p+ 摄像头、清晰麦克风录音及高速网络测试。"
+        },
+        assistant: {
+          eyebrow: "在线申请助手",
+          title: "教师申请助手",
+          sub: "助手会引导您回答必要问题、生成汇总页面，并协助提交申请。",
+          topTitle: "S+ 教师申请助手",
+          topSub: "回答问题 • 核对申请 • 提交至 S+ Academy"
+        },
+        footer: {
+          about: "面向追求流利口语、自信表达与职业进阶学员的高品质在线英语学院。",
+          linksTitle: "快速链接",
+          contactTitle: "联系方式",
+          emailLabel: "电子邮箱：",
+          phoneLabel: "电话 / WhatsApp：",
+          copyright: "© 2026 S+ English Academy. 保留所有权利。"
+        },
+        experienceOpts: [
+          { value: "Less than 1 year", label: "1 年以内" },
+          { value: "1 to 2 years", label: "1 至 2 年" },
+          { value: "3 to 5 years", label: "3 至 5 年" },
+          { value: "More than 5 years", label: "5 年以上" }
+        ],
+        certOpts: [
+          { value: "Yes — TESOL / TEFL / CELTA / equivalent", label: "有 — TESOL / TEFL / CELTA / 同等证书" },
+          { value: "Yes — other teaching qualification", label: "有 — 其他教学资格证书" },
+          { value: "No certificate yet", label: "暂未取得证书" }
+        ],
+        specOpts: [
+          { value: "Business English", label: "商务英语" },
+          { value: "Exam Preparation", label: "考试备考" },
+          { value: "General English", label: "通用英语" },
+          { value: "Conversation / Speaking", label: "口语会话" },
+          { value: "Private Tutoring", label: "一对一私教" }
+        ],
+        flow: {
+          welcome: "欢迎来到 S+ Academy，感谢您有意加入我们的教师团队。",
+          intro: "我将向您询问几个简短问题，并进行快速的摄像头/麦克风/网络准备度测试，随后提交申请。",
+          continueBtn: "继续",
+          askName: "请问您的姓名是？",
+          nameLabel: "姓名",
+          namePlaceholder: "您的姓名",
+          errName: "请输入您的姓名。",
+          askEmail: "您的电子邮箱地址？",
+          emailLabel: "电子邮箱",
+          emailPlaceholder: "name@example.com",
+          errEmail: "请输入有效的电子邮箱。",
+          askPhone: "您的电话或 WhatsApp 号码？",
+          phoneLabel: "电话 / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          errPhone: "请输入您的电话号码。",
+          askCountry: "您目前居住在哪个国家/地区？",
+          countryLabel: "国家/地区",
+          countryPlaceholder: "您所在的国家/地区",
+          errCountry: "请输入您所在的国家/地区。",
+          askExperience: "您有多少年英语教学经验？",
+          askCert: "您是否持有英语教学资格证书？",
+          askSpec: "您最擅长教授哪个方向的课程？",
+          askAvailability: "请简要说明您通常可以授课的时间。",
+          availLabel: "授课时间",
+          availPlaceholder: "例如：周一至周五晚间，周末时间灵活...",
+          errAvail: "请填写您的可授课时间。",
+          askWhyJoin: "您为什么希望加入 S+ Academy？",
+          whyLabel: "加入原因",
+          whyPlaceholder: "请简要说明您希望在 S+ Academy 任教的原因...",
+          errWhy: "请填写您的回答。",
+          techBot: "提交前请先完成并通过必选技术准备度测试：720p+ 摄像头、5 秒清晰麦克风回放，以及网络速度（延迟 ≤ 100 ms、抖动 < 30 ms、下载 > 50 Mbps、上传 > 10 Mbps）。",
+          techPassedUser: "全部设备与网络检测已通过 ✓",
+          summaryBot: "感谢填写！请在提交前核对您的申请信息及已验证的技术检测结果。",
+          sumName: "姓名：",
+          sumEmail: "电子邮箱：",
+          sumPhone: "电话：",
+          sumCountry: "国家/地区：",
+          sumExp: "教学经验：",
+          sumCert: "资质证书：",
+          sumSpec: "擅长方向：",
+          sumAvail: "可授课时间：",
+          sumWhy: "加入动机：",
+          sumTech: "技术准备度检测：",
+          sumTechPassed: "✓ 已通过",
+          sumCam: "摄像头：",
+          sumMic: "麦克风：已确认清晰",
+          sumPing: "延迟：",
+          sumJitter: "抖动：",
+          sumDown: "下载：",
+          sumUp: "上传：",
+          submitBtn: "提交申请",
+          retestTechBtn: "重新进行技术检测",
+          restartBtn: "重新开始",
+          readyBot: "您的教师申请已准备好安全提交至 S+ Academy。",
+          readyTitle: "申请准备就绪",
+          readyDesc: "请完成安全验证以提交您的教师申请。",
+          finalSubmitBtn: "发送申请",
+          newAppBtn: "发起新的申请",
+          submitting: "正在提交您的申请...",
+          submitted: "您的申请已成功提交！S+ Academy 将尽快与您联系。"
+        },
+        tech: {
+          camTitle: "摄像头检测",
+          camSub: "分辨率（720p+）与亮度",
+          readyPill: "待检测",
+          camBtn: "测试摄像头",
+          micTitle: "麦克风检测",
+          micSub: "5 秒录音与清晰回放验证",
+          micBtn: "录制 5 秒",
+          micRecordingLbl: "正在录制 5 秒…",
+          micSpeakLbl: "请清晰说话（{s}秒）…",
+          micConfirmQ: "回放声音是否清晰、无明显杂音？",
+          micYesBtn: "是的，清晰正常",
+          micNoBtn: "不清晰，重新录制",
+          netTitle: "网络速度",
+          netSub: "延迟、抖动、下载与上传",
+          testingPill: "检测中…",
+          retestBtn: "重新测速",
+          pingLbl: "延迟 (Ping)",
+          pingTitle: "往返时延",
+          pingTarget: "目标：<= 100 MS",
+          pingTargetPass: "✓ 符合 <= 100 MS",
+          pingWarn: "⚠ 稳定直播授课需要 100 ms 及以下的延迟。",
+          jitterLbl: "抖动 (Jitter)",
+          jitterTitle: "延迟波动",
+          jitterTarget: "目标：< 30 MS",
+          jitterTargetPass: "✓ 符合 < 30 MS",
+          jitterWarn: "⚠ 抖动过高会导致音视频卡顿。",
+          downLbl: "下载速度",
+          downTitle: "下行带宽",
+          downTarget: "目标：> 50 MBPS",
+          downTargetPass: "✓ 符合 > 50 MBPS",
+          downWarn: "⚠ 下载速度需高于 50 Mbps 以保障高清视频课堂。",
+          upLbl: "上传速度",
+          upTitle: "上行带宽",
+          upTarget: "目标：> 10 MBPS",
+          upTargetPass: "✓ 符合 > 10 MBPS",
+          upWarn: "⚠ 上传速度需高于 10 Mbps 以保证高清画面与屏幕共享流畅。",
+          gatePending: "完成上方全部 3 项检测即可解锁提交申请。",
+          gateProgress: "已通过 {done}/3 项检测，请完成摄像头 (720p+)、麦克风与网速检测。",
+          gateAllOk: "✓ 全部 3 项检测已通过！现在可以核对并提交您的申请。",
+          continueReview: "继续并核对信息",
+          passedPill: "✓ 已通过",
+          failedPill: "✕ 未通过",
+          checkingPill: "检测中…",
+          recordingPill: "录音中…",
+          confirmAudioPill: "待确认音频",
+          tooQuietPill: "✕ 音量过低",
+          retryBtn: "重试",
+          rerecordBtn: "重新录制",
+          camHttpsErr: "摄像头访问需要 HTTPS 或 localhost 环境及浏览器授权。",
+          resLabel: "分辨率：",
+          resMeets: "（符合 720p+）",
+          resBelow: "（低于 720p）",
+          lightLabel: "光线：",
+          lightGood: "良好 ({b}/255)",
+          lightDark: "过暗 ({b}/255)",
+          camBelow720: "检测到 {w}×{h}，低于 720p (1280×720)。请切换高清摄像头后点击重试。",
+          camTooDark: "画面过暗，请改善照明后点击重试。",
+          camErr: "摄像头出错 ({err})：请在浏览器允许摄像头权限后点击重试。",
+          micHttpsErr: "麦克风访问需要 HTTPS 或 localhost 环境及浏览器授权。",
+          micTooQuietNote: "未检测到清晰人声，请检查麦克风并在正常音量下重录。",
+          micDetectedNote: "已检测到清晰人声！请先点击上方播放试听，再在下方确认。",
+          micConfirmedNote: "已确认麦克风清晰可用！",
+          micErr: "麦克风出错 ({err})：请在浏览器允许麦克风权限后点击重试。",
+          unavailable: "不可用"
+        }
+      },
+      ar: {
+        pageTitle: "طلب التوظيف للمعلمين | S+ English Academy",
+        nav: { home: "الرئيسية", about: "من نحن", programs: "البرامج", booking: "احجز حصة", apply: "قدّم الآن", test: "اختبر مستواك", cta: "اختبر مستواك" },
+        hero: {
+          eyebrow: "فرصة تدريس",
+          title: "انضم إلى فريق التدريس في S+ Academy.",
+          lead: "نبحث عن معلمي لغة إنجليزية محترفين قادرين على تقديم دروس مباشرة عالية الجودة عبر خدمة الفيديو المدمجة في موقعنا لطلاب ومهنيين طموحين.",
+          sub: "بدلاً من تعبئة استمارة طويلة جامدة، أكمل طلباً موجّهاً بأسلوب محادثة خطوة بخطوة في دقائق.",
+          startBtn: "ابدأ التقديم",
+          teachersBtn: "عرض قسم المعلمين"
+        },
+        what: {
+          eyebrow: "ما نحتاجه",
+          title: "طلب توظيف موجّه للمعلمين",
+          sub: "يطرح المساعد أسئلة واضحة خطوة بخطوة ثم يحفظ طلبك بأمان لمراجعته.",
+          c1Title: "سهل الإكمال",
+          c1Text: "تجيب عن سؤال واحد في كل مرة دون الحاجة للتعامل مع نموذج طويل دفعة واحدة.",
+          c2Title: "تقييم مهني شامل",
+          c2Text: "تغطي الأسئلة الخلفية التعليمية، الشهادات، سنوات الخبرة، التفرغ، والدافع.",
+          c3Title: "فحص الكاميرا والمايك والإنترنت",
+          c3Text: "يجتاز كل متقدم فحص كاميرا 720p+ وجودة الميكروفون وسرعة الاتصال."
+        },
+        assistant: {
+          eyebrow: "التقديم التفاعلي",
+          title: "مساعد طلب توظيف المعلم",
+          sub: "يطرح المساعد الأسئلة المناسبة، ويعرض ملخصاً نهائياً، ثم يرسل الطلب المكتمل.",
+          topTitle: "مساعد S+ لتقديم المعلمين",
+          topSub: "أجب عن الأسئلة • راجع طلبك • أرسل إلى S+ Academy"
+        },
+        footer: {
+          about: "أكاديمية إنجليزية إلكترونية متميزة للطلاب والمهنيين الساعين إلى الطلاقة والثقة والتطور المهني.",
+          linksTitle: "روابط سريعة",
+          contactTitle: "التواصل",
+          emailLabel: "البريد الإلكتروني:",
+          phoneLabel: "الهاتف / واتساب:",
+          copyright: "© 2026 S+ English Academy. جميع الحقوق محفوظة."
+        },
+        experienceOpts: [
+          { value: "Less than 1 year", label: "أقل من سنة" },
+          { value: "1 to 2 years", label: "من سنة إلى سنتين" },
+          { value: "3 to 5 years", label: "من 3 إلى 5 سنوات" },
+          { value: "More than 5 years", label: "أكثر من 5 سنوات" }
+        ],
+        certOpts: [
+          { value: "Yes — TESOL / TEFL / CELTA / equivalent", label: "نعم — TESOL / TEFL / CELTA / ما يعادلها" },
+          { value: "Yes — other teaching qualification", label: "نعم — مؤهل تدريسي آخر" },
+          { value: "No certificate yet", label: "لا توجد شهادة بعد" }
+        ],
+        specOpts: [
+          { value: "Business English", label: "إنجليزية الأعمال" },
+          { value: "Exam Preparation", label: "التحضير للامتحانات" },
+          { value: "General English", label: "الإنجليزية العامة" },
+          { value: "Conversation / Speaking", label: "المحادثة والتحدث" },
+          { value: "Private Tutoring", label: "الدروس الخصوصية" }
+        ],
+        flow: {
+          welcome: "مرحباً بك في S+ Academy. نشكرك على اهتمامك بالانضمام إلى فريق التدريس لدينا.",
+          intro: "سأطرح عليك بضعة أسئلة قصيرة، ثم نجري فحصاً سريعاً للكاميرا والمايك والإنترنت قبل إرسال طلبك.",
+          continueBtn: "متابعة",
+          askName: "ما اسمك الكامل؟",
+          nameLabel: "الاسم الكامل",
+          namePlaceholder: "اسمك الكامل",
+          errName: "يرجى إدخال اسمك الكامل.",
+          askEmail: "ما بريدك الإلكتروني؟",
+          emailLabel: "البريد الإلكتروني",
+          emailPlaceholder: "name@example.com",
+          errEmail: "يرجى إدخال بريد إلكتروني صحيح.",
+          askPhone: "ما رقم هاتفك أو واتساب؟",
+          phoneLabel: "الهاتف / واتساب",
+          phonePlaceholder: "+212 ...",
+          errPhone: "يرجى إدخال رقم هاتفك.",
+          askCountry: "في أي بلد تقيم حالياً؟",
+          countryLabel: "البلد",
+          countryPlaceholder: "بلد الإقامة",
+          errCountry: "يرجى إدخال اسم البلد.",
+          askExperience: "كم سنة من الخبرة لديك في تدريس اللغة الإنجليزية؟",
+          askCert: "هل تحمل شهادة في تدريس اللغة الإنجليزية؟",
+          askSpec: "ما المجال الذي تشعر بأكبر قدر من الراحة في تدريسه؟",
+          askAvailability: "يرجى وصف أوقات تفرغك العامة لتقديم الدروس.",
+          availLabel: "أوقات التفرغ",
+          availPlaceholder: "مثال: من الإثنين إلى الجمعة مساءً، مرن في عطلة نهاية الأسبوع...",
+          errAvail: "يرجى ذكر أوقات تفرغك.",
+          askWhyJoin: "لماذا ترغب في الانضمام إلى S+ Academy؟",
+          whyLabel: "لماذا ترغب في الانضمام؟",
+          whyPlaceholder: "أخبرنا باختصار لماذا تود التدريس معنا في S+ Academy...",
+          errWhy: "يرجى كتابة إجابتك.",
+          techBot: "قبل الإرسال، يرجى إتمام واجتياز فحص الجاهزية التقنية الإلزامي: كاميرا 720p+، تسجيل صوتي واضح لمدة 5 ثوانٍ، وسرعة إنترنت (Ping ≤ 100 ms، Jitter < 30 ms، تنزيل > 50 Mbps، رفع > 10 Mbps).",
+          techPassedUser: "تم اجتياز جميع فحوصات الجاهزية ✓",
+          summaryBot: "شكراً لك. يرجى مراجعة طلبك ونتائج الجاهزية التقنية قبل الإرسال.",
+          sumName: "الاسم الكامل:",
+          sumEmail: "البريد الإلكتروني:",
+          sumPhone: "الهاتف:",
+          sumCountry: "البلد:",
+          sumExp: "خبرة التدريس:",
+          sumCert: "الشهادة:",
+          sumSpec: "التخصص:",
+          sumAvail: "التفرغ:",
+          sumWhy: "سبب الانضمام:",
+          sumTech: "فحص الجاهزية التقنية:",
+          sumTechPassed: "✓ ناجح",
+          sumCam: "الكاميرا:",
+          sumMic: "المايك: تم التحقق من الوضوح",
+          sumPing: "Ping:",
+          sumJitter: "Jitter:",
+          sumDown: "التنزيل:",
+          sumUp: "الرفع:",
+          submitBtn: "إرسال الطلب",
+          retestTechBtn: "إعادة الفحص التقني",
+          restartBtn: "البدء من جديد",
+          readyBot: "طلبك جاهز للإرسال بأمان إلى S+ Academy.",
+          readyTitle: "الطلب جاهز",
+          readyDesc: "أكمل التحقق الأمني لإرسال طلب التوظيف.",
+          finalSubmitBtn: "إرسال الطلب",
+          newAppBtn: "بدء طلب جديد",
+          submitting: "جارٍ إرسال طلبك...",
+          submitted: "تم إرسال طلبك بنجاح! سيتواصل معك فريق S+ Academy قريباً."
+        },
+        tech: {
+          camTitle: "فحص الكاميرا",
+          camSub: "الدقة (720p+) والإضاءة",
+          readyPill: "جاهز",
+          camBtn: "اختبار الكاميرا",
+          micTitle: "فحص الميكروفون",
+          micSub: "تسجيل 5 ثوانٍ والتحقق من صفاء الصوت",
+          micBtn: "تسجيل 5 ثوانٍ",
+          micRecordingLbl: "جارٍ التسجيل 5 ثوانٍ…",
+          micSpeakLbl: "تحدث بوضوح ({s}ث)…",
+          micConfirmQ: "هل سمعت صوتك بوضوح دون تشويش؟",
+          micYesBtn: "نعم، الصوت واضح",
+          micNoBtn: "لا، إعادة المحاولة",
+          netTitle: "سرعة الإنترنت",
+          netSub: "Ping وJitter والتنزيل والرفع",
+          testingPill: "جارٍ الاختبار…",
+          retestBtn: "إعادة الاختبار",
+          pingLbl: "Ping",
+          pingTitle: "زمن الاستجابة",
+          pingTarget: "المطلوب: <= 100 MS",
+          pingTargetPass: "✓ يطابق <= 100 MS",
+          pingWarn: "⚠ نشترط Ping لا يتجاوز 100ms لضمان استقرار الدروس المباشرة.",
+          jitterLbl: "Jitter",
+          jitterTitle: "تذبذب الاستجابة",
+          jitterTarget: "المطلوب: < 30 MS",
+          jitterTargetPass: "✓ يطابق < 30 MS",
+          jitterWarn: "⚠ ارتفاع Jitter يسبب تقطع الصوت والفيديو.",
+          downLbl: "التنزيل",
+          downTitle: "سرعة التنزيل",
+          downTarget: "المطلوب: > 50 MBPS",
+          downTargetPass: "✓ يطابق > 50 MBPS",
+          downWarn: "⚠ يجب أن تتجاوز سرعة التنزيل 50 Mbps لفيديو عالي الدقة دون تقطع.",
+          upLbl: "الرفع",
+          upTitle: "سرعة الرفع",
+          upTarget: "المطلوب: > 10 MBPS",
+          upTargetPass: "✓ يطابق > 10 MBPS",
+          upWarn: "⚠ يجب أن تتجاوز سرعة الرفع 10 Mbps لبث فيديو HD ومشاركة الشاشة.",
+          gatePending: "أكمل الفحوصات الثلاثة أعلاه لإتاحة إرسال الطلب.",
+          gateProgress: "تم اجتياز {done} من أصل 3 فحوصات. اجتز الكاميرا (720p+) والمايك والإنترنت للمتابعة.",
+          gateAllOk: "✓ تم اجتياز جميع الفحوصات الثلاثة! يمكنك الآن مراجعة الطلب وإرساله.",
+          continueReview: "المتابعة إلى المراجعة",
+          passedPill: "✓ ناجح",
+          failedPill: "✕ فشل",
+          checkingPill: "جارٍ الفحص…",
+          recordingPill: "جارٍ التسجيل…",
+          confirmAudioPill: "تأكيد الصوت",
+          tooQuietPill: "✕ منخفض جداً",
+          retryBtn: "إعادة المحاولة",
+          rerecordBtn: "إعادة التسجيل",
+          camHttpsErr: "يتطلب الوصول للكاميرا اتصال HTTPS أو localhost ومنح الإذن في المتصفح.",
+          resLabel: "الدقة:",
+          resMeets: "(تطابق 720p+)",
+          resBelow: "(أقل من 720p)",
+          lightLabel: "الإضاءة:",
+          lightGood: "جيدة ({b}/255)",
+          lightDark: "مظلمة جداً ({b}/255)",
+          camBelow720: "الدقة المكتشفة {w}×{h} أقل من 720p (1280×720). استخدم كاميرا HD واضغط إعادة المحاولة.",
+          camTooDark: "صورة الكاميرا مظلمة جداً. حسّن الإضاءة واضغط إعادة المحاولة.",
+          camErr: "خطأ في الكاميرا ({err}): اسمح بإذن الكاميرا في المتصفح ثم أعد المحاولة.",
+          micHttpsErr: "يتطلب الميكروفون اتصال HTTPS أو localhost ومنح الإذن في المتصفح.",
+          micTooQuietNote: "لم يتم التقاط صوت واضح. تحقق من الميكروفون وأعد التسجيل بصوتك الطبيعي.",
+          micDetectedNote: "تم التقاط الصوت بوضوح! شغّل التسجيل أعلاه ثم أكد النتيجة أدناه.",
+          micConfirmedNote: "تم تأكيد وضوح الميكروفون!",
+          micErr: "خطأ في الميكروفون ({err}): اسمح بإذن الميكروفون في المتصفح ثم أعد المحاولة.",
+          unavailable: "غير متاح"
+        }
+      }
+    };
+
+    function getCurrentDict() {
+      const lang = window.SplusI18n ? window.SplusI18n.getLang() : 'en';
+      return teacherDict[lang] || teacherDict.en;
+    }
+
+    function fmt(template, vars = {}) {
+      return String(template || '').replace(/\{(\w+)\}/g, (_, k) =>
+        Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : ''
+      );
+    }
 
     document.addEventListener('DOMContentLoaded', () => {
       const state = {
@@ -609,10 +2148,25 @@
         phone: '',
         country: '',
         experience: '',
+        experienceDisplay: '',
         certification: '',
+        certificationDisplay: '',
         specialization: '',
+        specializationDisplay: '',
         availability: '',
-        whyJoin: ''
+        whyJoin: '',
+        techCheck: {
+          cameraPassed: false,
+          cameraResolution: '',
+          cameraBrightness: 0,
+          micPassed: false,
+          micPeakRms: 0,
+          networkPassed: false,
+          pingMs: null,
+          jitterMs: null,
+          downloadMbps: null,
+          uploadMbps: null
+        }
       };
 
       const messages = document.getElementById('messages');
@@ -623,6 +2177,26 @@
           messages, interactiveArea, resultArea
         });
         return;
+      }
+
+      let activeCamStream = null;
+      let activeMicStream = null;
+      let activeMicAudioUrl = null;
+      let activeMicCtx = null;
+
+      function cleanupMediaChecks() {
+        if (activeCamStream) {
+          activeCamStream.getTracks().forEach((t) => t.stop());
+          activeCamStream = null;
+        }
+        if (activeMicStream) {
+          activeMicStream.getTracks().forEach((t) => t.stop());
+          activeMicStream = null;
+        }
+        if (activeMicCtx) {
+          try { activeMicCtx.close(); } catch {}
+          activeMicCtx = null;
+        }
       }
 
       function scrollBottom() {
@@ -649,18 +2223,46 @@
         interactiveArea.innerHTML = html;
       }
 
+      function showInlineError(msg) {
+        let el = document.getElementById('teacherInlineError');
+        if (!el) {
+          el = document.createElement('p');
+          el.id = 'teacherInlineError';
+          el.style.cssText = 'margin:8px 0 0;color:#a32637;font-size:0.9rem;font-weight:700;';
+          interactiveArea.appendChild(el);
+        }
+        el.textContent = msg;
+      }
+
+      function clearInlineError() {
+        document.getElementById('teacherInlineError')?.remove();
+      }
+
       function choiceButtons(items) {
         return `<div class="choice-grid">
           ${items.map((item, i) => `
             <button type="button" class="choice-btn" data-choice="${i}">
-              <span>${item.label || item}</span>
-              ${item.small ? `<small>${item.small}</small>` : ''}
+              <span>${escapeHtml(item.label || item)}</span>
+              ${item.small ? `<small>${escapeHtml(item.small)}</small>` : ''}
             </button>
           `).join('')}
         </div>`;
       }
 
+      function isTechCheckComplete() {
+        return Boolean(
+          state.techCheck.cameraPassed &&
+          state.techCheck.micPassed &&
+          state.techCheck.networkPassed
+        );
+      }
+
       function startFlow() {
+        cleanupMediaChecks();
+        if (activeMicAudioUrl) {
+          URL.revokeObjectURL(activeMicAudioUrl);
+          activeMicAudioUrl = null;
+        }
         messages.innerHTML = '';
         interactiveArea.innerHTML = '';
         resultArea.innerHTML = '';
@@ -671,30 +2273,48 @@
           phone: '',
           country: '',
           experience: '',
+          experienceDisplay: '',
           certification: '',
+          certificationDisplay: '',
           specialization: '',
+          specializationDisplay: '',
           availability: '',
-          whyJoin: ''
+          whyJoin: '',
+          techCheck: {
+            cameraPassed: false,
+            cameraResolution: '',
+            cameraBrightness: 0,
+            micPassed: false,
+            micPeakRms: 0,
+            networkPassed: false,
+            pingMs: null,
+            jitterMs: null,
+            downloadMbps: null,
+            uploadMbps: null
+          }
         });
 
-        bot('Welcome to S+ Academy. Thank you for your interest in joining our teaching team.');
-        bot('I will ask you a few short questions and then prepare your application for submission.');
+        const f = getCurrentDict().flow;
+        bot(f.welcome);
+        bot(f.intro);
         askName();
       }
 
       function askName() {
-        bot('What is your full name?');
+        const f = getCurrentDict().flow;
+        bot(f.askName);
         setInteractive(`
-          <div class="label">Full name</div>
-          <input class="inline-input" id="nameInput" placeholder="Your full name" autocomplete="name">
+          <div class="label">${escapeHtml(f.nameLabel)}</div>
+          <input class="inline-input" id="nameInput" placeholder="${escapeHtml(f.namePlaceholder)}" autocomplete="name">
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="nameNext">Continue</button>
+            <button type="button" class="btn btn-primary" id="nameNext">${escapeHtml(f.continueBtn)}</button>
           </div>
         `);
 
         document.getElementById('nameNext').addEventListener('click', () => {
           const value = document.getElementById('nameInput').value.trim();
-          if (!value) return alert('Please enter your full name.');
+          if (!value) return showInlineError(f.errName);
+          clearInlineError();
           state.fullName = value;
           user(value);
           askEmail();
@@ -702,18 +2322,21 @@
       }
 
       function askEmail() {
-        bot('What is your email address?');
+        const f = getCurrentDict().flow;
+        bot(f.askEmail);
         setInteractive(`
-          <div class="label">Email address</div>
-          <input class="inline-input" id="emailInput" type="email" placeholder="name@example.com" autocomplete="email">
+          <div class="label">${escapeHtml(f.emailLabel)}</div>
+          <input class="inline-input" id="emailInput" type="email" placeholder="${escapeHtml(f.emailPlaceholder)}" autocomplete="email">
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="emailNext">Continue</button>
+            <button type="button" class="btn btn-primary" id="emailNext">${escapeHtml(f.continueBtn)}</button>
           </div>
         `);
 
         document.getElementById('emailNext').addEventListener('click', () => {
-          const value = document.getElementById('emailInput').value.trim();
-          if (!value || !document.getElementById('emailInput').checkValidity()) return alert('Please enter a valid email address.');
+          const input = document.getElementById('emailInput');
+          const value = input.value.trim();
+          if (!value || !input.checkValidity()) return showInlineError(f.errEmail);
+          clearInlineError();
           state.email = value;
           user(value);
           askPhone();
@@ -721,18 +2344,20 @@
       }
 
       function askPhone() {
-        bot('What is your phone or WhatsApp number?');
+        const f = getCurrentDict().flow;
+        bot(f.askPhone);
         setInteractive(`
-          <div class="label">Phone / WhatsApp</div>
-          <input class="inline-input" id="phoneInput" placeholder="+212 ..." autocomplete="tel">
+          <div class="label">${escapeHtml(f.phoneLabel)}</div>
+          <input class="inline-input" id="phoneInput" placeholder="${escapeHtml(f.phonePlaceholder)}" autocomplete="tel">
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="phoneNext">Continue</button>
+            <button type="button" class="btn btn-primary" id="phoneNext">${escapeHtml(f.continueBtn)}</button>
           </div>
         `);
 
         document.getElementById('phoneNext').addEventListener('click', () => {
           const value = document.getElementById('phoneInput').value.trim();
-          if (!value) return alert('Please enter your phone number.');
+          if (!value) return showInlineError(f.errPhone);
+          clearInlineError();
           state.phone = value;
           user(value);
           askCountry();
@@ -740,18 +2365,20 @@
       }
 
       function askCountry() {
-        bot('Which country are you based in?');
+        const f = getCurrentDict().flow;
+        bot(f.askCountry);
         setInteractive(`
-          <div class="label">Country</div>
-          <input class="inline-input" id="countryInput" placeholder="Your country" autocomplete="country-name">
+          <div class="label">${escapeHtml(f.countryLabel)}</div>
+          <input class="inline-input" id="countryInput" placeholder="${escapeHtml(f.countryPlaceholder)}" autocomplete="country-name">
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="countryNext">Continue</button>
+            <button type="button" class="btn btn-primary" id="countryNext">${escapeHtml(f.continueBtn)}</button>
           </div>
         `);
 
         document.getElementById('countryNext').addEventListener('click', () => {
           const value = document.getElementById('countryInput').value.trim();
-          if (!value) return alert('Please enter your country.');
+          if (!value) return showInlineError(f.errCountry);
+          clearInlineError();
           state.country = value;
           user(value);
           askExperience();
@@ -759,81 +2386,71 @@
       }
 
       function askExperience() {
-        bot('How much English teaching experience do you have?');
-        const options = [
-          { label: 'Less than 1 year' },
-          { label: '1 to 2 years' },
-          { label: '3 to 5 years' },
-          { label: 'More than 5 years' }
-        ];
-
+        const d = getCurrentDict();
+        bot(d.flow.askExperience);
+        const options = d.experienceOpts;
         setInteractive(choiceButtons(options));
 
         interactiveArea.querySelectorAll('[data-choice]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const selected = options[Number(btn.dataset.choice)].label;
-            state.experience = selected;
-            user(selected);
+            const item = options[Number(btn.dataset.choice)];
+            state.experience = item.value;
+            state.experienceDisplay = item.label;
+            user(item.label);
             askCertification();
           });
         });
       }
 
       function askCertification() {
-        bot('Do you hold an English teaching certificate?');
-        const options = [
-          { label: 'Yes — TESOL / TEFL / CELTA / equivalent' },
-          { label: 'Yes — other teaching qualification' },
-          { label: 'No certificate yet' }
-        ];
-
+        const d = getCurrentDict();
+        bot(d.flow.askCert);
+        const options = d.certOpts;
         setInteractive(choiceButtons(options));
 
         interactiveArea.querySelectorAll('[data-choice]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const selected = options[Number(btn.dataset.choice)].label;
-            state.certification = selected;
-            user(selected);
+            const item = options[Number(btn.dataset.choice)];
+            state.certification = item.value;
+            state.certificationDisplay = item.label;
+            user(item.label);
             askSpecialization();
           });
         });
       }
 
       function askSpecialization() {
-        bot('Which area do you feel most comfortable teaching?');
-        const options = [
-          { label: 'Business English' },
-          { label: 'Exam Preparation' },
-          { label: 'General English' },
-          { label: 'Conversation / Speaking' },
-          { label: 'Private Tutoring' }
-        ];
-
+        const d = getCurrentDict();
+        bot(d.flow.askSpec);
+        const options = d.specOpts;
         setInteractive(choiceButtons(options));
 
         interactiveArea.querySelectorAll('[data-choice]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const selected = options[Number(btn.dataset.choice)].label;
-            state.specialization = selected;
-            user(selected);
+            const item = options[Number(btn.dataset.choice)];
+            state.specialization = item.value;
+            state.specializationDisplay = item.label;
+            user(item.label);
             askAvailability();
           });
         });
       }
 
       function askAvailability() {
-        bot('Please describe your general availability for teaching classes.');
+        const f = getCurrentDict().flow;
+        bot(f.askAvailability);
         setInteractive(`
-          <div class="label">Availability</div>
-          <textarea class="inline-textarea" id="availabilityInput" placeholder="Example: Monday to Friday evenings, weekends flexible..."></textarea>
+          <div class="label">${escapeHtml(f.availLabel)}</div>
+          <textarea class="inline-textarea" id="availabilityInput" placeholder="${escapeHtml(f.availPlaceholder)}"></textarea>
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="availabilityNext">Continue</button>
+            <button type="button" class="btn btn-primary" id="availabilityNext">${escapeHtml(f.continueBtn)}</button>
           </div>
         `);
 
         document.getElementById('availabilityNext').addEventListener('click', () => {
           const value = document.getElementById('availabilityInput').value.trim();
-          if (!value) return alert('Please enter your availability.');
+          if (!value) return showInlineError(f.errAvail);
+          clearInlineError();
           state.availability = value;
           user(value);
           askWhyJoin();
@@ -841,64 +2458,682 @@
       }
 
       function askWhyJoin() {
-        bot('Why would you like to join S+ Academy?');
+        const f = getCurrentDict().flow;
+        bot(f.askWhyJoin);
         setInteractive(`
-          <div class="label">Why do you want to join?</div>
-          <textarea class="inline-textarea" id="whyJoinInput" placeholder="Tell us briefly why you would like to teach with S+ Academy..."></textarea>
+          <div class="label">${escapeHtml(f.whyLabel)}</div>
+          <textarea class="inline-textarea" id="whyJoinInput" placeholder="${escapeHtml(f.whyPlaceholder)}"></textarea>
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="whyJoinNext">Continue</button>
+            <button type="button" class="btn btn-primary" id="whyJoinNext">${escapeHtml(f.continueBtn)}</button>
           </div>
         `);
 
         document.getElementById('whyJoinNext').addEventListener('click', () => {
           const value = document.getElementById('whyJoinInput').value.trim();
-          if (!value) return alert('Please enter your answer.');
+          if (!value) return showInlineError(f.errWhy);
+          clearInlineError();
           state.whyJoin = value;
           user(value);
-          showSummary();
+          askTechCheck();
         });
       }
 
+      function askTechCheck() {
+        cleanupMediaChecks();
+        state.techCheck.cameraPassed = false;
+        state.techCheck.micPassed = false;
+        state.techCheck.networkPassed = false;
+        const d = getCurrentDict();
+        const t = d.tech;
+        bot(d.flow.techBot);
+
+        setInteractive(`
+          <div class="tc-suite" id="techCheckSuite">
+            <!-- 1. CAMERA CHECK -->
+            <div class="tc-card" id="tcCameraCard">
+              <div class="tc-card-head">
+                <div class="tc-head-left">
+                  <div class="tc-icon-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="tc-title">${escapeHtml(t.camTitle)}</div>
+                    <div class="tc-sub">${escapeHtml(t.camSub)}</div>
+                  </div>
+                </div>
+                <div class="tc-head-actions">
+                  <span class="tc-pill" id="tcCamPill">${escapeHtml(t.readyPill)}</span>
+                  <button type="button" class="tc-btn tc-btn-primary" id="tcCamBtn">${escapeHtml(t.camBtn)}</button>
+                </div>
+              </div>
+              <div class="tc-cam-preview-row" id="tcCamPreviewRow" hidden>
+                <video id="tcCamVideo" class="tc-cam-video" autoplay muted playsinline></video>
+                <div class="tc-cam-meta" id="tcCamMeta"></div>
+              </div>
+              <div class="tc-inline-note" id="tcCamNote" hidden></div>
+            </div>
+
+            <!-- 2. MICROPHONE CHECK -->
+            <div class="tc-card" id="tcMicCard">
+              <div class="tc-card-head">
+                <div class="tc-head-left">
+                  <div class="tc-icon-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                      <line x1="12" y1="19" x2="12" y2="23"></line>
+                      <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="tc-title">${escapeHtml(t.micTitle)}</div>
+                    <div class="tc-sub">${escapeHtml(t.micSub)}</div>
+                  </div>
+                </div>
+                <div class="tc-head-actions">
+                  <span class="tc-pill" id="tcMicPill">${escapeHtml(t.readyPill)}</span>
+                  <button type="button" class="tc-btn tc-btn-primary" id="tcMicBtn">${escapeHtml(t.micBtn)}</button>
+                </div>
+              </div>
+              <div class="tc-mic-body" id="tcMicBody" hidden>
+                <div class="tc-meter-wrap" id="tcMicMeterWrap">
+                  <span style="font-size:0.82rem;font-weight:700;color:var(--primary);" id="tcMicTimerLbl">${escapeHtml(t.micRecordingLbl)}</span>
+                  <div class="tc-meter-track"><div class="tc-meter-fill" id="tcMicMeterFill"></div></div>
+                </div>
+                <audio id="tcMicAudio" class="tc-audio-player" controls hidden></audio>
+                <div class="tc-mic-confirm" id="tcMicConfirm" hidden>
+                  <div class="tc-mic-confirm-q">${escapeHtml(t.micConfirmQ)}</div>
+                  <div class="tc-mic-confirm-btns">
+                    <button type="button" class="tc-btn tc-btn-primary" id="tcMicYesBtn">${escapeHtml(t.micYesBtn)}</button>
+                    <button type="button" class="tc-btn tc-btn-outline" id="tcMicNoBtn">${escapeHtml(t.micNoBtn)}</button>
+                  </div>
+                </div>
+              </div>
+              <div class="tc-inline-note" id="tcMicNote" hidden></div>
+            </div>
+
+            <!-- 3. NETWORK SPEED CHECK -->
+            <div class="tc-card" id="tcNetCard">
+              <div class="tc-card-head">
+                <div class="tc-head-left">
+                  <div class="tc-icon-badge" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                      <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                      <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="tc-title">${escapeHtml(t.netTitle)}</div>
+                    <div class="tc-sub">${escapeHtml(t.netSub)}</div>
+                  </div>
+                </div>
+                <div class="tc-head-actions">
+                  <span class="tc-pill" id="tcNetPill">${escapeHtml(t.testingPill)}</span>
+                  <button type="button" class="tc-btn tc-btn-primary" id="tcNetBtn">${escapeHtml(t.retestBtn)}</button>
+                </div>
+              </div>
+
+              <div class="tc-net-grid">
+                <div class="tc-metric-box" id="tcPingBox">
+                  <div class="tc-metric-top">
+                    <span class="tc-metric-label"><span class="tc-metric-mini-ico">⏱</span> ${escapeHtml(t.pingLbl)}</span>
+                    <span class="tc-metric-state-ico" id="tcPingState" title="${escapeHtml(t.pingTitle)}">ⓘ</span>
+                  </div>
+                  <div class="tc-metric-val" id="tcPingVal">— <small>ms</small></div>
+                  <div class="tc-metric-target" id="tcPingTarget">${escapeHtml(t.pingTarget)}</div>
+                  <div class="tc-metric-warn" id="tcPingWarn" hidden>${escapeHtml(t.pingWarn)}</div>
+                </div>
+
+                <div class="tc-metric-box" id="tcJitterBox">
+                  <div class="tc-metric-top">
+                    <span class="tc-metric-label"><span class="tc-metric-mini-ico">〰</span> ${escapeHtml(t.jitterLbl)}</span>
+                    <span class="tc-metric-state-ico" id="tcJitterState" title="${escapeHtml(t.jitterTitle)}">ⓘ</span>
+                  </div>
+                  <div class="tc-metric-val" id="tcJitterVal">— <small>ms</small></div>
+                  <div class="tc-metric-target" id="tcJitterTarget">${escapeHtml(t.jitterTarget)}</div>
+                  <div class="tc-metric-warn" id="tcJitterWarn" hidden>${escapeHtml(t.jitterWarn)}</div>
+                </div>
+
+                <div class="tc-metric-box" id="tcDownBox">
+                  <div class="tc-metric-top">
+                    <span class="tc-metric-label"><span class="tc-metric-mini-ico">↓</span> ${escapeHtml(t.downLbl)}</span>
+                    <span class="tc-metric-state-ico" id="tcDownState" title="${escapeHtml(t.downTitle)}">ⓘ</span>
+                  </div>
+                  <div class="tc-metric-val" id="tcDownVal">— <small>Mbps</small></div>
+                  <div class="tc-metric-target" id="tcDownTarget">${escapeHtml(t.downTarget)}</div>
+                  <div class="tc-metric-warn" id="tcDownWarn" hidden>${escapeHtml(t.downWarn)}</div>
+                </div>
+
+                <div class="tc-metric-box" id="tcUpBox">
+                  <div class="tc-metric-top">
+                    <span class="tc-metric-label"><span class="tc-metric-mini-ico">↑</span> ${escapeHtml(t.upLbl)}</span>
+                    <span class="tc-metric-state-ico" id="tcUpState" title="${escapeHtml(t.upTitle)}">ⓘ</span>
+                  </div>
+                  <div class="tc-metric-val" id="tcUpVal">— <small>Mbps</small></div>
+                  <div class="tc-metric-target" id="tcUpTarget">${escapeHtml(t.upTarget)}</div>
+                  <div class="tc-metric-warn" id="tcUpWarn" hidden>${escapeHtml(t.upWarn)}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GATE SUMMARY BAR -->
+            <div class="tc-footer-gate">
+              <div class="tc-gate-status" id="tcGateStatus">${escapeHtml(t.gatePending)}</div>
+              <button type="button" class="tc-btn tc-btn-primary" id="tcContinueBtn" disabled>${escapeHtml(t.continueReview)}</button>
+            </div>
+          </div>
+        `);
+
+        const camCard = document.getElementById('tcCameraCard');
+        const camPill = document.getElementById('tcCamPill');
+        const camBtn = document.getElementById('tcCamBtn');
+        const camPreviewRow = document.getElementById('tcCamPreviewRow');
+        const camVideo = document.getElementById('tcCamVideo');
+        const camMeta = document.getElementById('tcCamMeta');
+        const camNote = document.getElementById('tcCamNote');
+
+        const micCard = document.getElementById('tcMicCard');
+        const micPill = document.getElementById('tcMicPill');
+        const micBtn = document.getElementById('tcMicBtn');
+        const micBody = document.getElementById('tcMicBody');
+        const micMeterWrap = document.getElementById('tcMicMeterWrap');
+        const micTimerLbl = document.getElementById('tcMicTimerLbl');
+        const micMeterFill = document.getElementById('tcMicMeterFill');
+        const micAudio = document.getElementById('tcMicAudio');
+        const micConfirm = document.getElementById('tcMicConfirm');
+        const micYesBtn = document.getElementById('tcMicYesBtn');
+        const micNoBtn = document.getElementById('tcMicNoBtn');
+        const micNote = document.getElementById('tcMicNote');
+
+        const netCard = document.getElementById('tcNetCard');
+        const netPill = document.getElementById('tcNetPill');
+        const netBtn = document.getElementById('tcNetBtn');
+        const gateStatus = document.getElementById('tcGateStatus');
+        const continueBtn = document.getElementById('tcContinueBtn');
+
+        function updateGateState() {
+          const curT = getCurrentDict().tech;
+          const doneCount = [state.techCheck.cameraPassed, state.techCheck.micPassed, state.techCheck.networkPassed].filter(Boolean).length;
+          const allOk = doneCount === 3;
+          continueBtn.disabled = !allOk;
+          gateStatus.textContent = allOk
+            ? curT.gateAllOk
+            : fmt(curT.gateProgress, { done: doneCount });
+        }
+
+        function setCardStatus(card, pill, status, label) {
+          card.classList.remove('is-passed', 'is-failed');
+          pill.classList.remove('is-passed', 'is-failed');
+          if (status === 'pass') {
+            card.classList.add('is-passed');
+            pill.classList.add('is-passed');
+          } else if (status === 'fail') {
+            card.classList.add('is-failed');
+            pill.classList.add('is-failed');
+          }
+          pill.textContent = label;
+        }
+
+        function runCameraCheck() {
+          const curT = getCurrentDict().tech;
+          if (!navigator.mediaDevices?.getUserMedia || !window.isSecureContext) {
+            state.techCheck.cameraPassed = false;
+            setCardStatus(camCard, camPill, 'fail', curT.failedPill);
+            camNote.hidden = false;
+            camNote.classList.remove('is-ok');
+            camNote.textContent = curT.camHttpsErr;
+            updateGateState();
+            return;
+          }
+          if (activeCamStream) {
+            activeCamStream.getTracks().forEach((tr) => tr.stop());
+            activeCamStream = null;
+          }
+          camBtn.disabled = true;
+          camNote.hidden = true;
+          setCardStatus(camCard, camPill, 'idle', curT.checkingPill);
+
+          navigator.mediaDevices
+            .getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } })
+            .then(async (stream) => {
+              const latestT = getCurrentDict().tech;
+              activeCamStream = stream;
+              camPreviewRow.hidden = false;
+              camVideo.srcObject = stream;
+              await camVideo.play().catch(() => {});
+
+              await new Promise((resolve) => {
+                if (camVideo.readyState >= 2 && camVideo.videoWidth > 0) return resolve();
+                const onLoaded = () => { camVideo.removeEventListener('loadeddata', onLoaded); resolve(); };
+                camVideo.addEventListener('loadeddata', onLoaded);
+                setTimeout(resolve, 1200);
+              });
+
+              await new Promise((r) => setTimeout(r, 450));
+              const w = camVideo.videoWidth || 0;
+              const h = camVideo.videoHeight || 0;
+              const minDim = Math.min(w, h);
+              const maxDim = Math.max(w, h);
+              const resOk = minDim >= 720 && maxDim >= 1280;
+
+              let brightness = 0;
+              try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 160;
+                canvas.height = 90;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(camVideo, 0, 0, 160, 90);
+                const data = ctx.getImageData(0, 0, 160, 90).data;
+                let sum = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                  sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                }
+                brightness = Math.round(sum / (data.length / 4));
+              } catch {
+                brightness = 100;
+              }
+
+              const lightOk = brightness >= 28;
+              const passed = resOk && lightOk;
+              state.techCheck.cameraPassed = passed;
+              state.techCheck.cameraResolution = w && h ? `${w}×${h}` : latestT.unavailable;
+              state.techCheck.cameraBrightness = brightness;
+
+              camMeta.innerHTML = `
+                <div><strong>${escapeHtml(latestT.resLabel)}</strong> ${w} × ${h} ${escapeHtml(resOk ? latestT.resMeets : latestT.resBelow)}</div>
+                <div><strong>${escapeHtml(latestT.lightLabel)}</strong> ${escapeHtml(lightOk ? fmt(latestT.lightGood, { b: brightness }) : fmt(latestT.lightDark, { b: brightness }))}</div>
+              `;
+
+              if (passed) {
+                setCardStatus(camCard, camPill, 'pass', latestT.passedPill);
+                camBtn.textContent = latestT.retryBtn;
+                camNote.hidden = true;
+              } else {
+                setCardStatus(camCard, camPill, 'fail', latestT.failedPill);
+                camBtn.textContent = latestT.retryBtn;
+                camNote.hidden = false;
+                camNote.classList.remove('is-ok');
+                camNote.textContent = !resOk
+                  ? fmt(latestT.camBelow720, { w, h })
+                  : latestT.camTooDark;
+              }
+            })
+            .catch((err) => {
+              const latestT = getCurrentDict().tech;
+              state.techCheck.cameraPassed = false;
+              setCardStatus(camCard, camPill, 'fail', latestT.failedPill);
+              camBtn.textContent = latestT.retryBtn;
+              camNote.hidden = false;
+              camNote.classList.remove('is-ok');
+              camNote.textContent = fmt(latestT.camErr, { err: err?.name || 'Blocked' });
+            })
+            .finally(() => {
+              camBtn.disabled = false;
+              updateGateState();
+            });
+        }
+
+        function runMicCheck() {
+          const curT = getCurrentDict().tech;
+          if (!navigator.mediaDevices?.getUserMedia || !window.isSecureContext) {
+            state.techCheck.micPassed = false;
+            setCardStatus(micCard, micPill, 'fail', curT.failedPill);
+            micNote.hidden = false;
+            micNote.classList.remove('is-ok');
+            micNote.textContent = curT.micHttpsErr;
+            updateGateState();
+            return;
+          }
+
+          if (activeMicStream) {
+            activeMicStream.getTracks().forEach((tr) => tr.stop());
+            activeMicStream = null;
+          }
+          if (activeMicAudioUrl) {
+            URL.revokeObjectURL(activeMicAudioUrl);
+            activeMicAudioUrl = null;
+          }
+
+          state.techCheck.micPassed = false;
+          updateGateState();
+          micBtn.disabled = true;
+          micNote.hidden = true;
+          micAudio.hidden = true;
+          micConfirm.hidden = true;
+          micBody.hidden = false;
+          micMeterWrap.hidden = false;
+          setCardStatus(micCard, micPill, 'idle', curT.recordingPill);
+
+          navigator.mediaDevices
+            .getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+            .then((stream) => {
+              activeMicStream = stream;
+              const chunks = [];
+              const recorder = typeof MediaRecorder !== 'undefined' ? new MediaRecorder(stream) : null;
+              if (recorder) {
+                recorder.ondataavailable = (ev) => {
+                  if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+                };
+              }
+
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              let analyser = null;
+              let freqBuf = null;
+              if (AudioCtx) {
+                try {
+                  activeMicCtx = new AudioCtx();
+                  const src = activeMicCtx.createMediaStreamSource(stream);
+                  analyser = activeMicCtx.createAnalyser();
+                  analyser.fftSize = 256;
+                  src.connect(analyser);
+                  freqBuf = new Uint8Array(analyser.frequencyBinCount);
+                } catch {}
+              }
+
+              let peakRms = 0;
+              let remaining = 5;
+              micTimerLbl.textContent = fmt(getCurrentDict().tech.micSpeakLbl, { s: remaining });
+
+              const meterInterval = setInterval(() => {
+                if (analyser && freqBuf) {
+                  analyser.getByteTimeDomainData(freqBuf);
+                  let sumSq = 0;
+                  for (let i = 0; i < freqBuf.length; i += 1) {
+                    const v = (freqBuf[i] - 128) / 128;
+                    sumSq += v * v;
+                  }
+                  const rms = Math.sqrt(sumSq / freqBuf.length);
+                  if (rms > peakRms) peakRms = rms;
+                  micMeterFill.style.width = `${Math.min(100, Math.round(rms * 360))}%`;
+                }
+              }, 70);
+
+              const countdownInterval = setInterval(() => {
+                remaining -= 1;
+                if (remaining > 0) {
+                  micTimerLbl.textContent = fmt(getCurrentDict().tech.micSpeakLbl, { s: remaining });
+                }
+              }, 1000);
+
+              const finishRecording = () => {
+                const latestT = getCurrentDict().tech;
+                clearInterval(meterInterval);
+                clearInterval(countdownInterval);
+                micMeterWrap.hidden = true;
+                micMeterFill.style.width = '0%';
+                stream.getTracks().forEach((tr) => tr.stop());
+                activeMicStream = null;
+                if (activeMicCtx) {
+                  try { activeMicCtx.close(); } catch {}
+                  activeMicCtx = null;
+                }
+
+                state.techCheck.micPeakRms = Number(peakRms.toFixed(4));
+                const clearSignal = peakRms >= 0.008;
+
+                if (chunks.length > 0) {
+                  const blob = new Blob(chunks, { type: recorder?.mimeType || 'audio/webm' });
+                  activeMicAudioUrl = URL.createObjectURL(blob);
+                  micAudio.src = activeMicAudioUrl;
+                  micAudio.hidden = false;
+                }
+
+                micBtn.disabled = false;
+                micBtn.textContent = latestT.rerecordBtn;
+
+                if (!clearSignal) {
+                  setCardStatus(micCard, micPill, 'fail', latestT.tooQuietPill);
+                  micConfirm.hidden = true;
+                  micNote.hidden = false;
+                  micNote.classList.remove('is-ok');
+                  micNote.textContent = latestT.micTooQuietNote;
+                } else {
+                  setCardStatus(micCard, micPill, 'idle', latestT.confirmAudioPill);
+                  micConfirm.hidden = false;
+                  micNote.hidden = false;
+                  micNote.classList.add('is-ok');
+                  micNote.textContent = latestT.micDetectedNote;
+                }
+              };
+
+              if (recorder) {
+                recorder.onstop = finishRecording;
+                recorder.start();
+                setTimeout(() => {
+                  if (recorder.state !== 'inactive') recorder.stop();
+                }, 5000);
+              } else {
+                setTimeout(finishRecording, 5000);
+              }
+            })
+            .catch((err) => {
+              const latestT = getCurrentDict().tech;
+              micMeterWrap.hidden = true;
+              micBtn.disabled = false;
+              micBtn.textContent = latestT.retryBtn;
+              setCardStatus(micCard, micPill, 'fail', latestT.failedPill);
+              micNote.hidden = false;
+              micNote.classList.remove('is-ok');
+              micNote.textContent = fmt(latestT.micErr, { err: err?.name || 'Blocked' });
+            });
+        }
+
+        function setMetricUi(boxId, stateId, valId, warnId, targetId, valueText, unit, pass, passLabel) {
+          const box = document.getElementById(boxId);
+          const stateEl = document.getElementById(stateId);
+          const valEl = document.getElementById(valId);
+          const warnEl = document.getElementById(warnId);
+          const targetEl = document.getElementById(targetId);
+
+          box.classList.remove('is-pass', 'is-fail');
+          box.classList.add(pass ? 'is-pass' : 'is-fail');
+          stateEl.textContent = pass ? '✓' : '!';
+          valEl.innerHTML = `${valueText}<small>${unit}</small>`;
+          warnEl.hidden = pass;
+          if (pass && passLabel) {
+            targetEl.textContent = passLabel;
+          }
+        }
+
+        async function runNetworkTest() {
+          const curT = getCurrentDict().tech;
+          netBtn.disabled = true;
+          state.techCheck.networkPassed = false;
+          updateGateState();
+          setCardStatus(netCard, netPill, 'idle', curT.testingPill);
+
+          document.getElementById('tcPingTarget').textContent = curT.pingTarget;
+          document.getElementById('tcJitterTarget').textContent = curT.jitterTarget;
+          document.getElementById('tcDownTarget').textContent = curT.downTarget;
+          document.getElementById('tcUpTarget').textContent = curT.upTarget;
+
+          try {
+            let useLocalApi = false;
+            if (!window.location.hostname.endsWith('.github.io')) {
+              try {
+                const probe = await fetch(`api/tech-check/ping?w=${Date.now()}`, { cache: 'no-store' });
+                useLocalApi = probe.status === 204 || probe.ok;
+              } catch {
+                useLocalApi = false;
+              }
+            }
+
+            const pingUrl = (idx) => useLocalApi
+              ? `api/tech-check/ping?i=${idx}&t=${Date.now()}`
+              : `https://speed.cloudflare.com/__down?bytes=0&i=${idx}&t=${Date.now()}`;
+            const downloadUrl = (bytes, idx) => useLocalApi
+              ? `api/tech-check/download?bytes=${bytes}&c=${idx}&t=${Date.now()}`
+              : `https://speed.cloudflare.com/__down?bytes=${bytes}&c=${idx}&t=${Date.now()}`;
+            const uploadUrl = () => useLocalApi
+              ? `api/tech-check/upload?t=${Date.now()}`
+              : `https://speed.cloudflare.com/__up?t=${Date.now()}`;
+
+            await fetch(pingUrl('warm'), { cache: 'no-store' });
+            const rtts = [];
+            for (let i = 0; i < 10; i += 1) {
+              const t0 = performance.now();
+              await fetch(pingUrl(i), { cache: 'no-store' });
+              rtts.push(performance.now() - t0);
+            }
+            const sortedRtts = [...rtts].sort((a, b) => a - b);
+            const pingMs = Number((sortedRtts.slice(1, -1).reduce((s, x) => s + x, 0) / Math.max(1, sortedRtts.length - 2)).toFixed(1));
+            let jitterSum = 0;
+            for (let i = 1; i < rtts.length; i += 1) {
+              jitterSum += Math.abs(rtts[i] - rtts[i - 1]);
+            }
+            const jitterMs = Number((jitterSum / Math.max(1, rtts.length - 1)).toFixed(1));
+
+            const latestT = getCurrentDict().tech;
+            const pingPass = pingMs <= 100;
+            const jitterPass = jitterMs < 30;
+            setMetricUi('tcPingBox', 'tcPingState', 'tcPingVal', 'tcPingWarn', 'tcPingTarget', pingMs.toFixed(1), 'ms', pingPass, latestT.pingTargetPass);
+            setMetricUi('tcJitterBox', 'tcJitterState', 'tcJitterVal', 'tcJitterWarn', 'tcJitterTarget', jitterMs.toFixed(1), 'ms', jitterPass, latestT.jitterTargetPass);
+
+            const dlStart = performance.now();
+            const dlResults = await Promise.all([0, 1].map(async (idx) => {
+              const resp = await fetch(downloadUrl(4194304, idx), { cache: 'no-store' });
+              const buf = await resp.arrayBuffer();
+              return buf.byteLength;
+            }));
+            const dlElapsedSec = Math.max(0.005, (performance.now() - dlStart) / 1000);
+            const dlBytes = dlResults.reduce((s, b) => s + b, 0);
+            const downloadMbps = Number(((dlBytes * 8) / (dlElapsedSec * 1_000_000)).toFixed(1));
+            const downPass = downloadMbps > 50;
+            setMetricUi('tcDownBox', 'tcDownState', 'tcDownVal', 'tcDownWarn', 'tcDownTarget', downloadMbps.toFixed(1), 'Mbps', downPass, getCurrentDict().tech.downTargetPass);
+
+            const ulPayload = new Uint8Array(2 * 1024 * 1024);
+            for (let i = 0; i < ulPayload.length; i += 4) {
+              ulPayload[i] = (i * 31) & 255;
+              ulPayload[i + 1] = (i * 17) & 255;
+              ulPayload[i + 2] = (i * 13) & 255;
+              ulPayload[i + 3] = (i * 7) & 255;
+            }
+            const ulMbps = await new Promise((resolve, reject) => {
+              const xhr = new XMLHttpRequest();
+              let ulStart = performance.now();
+              xhr.open('POST', uploadUrl());
+              if (useLocalApi) {
+                xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+              }
+              xhr.upload.onloadstart = () => { ulStart = performance.now(); };
+              xhr.onload = () => {
+                if (xhr.status >= 200 && xhr.status < 300) {
+                  const sec = Math.max(0.005, (performance.now() - ulStart) / 1000);
+                  resolve(Number(((ulPayload.byteLength * 8) / (sec * 1_000_000)).toFixed(1)));
+                } else {
+                  reject(new Error('Upload check failed'));
+                }
+              };
+              xhr.onerror = () => reject(new Error('Network upload error'));
+              xhr.send(ulPayload);
+            });
+            const upPass = ulMbps > 10;
+            const endT = getCurrentDict().tech;
+            setMetricUi('tcUpBox', 'tcUpState', 'tcUpVal', 'tcUpWarn', 'tcUpTarget', ulMbps.toFixed(1), 'Mbps', upPass, endT.upTargetPass);
+
+            state.techCheck.pingMs = pingMs;
+            state.techCheck.jitterMs = jitterMs;
+            state.techCheck.downloadMbps = downloadMbps;
+            state.techCheck.uploadMbps = ulMbps;
+            state.techCheck.networkPassed = pingPass && jitterPass && downPass && upPass;
+
+            setCardStatus(netCard, netPill, state.techCheck.networkPassed ? 'pass' : 'fail', state.techCheck.networkPassed ? endT.passedPill : endT.failedPill);
+          } catch {
+            const errT = getCurrentDict().tech;
+            state.techCheck.networkPassed = false;
+            setCardStatus(netCard, netPill, 'fail', errT.failedPill);
+          } finally {
+            netBtn.disabled = false;
+            updateGateState();
+          }
+        }
+
+        camBtn.addEventListener('click', runCameraCheck);
+        micBtn.addEventListener('click', runMicCheck);
+        micYesBtn.addEventListener('click', () => {
+          const latestT = getCurrentDict().tech;
+          state.techCheck.micPassed = state.techCheck.micPeakRms >= 0.008;
+          if (state.techCheck.micPassed) {
+            setCardStatus(micCard, micPill, 'pass', latestT.passedPill);
+            micConfirm.hidden = true;
+            micNote.hidden = false;
+            micNote.classList.add('is-ok');
+            micNote.textContent = latestT.micConfirmedNote;
+          }
+          updateGateState();
+        });
+        micNoBtn.addEventListener('click', runMicCheck);
+        netBtn.addEventListener('click', runNetworkTest);
+
+        continueBtn.addEventListener('click', () => {
+          if (!isTechCheckComplete()) return;
+          cleanupMediaChecks();
+          user(getCurrentDict().flow.techPassedUser);
+          showSummary();
+        });
+
+        runNetworkTest();
+        updateGateState();
+      }
+
       function showSummary() {
-        bot('Thank you. Please review your application before submitting it.');
+        const f = getCurrentDict().flow;
+        bot(f.summaryBot);
+        const tc = state.techCheck;
         setInteractive(`
           <div class="summary">
-            <div><strong>Full Name:</strong> ${escapeHtml(state.fullName)}</div>
-            <div><strong>Email:</strong> ${escapeHtml(state.email)}</div>
-            <div><strong>Phone:</strong> ${escapeHtml(state.phone)}</div>
-            <div><strong>Country:</strong> ${escapeHtml(state.country)}</div>
-            <div><strong>Teaching Experience:</strong> ${escapeHtml(state.experience)}</div>
-            <div><strong>Certification:</strong> ${escapeHtml(state.certification)}</div>
-            <div><strong>Specialization:</strong> ${escapeHtml(state.specialization)}</div>
-            <div><strong>Availability:</strong> ${escapeHtml(state.availability)}</div>
-            <div><strong>Why Join S+ Academy:</strong> ${escapeHtml(state.whyJoin)}</div>
+            <div><strong>${escapeHtml(f.sumName)}</strong> ${escapeHtml(state.fullName)}</div>
+            <div><strong>${escapeHtml(f.sumEmail)}</strong> ${escapeHtml(state.email)}</div>
+            <div><strong>${escapeHtml(f.sumPhone)}</strong> ${escapeHtml(state.phone)}</div>
+            <div><strong>${escapeHtml(f.sumCountry)}</strong> ${escapeHtml(state.country)}</div>
+            <div><strong>${escapeHtml(f.sumExp)}</strong> ${escapeHtml(state.experienceDisplay || state.experience)}</div>
+            <div><strong>${escapeHtml(f.sumCert)}</strong> ${escapeHtml(state.certificationDisplay || state.certification)}</div>
+            <div><strong>${escapeHtml(f.sumSpec)}</strong> ${escapeHtml(state.specializationDisplay || state.specialization)}</div>
+            <div><strong>${escapeHtml(f.sumAvail)}</strong> ${escapeHtml(state.availability)}</div>
+            <div><strong>${escapeHtml(f.sumWhy)}</strong> ${escapeHtml(state.whyJoin)}</div>
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);">
+              <strong>${escapeHtml(f.sumTech)}</strong> ${escapeHtml(f.sumTechPassed)}
+              (${escapeHtml(f.sumCam)} ${escapeHtml(tc.cameraResolution)} · ${escapeHtml(f.sumMic)} · ${escapeHtml(f.sumPing)} ${tc.pingMs} ms · ${escapeHtml(f.sumJitter)} ${tc.jitterMs} ms · ${escapeHtml(f.sumDown)} ${tc.downloadMbps} Mbps · ${escapeHtml(f.sumUp)} ${tc.uploadMbps} Mbps)
+            </div>
           </div>
           <div class="action-row">
-            <button type="button" class="btn btn-primary" id="submitApplicationBtn">Submit Application</button>
-            <button type="button" class="btn btn-outline" id="restartBtn">Start Over</button>
+            <button type="button" class="btn btn-primary" id="submitApplicationBtn">${escapeHtml(f.submitBtn)}</button>
+            <button type="button" class="btn btn-outline" id="retestTechBtn">${escapeHtml(f.retestTechBtn)}</button>
+            <button type="button" class="btn btn-outline" id="restartBtn">${escapeHtml(f.restartBtn)}</button>
           </div>
         `);
 
         document.getElementById('submitApplicationBtn').addEventListener('click', submitApplication);
+        document.getElementById('retestTechBtn').addEventListener('click', askTechCheck);
         document.getElementById('restartBtn').addEventListener('click', () => {
-          user('Start Over');
+          user(f.restartBtn);
           startFlow();
         });
       }
 
       function submitApplication() {
-        user('Submit Application');
-        bot('Your application is ready to submit securely to S+ Academy.');
+        if (!isTechCheckComplete()) {
+          askTechCheck();
+          return;
+        }
+        const f = getCurrentDict().flow;
+        user(f.submitBtn);
+        bot(f.readyBot);
 
         setInteractive(`
           <div class="success-card">
-            <h4>Application ready</h4>
-            <p>Complete the security check to submit your application.</p>
+            <h4>${escapeHtml(f.readyTitle)}</h4>
+            <p>${escapeHtml(f.readyDesc)}</p>
             <div id="teacherApplicationCaptcha"></div>
             <p id="teacherApplicationStatus" role="status" aria-live="polite"></p>
             <div class="action-row">
-              <button type="button" class="btn btn-primary" id="finalSubmitBtn">Send Application</button>
-              <button type="button" class="btn btn-outline" id="restartAfterBtn">Start New Application</button>
+              <button type="button" class="btn btn-primary" id="finalSubmitBtn">${escapeHtml(f.finalSubmitBtn)}</button>
+              <button type="button" class="btn btn-outline" id="restartAfterBtn">${escapeHtml(f.newAppBtn)}</button>
             </div>
           </div>
         `);
@@ -907,7 +3142,7 @@
           const button = event.currentTarget;
           const status = document.getElementById('teacherApplicationStatus');
           button.disabled = true;
-          status.textContent = 'Submitting your application...';
+          status.textContent = f.submitting;
           try {
             await submitPublicRequest('submit-teacher-application', {
               fullName: state.fullName,
@@ -918,9 +3153,10 @@
               certification: state.certification,
               specialization: state.specialization,
               availability: state.availability,
-              whyJoin: state.whyJoin
+              whyJoin: state.whyJoin,
+              techCheck: state.techCheck
             }, document.getElementById('teacherApplicationCaptcha'));
-            status.textContent = 'Your application was submitted successfully. S+ Academy will contact you soon.';
+            status.textContent = f.submitted;
             button.hidden = true;
           } catch (error) {
             status.textContent = error.message;
@@ -937,6 +3173,22 @@
           .replaceAll('>', '&gt;')
           .replaceAll('"', '&quot;')
           .replaceAll("'", '&#039;');
+      }
+
+      function applyTeacherLocalization(lang) {
+        if (window.SplusI18n) {
+          const valid = window.SplusI18n.applyDictionary(teacherDict, lang);
+          document.title = (teacherDict[valid] || teacherDict.en).pageTitle;
+        }
+      }
+
+      if (window.SplusI18n) {
+        window.SplusI18n.mountLanguageSelect('.nav-actions', { prepend: true });
+        applyTeacherLocalization(window.SplusI18n.getLang());
+        window.addEventListener('splus:langchange', (e) => {
+          applyTeacherLocalization(e.detail?.lang);
+          startFlow();
+        });
       }
 
       startFlow();

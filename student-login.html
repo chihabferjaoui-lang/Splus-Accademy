@@ -13,63 +13,80 @@
       <img src="assets/logo.png" alt="">
       <span>S+ Academy</span>
     </a>
-    <nav class="portal-header-links" aria-label="Account navigation">
-      <a href="admin-login.html">Admin login</a>
-      <a href="index.html">Home</a>
+    <nav class="portal-header-links" aria-label="Account navigation" data-i18n-aria="nav.aria">
+      <a href="admin-login.html" data-i18n="nav.adminLogin">Admin login</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
     </nav>
   </header>
 
   <main class="portal-shell">
     <section class="portal-card auth-card" aria-labelledby="student-login-title">
-      <p class="portal-note">S+ Academy student area</p>
-      <h1 class="portal-heading" id="student-login-title">Student login</h1>
-      <p class="portal-subtitle">Sign in to view your account, course access, and enrollment details.</p>
-      <div class="portal-message" data-auth-message role="status" aria-live="polite">Connecting to the secure account service…</div>
+      <p class="portal-note" data-i18n="student.kicker">S+ Academy student area</p>
+      <h1 class="portal-heading" id="student-login-title" data-i18n="student.title">Student login</h1>
+      <p class="portal-subtitle" data-i18n="student.subtitle">Sign in to view your account, course access, and enrollment details.</p>
+      <div class="portal-message" data-auth-message role="status" aria-live="polite" data-i18n="status.connecting">Connecting to the secure account service…</div>
 
       <form class="auth-form" data-login-form>
-        <label>Email address
+        <label><span data-i18n="common.emailLabel">Email address</span>
           <input name="email" type="email" autocomplete="email" maxlength="254" required>
         </label>
-        <label>Password
+        <label><span data-i18n="common.passwordLabel">Password</span>
           <input name="password" type="password" autocomplete="current-password" required>
         </label>
-        <button type="submit" disabled>Sign in</button>
-        <button type="button" class="portal-link-button" data-show-reset>Forgot your password?</button>
+        <button type="submit" disabled data-i18n="student.signInBtn">Sign in</button>
+        <div class="portal-actions" style="justify-content: space-between;">
+          <button type="button" class="portal-link-button" data-show-reset data-i18n="common.forgotPassword">Forgot your password?</button>
+          <button type="button" class="portal-link-button" data-open-signup data-i18n="student.newStudentBtn">New student? Create a student account</button>
+        </div>
       </form>
 
       <form class="auth-form" data-reset-form hidden>
-        <h2>Reset your password</h2>
-        <p class="portal-note">We’ll email a secure reset link to the address registered to your account.</p>
-        <label>Email address
+        <h2 data-i18n="reset.heading">Reset your password</h2>
+        <p class="portal-note" data-i18n="student.resetNote">We’ll email a secure reset link to the address registered to your account.</p>
+        <label><span data-i18n="common.emailLabel">Email address</span>
           <input name="email" type="email" autocomplete="email" maxlength="254" required>
         </label>
         <div data-reset-captcha></div>
-        <button type="submit" disabled>Send password reset email</button>
-        <button type="button" class="portal-link-button" data-cancel-reset>Back to sign in</button>
+        <button type="submit" disabled data-i18n="reset.sendBtn">Send password reset email</button>
+        <button type="button" class="portal-link-button" data-cancel-reset data-i18n="reset.backBtn">Back to sign in</button>
       </form>
 
-      <details class="portal-details">
-        <summary>Create a student account</summary>
-        <p class="portal-note">Any email address you can access is accepted; it does not need to be an academy email. Registration never grants administrator access.</p>
+      <details class="portal-details" data-signup-details>
+        <summary data-i18n="signup.summary">Create a student account</summary>
+        <p class="portal-note" data-i18n="signup.note">Use your real personal email address to create your student account. Registration never grants administrator access.</p>
         <form class="auth-form" data-signup-form>
-          <label>Full name
+          <label><span data-i18n="signup.fullName">Full name</span>
             <input name="fullName" type="text" autocomplete="name" minlength="2" maxlength="120" required>
           </label>
-          <label>Email address
+          <label><span data-i18n="signup.realEmail">Real email address</span>
             <input name="email" type="email" autocomplete="email" maxlength="254" required>
           </label>
-          <label>Password (at least 8 characters)
+          <label><span data-i18n="signup.password">Password (at least 8 characters)</span>
             <input name="password" type="password" autocomplete="new-password" minlength="8" required>
           </label>
-          <button type="submit">Create student account</button>
+          <button type="submit" data-i18n="signup.submitBtn">Create student account</button>
         </form>
       </details>
 
-      <p class="portal-note">If you don’t have an account yet, register with any email address you can access and verify it.</p>
+      <form class="auth-form" data-verify-form hidden>
+        <h2 data-i18n="verify.heading">Verify your email address</h2>
+        <p class="portal-note"><span data-i18n="verify.noteBefore">Enter the 6-digit verification code sent to </span><strong data-verify-email-label data-i18n="verify.defaultEmailLabel">your email</strong><span data-i18n="verify.noteAfter"> (check spam/promotions if needed), or open the confirmation link in that email to activate your student account.</span></p>
+        <label><span data-i18n="verify.codeLabel">Verification code</span>
+          <input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" data-i18n-placeholder="verify.codePlaceholder" placeholder="Enter 6-digit code" minlength="6" maxlength="10" required>
+        </label>
+        <button type="submit" data-i18n="verify.submitBtn">Verify email &amp; sign in</button>
+        <div class="portal-actions">
+          <button type="button" class="portal-button-secondary" data-resend-code data-i18n="verify.resendBtn">Resend verification code</button>
+          <button type="button" class="portal-link-button" data-cancel-verify data-i18n="reset.backBtn">Back to sign in</button>
+        </div>
+      </form>
+
+      <p class="portal-note" data-i18n="student.footerNote">Only verified real email domains can register and book classes inside the student portal.</p>
     </section>
   </main>
 
+  <script src="js/site-i18n.js"></script>
   <script src="js/supabase-config.js"></script>
-  <script type="module" src="js/login.js"></script>
+  <script type="module" src="js/login.js?v=20261206a"></script>
 </body>
 </html>

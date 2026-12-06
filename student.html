@@ -4,109 +4,379 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Your S+ Academy student account.">
-  <title>My Student Account | S+ Academy</title>
-  <link rel="stylesheet" href="css/portal.css">
+  <meta name="description" content="Your S+ Academy gamified student learning portal.">
+  <title>Student Learning Hub | S+ Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portal.css?v=20261202e">
+  <link rel="stylesheet" href="css/live-classroom.css?v=20261130b">
 </head>
-<body>
-  <header class="portal-header">
+<body class="sp-body">
+  <header class="portal-header sp-header">
     <a class="portal-brand" href="index.html">
-      <img src="assets/logo.png" alt="">
+      <img src="assets/logo.png" alt="S+ Academy logo">
       <span>S+ Academy</span>
     </a>
-    <nav class="portal-header-links" aria-label="Account navigation">
-      <a href="#schedule">Schedule</a>
-      <a href="#assignments">My work</a>
-      <a href="#notifications">Notifications <span class="portal-count" data-unread-count hidden>0</span></a>
-      <span class="portal-user-email" data-user-email></span>
-      <button type="button" class="portal-button-secondary" data-sign-out>Sign out</button>
+    <nav class="portal-header-links" aria-label="Student sections">
+      <a href="#live-schedule">Live Schedule</a>
+      <a href="#new-modules">New Modules</a>
+      <a href="#live-classroom">Live Classrooms</a>
+      <a href="#saved-courses">Saved Courses</a>
+      <a href="#assignments">Assignments &amp; Quizzes</a>
+      <a href="#speaking-progress">Speaking Progress</a>
     </nav>
+    <div class="sp-header-actions">
+      <a href="#notifications" class="sp-notif-link">
+        <span>Alerts</span>
+        <span class="portal-count" data-unread-count hidden>0</span>
+      </a>
+      <span class="portal-user-email" data-user-email hidden></span>
+      <button type="button" class="portal-button-secondary sp-btn-sm" data-sign-out>Sign out</button>
+    </div>
   </header>
 
-  <main class="portal-shell">
-    <h1 class="portal-heading">My student account</h1>
-    <p class="portal-subtitle">See your next lesson, course progress, and enrollment details.</p>
+  <main class="portal-shell sp-shell">
     <div class="portal-message" data-portal-message role="status" aria-live="polite"></div>
-    <p class="portal-loading" data-loading>Loading your account…</p>
+    <p class="portal-loading" data-loading>Loading your S+ student portal…</p>
 
     <div class="portal-dashboard" data-student-dashboard hidden>
-      <section class="portal-dashboard-grid" id="schedule" aria-label="Your schedule">
-        <section class="portal-card" aria-labelledby="next-lesson-title">
-          <h2 id="next-lesson-title">Next lesson</h2>
-          <div data-next-lesson><p class="portal-note">Checking your schedule…</p></div>
-        </section>
-        <section class="portal-card" aria-labelledby="schedule-title">
-          <h2 id="schedule-title">Upcoming schedule</h2>
+      <!-- Gamified Command Banner -->
+      <section class="sp-hero-banner" aria-labelledby="spHeroHeading">
+        <div>
+          <p class="sp-rank-kicker sp-tabular" id="spRankLabel">Level 1 · Fluent Starter</p>
+          <h1 class="sp-hero-title" id="spHeroHeading">Welcome back to your learning arena</h1>
+          <p class="sp-hero-sub" id="spGreetingSub">Complete daily quests, join live classrooms, and practice speaking to level up your English mastery.</p>
+
+          <div class="sp-xp-block">
+            <div class="sp-xp-row">
+              <strong class="sp-tabular" id="spXpTotal">280 XP</strong>
+              <span class="sp-tabular" id="spXpToNext">220 XP to Level 2</span>
+            </div>
+            <div class="sp-progress-track" role="progressbar" aria-label="Level XP progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" id="spXpProgressTrack">
+              <div class="sp-progress-fill" id="spXpProgressFill" style="transform: scaleX(0.56);"></div>
+            </div>
+          </div>
+
+          <div class="sp-hero-metrics">
+            <div class="sp-metric-cell">
+              <strong class="sp-tabular" id="spStreakMetric">3 days</strong>
+              <span>Study streak</span>
+            </div>
+            <div class="sp-metric-cell">
+              <strong class="sp-tabular" id="spSpeakingWeekMetric">15 / 60 min</strong>
+              <span>Weekly speaking goal</span>
+            </div>
+            <div class="sp-metric-cell">
+              <strong class="sp-tabular" id="spBadgesCountMetric">2 / 6</strong>
+              <span>Badges unlocked</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sp-quests-panel" aria-label="Daily quests and weekly activity">
+          <div>
+            <div class="sp-quests-head">
+              <h2>Today’s Quests</h2>
+              <span class="sp-tabular" id="spQuestsDoneLabel">0 / 3 complete</span>
+            </div>
+            <div class="sp-quest-list" id="spQuestList"></div>
+          </div>
+          <div>
+            <div class="sp-week-strip" id="spWeekStrip" aria-label="Weekly study streak calendar"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Achievement Badges Showcase -->
+      <section class="sp-badge-strip" id="spBadgeStrip" aria-label="Earned learning badges"></section>
+
+      <!-- 1. My Live Schedule -->
+      <section class="portal-card sp-section" id="live-schedule" aria-labelledby="live-schedule-title">
+        <div class="sp-section-header">
+          <div>
+            <h2 id="live-schedule-title">My Live Schedule</h2>
+            <p class="portal-note">Your personal lesson notifications and weekly schedule. To enter a classroom, open Live Classrooms and enter your teacher’s room code.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <div class="sp-segmented" role="group" aria-label="Schedule filter" id="spScheduleFilter">
+              <button type="button" data-sched-filter="upcoming" aria-pressed="true">Upcoming</button>
+              <button type="button" data-sched-filter="mon" aria-pressed="false">Mon</button>
+              <button type="button" data-sched-filter="tue" aria-pressed="false">Tue</button>
+              <button type="button" data-sched-filter="wed" aria-pressed="false">Wed</button>
+              <button type="button" data-sched-filter="thu" aria-pressed="false">Thu</button>
+              <button type="button" data-sched-filter="fri" aria-pressed="false">Fri</button>
+            </div>
+            <button type="button" class="portal-button-secondary sp-btn-sm" id="btnToggleBookDrawer">Request New Slot</button>
+          </div>
+        </div>
+
+        <div class="sp-schedule-grid">
+          <div class="sp-spotlight-card" aria-labelledby="next-lesson-title">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h3 id="next-lesson-title" style="margin:0;font-size:17px;">Next Live Session</h3>
+              <span class="sp-state-label is-upcoming sp-tabular" id="spNextCountdown">Ready</span>
+            </div>
+            <div data-next-lesson><p class="portal-note">Checking your schedule…</p></div>
+            <div class="portal-actions" style="margin-top:14px;" id="spNextActions"></div>
+          </div>
+
           <div class="portal-table-wrap">
             <table class="portal-table">
-              <thead><tr><th>Lesson</th><th>Program</th><th>Date and time</th><th>Meeting</th></tr></thead>
-              <tbody data-schedule-body><tr><td colspan="4">Loading…</td></tr></tbody>
+              <thead>
+                <tr>
+                  <th>Lesson / Focus</th>
+                  <th>Student &amp; Teacher</th>
+                  <th>Date &amp; Time</th>
+                  <th>Status</th>
+                  <th>Entry</th>
+                </tr>
+              </thead>
+              <tbody data-schedule-body>
+                <tr><td colspan="5">Loading schedule…</td></tr>
+              </tbody>
             </table>
           </div>
-        </section>
+        </div>
+
+        <div id="book-class" hidden style="margin-top:22px;padding-top:20px;border-top:1px solid var(--portal-border);">
+          <div class="portal-section-heading">
+            <div>
+              <h3 id="book-class-title" style="margin:0;">Request a Live Class Slot</h3>
+              <p class="portal-note">Book a new live English session directly from your verified student profile (+30 XP bonus on request).</p>
+            </div>
+            <span class="sp-meta-line sp-tabular" id="studentBookingTimezoneBadge"></span>
+          </div>
+          <form class="auth-form" data-student-booking-form style="margin-top:16px;">
+            <div class="portal-dashboard-grid" style="margin-top:0;">
+              <label>Program
+                <select name="program" required>
+                  <option value="business-english">Business English (MAD 800 / $80)</option>
+                  <option value="exam-preparation">Exam Preparation (MAD 500 / $50)</option>
+                  <option value="day-to-day-english">Day-to-Day English (MAD 600 / $60)</option>
+                  <option value="private-tutoring">Private Tutoring (MAD 350 / $35)</option>
+                  <option value="speaking-classes">Speaking Classes</option>
+                </select>
+              </label>
+              <label>Phone / WhatsApp
+                <input name="phone" type="tel" autocomplete="tel" placeholder="+212 ..." minlength="5" maxlength="32" required>
+              </label>
+              <label>Preferred Date
+                <input name="requestedDate" type="date" required>
+              </label>
+              <label>Preferred Time
+                <input name="requestedTime" type="time" required>
+              </label>
+            </div>
+            <div class="portal-actions">
+              <button type="submit">Submit Booking Request</button>
+              <button type="button" class="portal-button-secondary" id="btnCancelBookDrawer">Close</button>
+            </div>
+            <div data-student-booking-captcha hidden></div>
+          </form>
+          <div data-student-booking-result style="margin-top:16px;"></div>
+        </div>
       </section>
 
-      <section class="portal-card portal-section" id="assignments" aria-labelledby="assignments-title">
-        <div class="portal-section-heading">
+      <!-- 2. New Modules -->
+      <section class="portal-card sp-section" id="new-modules" aria-labelledby="new-modules-title">
+        <div class="sp-section-header">
           <div>
-            <h2 id="assignments-title">My assigned learning</h2>
-            <p class="portal-note">Lessons and exercises assigned by your teacher.</p>
+            <h2 id="new-modules-title">New Interactive Modules</h2>
+            <p class="portal-note">Short, interactive speaking and grammar missions across CEFR levels A1 through C2. Complete stages to earn XP.</p>
           </div>
-          <span class="portal-feature-status" data-learning-status></span>
+          <div class="sp-segmented" role="group" aria-label="Filter modules by CEFR level" id="spModuleLevelFilter">
+            <button type="button" data-level="ALL" aria-pressed="true">All</button>
+            <button type="button" data-level="A1" aria-pressed="false">A1</button>
+            <button type="button" data-level="A2" aria-pressed="false">A2</button>
+            <button type="button" data-level="B1" aria-pressed="false">B1</button>
+            <button type="button" data-level="B2" aria-pressed="false">B2</button>
+            <button type="button" data-level="C1" aria-pressed="false">C1</button>
+            <button type="button" data-level="C2" aria-pressed="false">C2</button>
+          </div>
         </div>
-        <div class="portal-dashboard-grid portal-dashboard-grid-tight">
-          <section aria-labelledby="assigned-lessons-title">
-            <h3 id="assigned-lessons-title">Lessons</h3>
-            <div class="portal-work-list" data-assigned-lessons>
-              <p class="portal-note">Loading lessons…</p>
-            </div>
-          </section>
-          <section aria-labelledby="assigned-exercises-title">
-            <h3 id="assigned-exercises-title">Exercises</h3>
-            <div class="portal-work-list" data-assigned-exercises>
-              <p class="portal-note">Loading exercises…</p>
-            </div>
-          </section>
+        <div class="sp-card-grid" id="spModulesGrid"></div>
+      </section>
+
+      <!-- 3. Live Classrooms -->
+      <section class="portal-card sp-section" id="live-classroom" aria-labelledby="live-classroom-title" style="border-color:#c7d2fe;background:linear-gradient(135deg,#ffffff,#f4f6ff);">
+        <div class="sp-section-header">
+          <div>
+            <h2 id="live-classroom-title">Live Classrooms</h2>
+            <p class="portal-note">Scheduled sessions are notification-only. Enter the room code shared by your teacher below to join your live classroom (+150 XP).</p>
+          </div>
+          <button type="button" class="portal-button-secondary sp-btn-sm" data-refresh-live-rooms>Refresh Rooms</button>
+        </div>
+        <div class="portal-actions">
+          <input type="text" id="studentRoomCodeInput" placeholder="Enter room code (e.g. SPLUS-LIVE)" maxlength="24" style="max-width:280px;">
+          <button type="button" id="btnStudentJoinCode">Enter Live Classroom</button>
+        </div>
+        <div class="sp-card-grid-2" data-student-live-rooms style="margin-top:16px;"></div>
+      </section>
+
+      <!-- 4. Saved Courses -->
+      <section class="portal-card sp-section" id="saved-courses" aria-labelledby="saved-courses-title">
+        <div class="sp-section-header">
+          <div>
+            <h2 id="saved-courses-title">Saved Courses &amp; Enrollments</h2>
+            <p class="portal-note">Bookmark your favorite S+ learning tracks, track completion milestones, and review active course access.</p>
+          </div>
+          <div class="sp-segmented" role="group" aria-label="Course view" id="spCoursesFilter">
+            <button type="button" data-course-tab="saved" aria-pressed="true">Saved Tracks</button>
+            <button type="button" data-course-tab="all" aria-pressed="false">Browse Catalog</button>
+            <button type="button" data-course-tab="enrollments" aria-pressed="false">Active Access</button>
+          </div>
+        </div>
+
+        <div id="spCoursesCardsWrap">
+          <div class="sp-card-grid" id="spCoursesGrid"></div>
+        </div>
+
+        <div id="spEnrollmentsWrap" hidden>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead><tr><th>Program</th><th>Status</th><th>Access period</th></tr></thead>
+              <tbody data-memberships-body><tr><td colspan="3">Loading…</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section class="portal-card portal-section" id="notifications" aria-labelledby="notifications-title">
+      <!-- 5. Assignments & Quizzes -->
+      <section class="portal-card sp-section" id="assignments" aria-labelledby="assignments-title">
+        <div class="sp-section-header">
+          <div>
+            <h2 id="assignments-title">Assignments &amp; Gamified Quizzes</h2>
+            <p class="portal-note">Complete teacher-assigned work and challenge yourself with timed CEFR quizzes to build answer streaks (+100 to +160 XP).</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="portal-note" data-learning-status></span>
+            <div class="sp-segmented" role="group" aria-label="Assignments and quizzes view" id="spWorkTabBar">
+              <button type="button" data-work-tab="quizzes" aria-pressed="true">Interactive Quizzes</button>
+              <button type="button" data-work-tab="assigned" aria-pressed="false">Teacher Assignments</button>
+              <button type="button" data-work-tab="history" aria-pressed="false">Score History</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="spQuizzesPane">
+          <div class="sp-card-grid" id="spQuizDeckGrid"></div>
+          <div id="spQuizRunnerMount"></div>
+        </div>
+
+        <div id="spAssignedPane" hidden>
+          <div class="portal-dashboard-grid portal-dashboard-grid-tight">
+            <section aria-labelledby="assigned-lessons-title">
+              <h3 id="assigned-lessons-title">Assigned Lessons</h3>
+              <div class="portal-work-list" data-assigned-lessons>
+                <p class="portal-note">Loading lessons…</p>
+              </div>
+            </section>
+            <section aria-labelledby="assigned-exercises-title">
+              <h3 id="assigned-exercises-title">Assigned Exercises</h3>
+              <div class="portal-work-list" data-assigned-exercises>
+                <p class="portal-note">Loading exercises…</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="spQuizHistoryPane" hidden>
+          <div class="portal-table-wrap">
+            <table class="portal-table">
+              <thead><tr><th>Quiz</th><th>Level</th><th>Score</th><th>XP Earned</th><th>Completed</th></tr></thead>
+              <tbody id="spQuizHistoryBody">
+                <tr><td colspan="5">Complete your first interactive quiz to start your leaderboard record.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Speaking Progress -->
+      <section class="portal-card sp-section" id="speaking-progress" aria-labelledby="speaking-progress-title">
+        <div class="sp-section-header">
+          <div>
+            <h2 id="speaking-progress-title">Speaking Progress &amp; Fluency Studio</h2>
+            <p class="portal-note">Track spoken fluency, practice real-world prompts with audio playback, and inspect live class feedback from your teacher.</p>
+          </div>
+          <span class="sp-meta-line sp-tabular" id="spSpeakingGoalBadge">Weekly goal: 15 / 60 min</span>
+        </div>
+
+        <div class="portal-stats" aria-label="Speaking progress metrics" style="margin-top:0;">
+          <div class="portal-stat"><strong class="sp-tabular" data-progress-stat="attended">0</strong><span>Live classes attended</span></div>
+          <div class="portal-stat"><strong class="sp-tabular" id="spSpeakingMinutesStat">15 min</strong><span>Speaking practice this week</span></div>
+          <div class="portal-stat"><strong class="sp-tabular" data-progress-stat="average">—</strong><span>Teacher assessment score</span></div>
+          <div class="portal-stat"><strong class="sp-tabular" data-progress-stat="marked">0</strong><span>Evaluations logged</span></div>
+        </div>
+
+        <div class="sp-speaking-grid">
+          <div>
+            <h3 style="margin:0 0 4px;font-size:17px;">Fluency Skill Breakdown</h3>
+            <p class="portal-note" id="spFluencyBreakdownNote">Unlocked and updated once your teacher or administrator grades your fluency.</p>
+            <div class="sp-skill-bars" id="spSpeakingSkills"></div>
+
+            <div style="margin-top:20px;">
+              <h4 style="margin:0 0 10px;font-size:15px;">Teacher Evaluations &amp; Speaking Log</h4>
+              <div class="portal-table-wrap">
+                <table class="portal-table">
+                  <thead><tr><th>Session / Drill</th><th>Date</th><th>Attendance</th><th>Score</th><th>Notes</th></tr></thead>
+                  <tbody data-progress-body><tr><td colspan="5">Loading…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-practice-box" aria-labelledby="spStudioHeading">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 id="spStudioHeading" style="margin:0;font-size:17px;">Voice Practice Challenge (+80 XP)</h3>
+              <select id="spPromptSelect" aria-label="Choose speaking prompt" style="max-width:230px;min-height:38px;padding:6px 10px;font-size:13.5px;"></select>
+            </div>
+            <div class="sp-prompt-quote" id="spPromptQuote"></div>
+            <div class="portal-actions">
+              <button type="button" class="portal-button-secondary sp-btn-sm" id="btnListenPrompt">Listen to Model</button>
+              <button type="button" class="sp-btn-sm" id="btnToggleMicDrill">Start Speaking Timer</button>
+              <span class="sp-mono" id="spDrillTimer" style="font-size:14px;color:var(--portal-muted);">00:00</span>
+            </div>
+            <p class="portal-note" id="spSpeechHint" style="margin:10px 0 8px;">Speak out loud for 30–60 seconds, then rate your confidence and log your practice.</p>
+            <audio id="spRecordedPlayback" controls hidden style="width:100%;margin:8px 0;height:38px;"></audio>
+            <textarea id="spSpeechNotes" rows="2" placeholder="Optional self-note or transcript of what you practiced…" style="min-height:66px;font-size:13.5px;"></textarea>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;">
+                Confidence:
+                <select id="spConfidenceRating" style="width:auto;min-height:36px;padding:4px 10px;font-size:13px;">
+                  <option value="5">5 / 5 — Smooth &amp; natural</option>
+                  <option value="4" selected>4 / 5 — Clear with minor pauses</option>
+                  <option value="3">3 / 5 — Understandable</option>
+                  <option value="2">2 / 5 — Needs another try</option>
+                </select>
+              </label>
+              <button type="button" class="sp-btn-sm" id="btnLogSpeakingDrill">Complete Drill (+80 XP)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Support, Notifications & Records -->
+      <section class="portal-card sp-section" id="notifications" aria-labelledby="notifications-title">
         <div class="portal-section-heading">
           <div>
-            <h2 id="notifications-title">Notifications</h2>
-            <p class="portal-note">Updates about lessons and your account.</p>
+            <h2 id="notifications-title">Notifications &amp; Teacher Support</h2>
+            <p class="portal-note">Updates about your lessons, assignments, and direct WhatsApp teacher support.</p>
           </div>
-          <button type="button" class="portal-button-secondary" data-refresh-notifications>Refresh</button>
+          <div class="portal-actions">
+            <a class="portal-button sp-btn-sm" data-teacher-contact href="https://wa.me/212718613036" target="_blank" rel="noopener">Message Teacher</a>
+            <button type="button" class="portal-button-secondary sp-btn-sm" data-refresh-notifications>Refresh</button>
+          </div>
         </div>
-        <div class="portal-notification-list" data-notifications>
+        <div class="portal-notification-list" data-notifications style="margin-top:14px;">
           <p class="portal-note">Loading notifications…</p>
         </div>
       </section>
 
-      <section class="portal-card portal-section" aria-labelledby="teacher-contact-title">
-        <h2 id="teacher-contact-title">Contact your teacher</h2>
-        <p data-teacher-contact-text>Contact the academy and we’ll connect you with your teacher.</p>
-        <a class="portal-button" data-teacher-contact href="https://wa.me/212718613036" target="_blank" rel="noopener">Message your teacher</a>
-      </section>
-
-      <section class="portal-card portal-section" aria-labelledby="progress-title">
-        <h2 id="progress-title">My learning progress</h2>
-        <div class="portal-stats" aria-label="Learning progress summary">
-          <div class="portal-stat"><strong data-progress-stat="attended">0</strong><span>Sessions attended</span></div>
-          <div class="portal-stat"><strong data-progress-stat="average">—</strong><span>Average assessment score</span></div>
-          <div class="portal-stat"><strong data-progress-stat="marked">0</strong><span>Sessions marked by teacher</span></div>
-        </div>
-        <div class="portal-table-wrap">
-          <table class="portal-table">
-            <thead><tr><th>Lesson</th><th>Date</th><th>Attendance</th><th>Score</th><th>Teacher feedback</th></tr></thead>
-            <tbody data-progress-body><tr><td colspan="5">Loading…</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="portal-dashboard-grid portal-section" aria-label="Profile and course access">
+      <section class="portal-dashboard-grid sp-section" aria-label="Profile and billing records">
         <section class="portal-card" aria-labelledby="profile-title">
-          <h2 id="profile-title">My profile</h2>
+          <h2 id="profile-title">My Profile</h2>
           <form class="auth-form" data-profile-form>
             <label>Full name
               <input name="fullName" type="text" autocomplete="name" maxlength="120" required>
@@ -131,42 +401,59 @@
           </form>
         </section>
 
-        <section class="portal-card" aria-labelledby="membership-title">
-          <h2 id="membership-title">My course access</h2>
+        <section class="portal-card" aria-labelledby="invoices-title">
+          <h2 id="invoices-title">Invoices &amp; Enrollment Records</h2>
+          <p class="portal-note">Recorded status only. No payment is collected on this page.</p>
+          <div class="portal-table-wrap" style="margin-bottom:16px;">
+            <table class="portal-table">
+              <thead><tr><th>Invoice</th><th>Issued</th><th>Due</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead>
+              <tbody data-invoices-body><tr><td colspan="6">Loading invoices…</td></tr></tbody>
+            </table>
+          </div>
           <div class="portal-table-wrap">
             <table class="portal-table">
-              <thead><tr><th>Program</th><th>Status</th><th>Access period</th></tr></thead>
-              <tbody data-memberships-body><tr><td colspan="3">Loading…</td></tr></tbody>
+              <thead><tr><th>Program</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody data-orders-body><tr><td colspan="4">Loading…</td></tr></tbody>
             </table>
           </div>
         </section>
       </section>
-
-      <section class="portal-card portal-section" aria-labelledby="invoices-title">
-        <h2 id="invoices-title">My invoices</h2>
-        <p class="portal-note">Your recorded invoices and payments. No payment is collected on this page.</p>
-        <div class="portal-table-wrap">
-          <table class="portal-table">
-            <thead><tr><th>Invoice</th><th>Issued</th><th>Due</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead>
-            <tbody data-invoices-body><tr><td colspan="6">Loading invoices…</td></tr></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="portal-card portal-section" aria-labelledby="orders-title">
-        <h2 id="orders-title">My enrollment and payment records</h2>
-        <p class="portal-note">This page shows recorded status only. It does not accept or process payments.</p>
-        <div class="portal-table-wrap">
-          <table class="portal-table">
-            <thead><tr><th>Program</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
-            <tbody data-orders-body><tr><td colspan="4">Loading…</td></tr></tbody>
-          </table>
-        </div>
-      </section>
     </div>
   </main>
 
+  <!-- Interactive Module Player Modal -->
+  <div id="spModuleModal" class="sp-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="spModalTitle">
+    <div class="sp-modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <p class="sp-meta-line" id="spModalMeta" style="margin-top:0;"></p>
+          <h2 id="spModalTitle" style="margin:0;font-size:22px;">Module Title</h2>
+        </div>
+        <button type="button" class="portal-button-secondary sp-btn-sm" id="btnCloseModuleModal">Close</button>
+      </div>
+      <div id="spModalBody" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Live Classroom Overlay -->
+  <div id="studentLiveOverlay" class="student-live-overlay" hidden>
+    <div class="student-live-overlay-bar">
+      <strong style="font-size:14px;">S+ Live Classroom</strong>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="live-classroom.html" target="_blank" rel="noopener noreferrer" class="portal-button-secondary" id="btnStudentOverlayOpenDirect" style="min-height:32px;padding:4px 12px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px;" title="Backup: open classroom in a dedicated tab">Open Dedicated Tab</a>
+        <button type="button" class="portal-button-secondary" id="btnCloseStudentLiveOverlay" style="min-height:32px;padding:4px 12px;">Close</button>
+      </div>
+    </div>
+    <div id="studentLiveMount" class="student-live-mount lc-mount-host" aria-label="S+ Student Live Classroom"></div>
+  </div>
+
+  <div id="spToast" class="sp-toast" role="status" aria-live="polite"></div>
+
   <script src="js/supabase-config.js"></script>
-  <script type="module" src="js/student.js"></script>
+  <script src="js/question-bank-a1-a2.js"></script>
+  <script src="js/question-bank-b1-b2.js"></script>
+  <script src="js/question-bank-c1-c2.js"></script>
+  <script src="js/live-classroom.js?v=20261202"></script>
+  <script type="module" src="js/student.js?v=20261203c"></script>
 </body>
 </html>
