@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>S+ English Academy | Elite Online English Academy</title>
-  <meta name="description" content="S+ English Academy helps ambitious students and professionals master English with confidence through live Zoom programs." />
+  <meta name="description" content="S+ English Academy helps ambitious students and professionals master English with confidence through our built-in live video classes." />
   <style>
     :root {
       --bg: #f5f5f7;
@@ -39,7 +39,7 @@
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
-    button, select, input {
+    button, select, input, textarea {
       font: inherit;
     }
 
@@ -90,7 +90,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -184,13 +184,13 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1fr 1.04fr;
       align-items: center;
-      gap: 56px;
+      gap: 44px;
     }
 
     body.rtl .hero-grid {
-      grid-template-columns: 0.92fr 1.08fr;
+      grid-template-columns: 1.04fr 1fr;
     }
 
     .eyebrow {
@@ -243,6 +243,109 @@
       border-radius: 26px;
       box-shadow: var(--shadow);
       object-fit: cover;
+    }
+
+    .hero-video-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d9deea;
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: 0 22px 46px rgba(15, 18, 48, 0.14);
+    }
+
+    .hero-video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #090d2a;
+    }
+
+    .hero-video-wrap video,
+    .hero-video-wrap iframe,
+    .hero-video-poster {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      object-fit: cover;
+      background: #090d2a;
+    }
+
+    .hero-video-wrap [hidden] {
+      display: none;
+    }
+
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(9, 13, 42, 0.10) 0%, rgba(9, 13, 42, 0.45) 100%);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 0.22s ease, background 0.22s ease;
+    }
+
+    .hero-video-overlay:hover,
+    .hero-video-overlay:focus-visible {
+      background: linear-gradient(180deg, rgba(9, 13, 42, 0.18) 0%, rgba(9, 13, 42, 0.56) 100%);
+    }
+
+    .hero-video-overlay[hidden] {
+      display: none;
+    }
+
+    .hero-video-playbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 14px 32px rgba(9, 13, 42, 0.34);
+      transition: transform 0.2s ease;
+    }
+
+    .hero-video-overlay:hover .hero-video-playbtn {
+      transform: scale(1.04);
+    }
+
+    .hero-video-playicon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary-2), var(--accent));
+      color: #ffffff;
+      flex: 0 0 auto;
+    }
+
+    .hero-video-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 10px 4px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero-video-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    video::cue {
+      background-color: rgba(0, 0, 0, 0.86);
+      color: #ffffff;
+      text-shadow: none;
     }
 
     section {
@@ -307,16 +410,15 @@
     }
 
     .program-grid,
-    .features-grid {
+    .features-grid,
+    .testimonials-grid {
       display: grid;
       gap: 28px;
     }
 
-    .program-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .features-grid {
+    .program-grid,
+    .features-grid,
+    .testimonials-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
@@ -390,6 +492,89 @@
       margin-top: 34px;
     }
 
+    .testimonial-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0;
+    }
+
+    .testimonial-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .testimonial-stars {
+      color: #f59e0b;
+      font-size: 16px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .testimonial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(17, 163, 165, 0.1);
+      color: #0e8688;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .testimonial-quote {
+      margin: 0;
+      color: #3f465c;
+      font-size: 16px;
+      line-height: 1.7;
+      position: relative;
+      padding-inline-start: 16px;
+      border-inline-start: 3px solid rgba(74, 60, 201, 0.25);
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 18, 48, 0.08);
+    }
+
+    .testimonial-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary-2), var(--accent));
+      color: #fff;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .testimonial-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #090d2a;
+      line-height: 1.25;
+    }
+
+    .testimonial-role {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
     .assistant-box,
     .apply-box,
     .teacher-box,
@@ -461,6 +646,248 @@
       margin: 0 auto 20px;
       max-width: 760px;
       font-size: 18px;
+    }
+
+    /* Free Trial Lesson Section */
+    .trial-section {
+      position: relative;
+    }
+
+    .trial-shell {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .trial-info-card {
+      background: linear-gradient(155deg, #24198a 0%, #3124a8 52%, #0e8d8f 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 22px 46px rgba(24, 24, 92, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .trial-info-card .eyebrow {
+      color: #8bf3ee;
+      margin-bottom: 10px;
+    }
+
+    .trial-info-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.08;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .trial-info-lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 22px;
+    }
+
+    .trial-benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 13px;
+    }
+
+    .trial-benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    body.rtl .trial-benefits li {
+      flex-direction: row-reverse;
+    }
+
+    .trial-benefits .trial-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #7bf4ec;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    .trial-meta-foot {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .trial-form-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #d9deea;
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: 0 18px 42px rgba(16, 26, 80, 0.08);
+    }
+
+    .trial-form-head {
+      margin-bottom: 20px;
+    }
+
+    .trial-form-head h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: #090d2a;
+    }
+
+    .trial-form-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .trial-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .trial-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .trial-field--full {
+      grid-column: 1 / -1;
+    }
+
+    .trial-field label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #262c4a;
+    }
+
+    .trial-field input,
+    .trial-field select,
+    .trial-field textarea {
+      width: 100%;
+      border: 1px solid #d3daea;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-size: 15px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .trial-field input:focus,
+    .trial-field select:focus,
+    .trial-field textarea:focus {
+      outline: none;
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 3px rgba(74, 60, 201, 0.14);
+    }
+
+    .trial-submit-row {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trial-submit-row .btn {
+      width: 100%;
+    }
+
+    .trial-status {
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 20px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .trial-status.is-error {
+      color: #b91c1c;
+    }
+
+    .trial-success-box {
+      background: #f4fbf9;
+      border: 1px solid #99e2db;
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .trial-success-ref {
+      display: inline-block;
+      margin: 10px 0 14px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: #eef1fd;
+      border: 1px solid #cfd7fa;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .trial-success-details {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #dde4f0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      font-size: 14.5px;
+      color: #2f3654;
+      display: grid;
+      gap: 6px;
+    }
+
+    body.rtl .trial-success-details {
+      text-align: right;
+    }
+
+    .trial-success-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .trial-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .trial-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .trial-info-card,
+      .trial-form-card {
+        padding: 24px;
+      }
     }
 
     .benefits {
@@ -613,12 +1040,50 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      display: grid;
+      display: inline-grid;
       place-items: center;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(15, 18, 48, 0.1);
       background: #fff;
-      color: var(--primary-2);
-      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(15, 18, 48, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social:hover,
+    .social:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 18, 48, 0.16);
+    }
+
+    .social svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .social--facebook {
+      background: #1877F2;
+      border-color: #1877F2;
+    }
+
+    .social--instagram {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      border-color: transparent;
+    }
+
+    .social--youtube {
+      background: #ffffff;
+      border-color: rgba(255, 0, 0, 0.2);
+    }
+
+    .social--youtube svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .social--whatsapp {
+      background: #25D366;
+      border-color: #25D366;
     }
 
     .bottom-bar {
@@ -654,15 +1119,80 @@
     }
 
     .float-btn {
+      position: relative;
       width: 58px;
       height: 58px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--primary-2));
       color: #fff;
-      box-shadow: 0 10px 22px rgba(35, 46, 125, 0.26);
-      font-size: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .float-btn svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(15, 18, 48, 0.2));
+    }
+
+    .float-btn--booking {
+      background: linear-gradient(135deg, #2D67E8 0%, #2ED1C7 100%);
+      box-shadow: 0 12px 26px rgba(45, 103, 232, 0.34), 0 0 0 1px rgba(100, 43, 131, 0.14);
+    }
+
+    .float-btn--teacher {
+      background: linear-gradient(135deg, #642B83 0%, #B753D2 58%, #2D67E8 100%);
+      box-shadow: 0 12px 26px rgba(100, 43, 131, 0.36), 0 0 0 1px rgba(46, 209, 199, 0.2);
+    }
+
+    .float-btn:hover,
+    .float-btn:focus-visible {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .float-btn--booking:hover,
+    .float-btn--booking:focus-visible {
+      box-shadow: 0 16px 32px rgba(45, 103, 232, 0.44), 0 0 0 2px rgba(46, 209, 199, 0.55);
+    }
+
+    .float-btn--teacher:hover,
+    .float-btn--teacher:focus-visible {
+      box-shadow: 0 16px 32px rgba(100, 43, 131, 0.46), 0 0 0 2px rgba(183, 83, 210, 0.55);
+    }
+
+    .float-btn[data-label]::before {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: linear-gradient(135deg, #0f1230, #642B83);
+      color: #ffffff;
+      border: 1px solid rgba(46, 209, 199, 0.4);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(15, 18, 48, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    body.rtl .float-btn[data-label]::before {
+      right: auto;
+      left: calc(100% + 12px);
+      transform: translateY(-50%) translateX(-6px);
+    }
+
+    .float-btn[data-label]:hover::before,
+    .float-btn[data-label]:focus-visible::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
     }
 
     .hidden { display: none !important; }
@@ -697,92 +1227,6 @@
     .legal ul,
     .legal ol {
       padding-inline-start: 24px;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
-    }
-
-    .testimonial-card {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .testimonial-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .testimonial-stars {
-      color: #f59e0b;
-      font-size: 16px;
-      letter-spacing: 2px;
-      line-height: 1;
-    }
-
-    .testimonial-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(17, 163, 165, 0.1);
-      color: #0e8688;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .testimonial-quote {
-      margin: 0;
-      padding-inline-start: 16px;
-      border-inline-start: 3px solid rgba(74, 60, 201, 0.25);
-      color: #3d435a;
-      font-size: 16px;
-      line-height: 1.7;
-      flex: 1;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .testimonial-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--primary-2), var(--accent));
-      color: #fff;
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .testimonial-name {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 700;
-      color: #090d2a;
-      line-height: 1.2;
-    }
-
-    .testimonial-role {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 3px;
     }
 
     @media (max-width: 1100px) {
@@ -851,8 +1295,10 @@
         font-size: 18px;
       }
     }
+
   </style>
   <link rel="stylesheet" href="css/blog-section.css">
+  <script src="js/site-i18n.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -866,6 +1312,7 @@
         <a href="#home" class="active" data-i18n="nav.home">Home</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#programs" data-i18n="nav.programs">Programs</a>
+        <a href="#free-trial" data-i18n="nav.freeTrial">Free Trial</a>
         <a href="#blog" data-i18n="nav.blog">Blog</a>
         <a href="booking.html" data-i18n="nav.book">Book a Class</a>
         <a href="apply.html" data-i18n="nav.apply">Apply</a>
@@ -893,15 +1340,46 @@
           <div class="eyebrow" data-i18n="hero.eyebrow">Elite Online English Academy</div>
           <h1 data-i18n="hero.title">Master English with Authority & Confidence</h1>
           <p class="lead" data-i18n="hero.text">An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
-          <p class="sublead" data-i18n="hero.subtext">All programs are delivered live via Zoom, ensuring structured, interactive, and professional learning from anywhere.</p>
+          <p class="sublead" data-i18n="hero.subtext">All programs are delivered through our built-in live video service directly on the website, ensuring structured, interactive, and professional learning from anywhere.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="booking.html" data-i18n="hero.ctaPrimary">Apply Now</a>
+            <a class="btn btn-primary" href="#free-trial" data-i18n="hero.ctaTrial">Book a Free Trial Lesson</a>
+            <a class="btn btn-outline" href="booking.html" data-i18n="hero.ctaPrimary">Apply Now</a>
             <a class="btn btn-outline" href="#programs" data-i18n="hero.ctaSecondary">Explore Programs</a>
-            <a class="btn btn-outline" href="student-login.html" data-i18n="nav.studentLogin">Student Login</a>
           </div>
         </div>
         <div class="hero-media">
-          <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1200&q=80" alt="Students and teacher in an online English class" />
+          <div class="hero-video-card">
+            <div class="hero-video-wrap">
+              <video
+                id="heroLaunchVideo"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/splus-academy-poster.jpg?v=20261206a"
+                aria-label="S+ English Academy official launch video"
+              >
+                <source src="assets/splus-academy-intro.mp4?v=20261206a" type="video/mp4" />
+                <track kind="captions" src="assets/splus-academy-captions.vtt?v=20261206a" srclang="en" label="English" default />
+              </video>
+              <button
+                type="button"
+                id="heroVideoOverlay"
+                class="hero-video-overlay"
+                aria-label="Play S+ English Academy launch video"
+              >
+                <span class="hero-video-playbtn">
+                  <span class="hero-video-playicon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9.5 5.5L4 13.5V2.5z"/></svg>
+                  </span>
+                  <span data-i18n="hero.watchFilm">Watch Academy Intro (0:55)</span>
+                </span>
+              </button>
+            </div>
+            <div class="hero-video-caption">
+              <strong data-i18n="hero.videoCaption">Inside S+ English Academy · Live Teachers &amp; Free Trial</strong>
+              <span data-i18n="hero.videoQuality">1080p Full HD</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -916,9 +1394,8 @@
             <li><span class="check">✓</span><span data-i18n="about.b1">A results-focused English academy</span></li>
             <li><span class="check">✓</span><span data-i18n="about.b2">Designed for ambitious students & professionals</span></li>
             <li><span class="check">✓</span><span data-i18n="about.b3">Focused on fluency, confidence, and career advancement</span></li>
-            <li><span class="check">✓</span><span data-i18n="about.b4">Delivering structured, interactive live sessions via Zoom</span></li>
+            <li><span class="check">✓</span><span data-i18n="about.b4">Delivering structured, interactive classes through our built-in video service</span></li>
           </ul>
-          <div class="highlight-line" data-i18n="about.highlight">Comparable to a top-tier international online language academy.</div>
         </div>
         <div class="about-media">
           <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="Children learning English online" />
@@ -939,7 +1416,6 @@
             <h3 class="card-title" data-i18n="programs.business.title">Business English</h3>
             <div class="price">MAD 800<small>$80 <span data-i18n="common.perMonth">per month</span></small></div>
             <p data-i18n="programs.business.text">Master professional communication for executive-level impact in international business environments.</p>
-            <div class="pill">✓ <span data-i18n="common.liveZoom">Live via Zoom</span></div>
             <a class="btn btn-primary" href="booking.html" data-i18n="common.enroll">Enroll Now</a>
           </article>
 
@@ -947,7 +1423,6 @@
             <h3 class="card-title" data-i18n="programs.exam.title">Exam Preparation</h3>
             <div class="price">MAD 500<small>$50 <span data-i18n="common.perMonth">per month</span></small></div>
             <p data-i18n="programs.exam.text">Targeted training to excel in major English proficiency exams with proven strategies.</p>
-            <div class="pill">✓ <span data-i18n="common.liveZoom">Live via Zoom</span></div>
             <a class="btn btn-primary" href="booking.html" data-i18n="common.enroll">Enroll Now</a>
           </article>
 
@@ -955,7 +1430,6 @@
             <h3 class="card-title" data-i18n="programs.day.title">Day-to-Day English</h3>
             <div class="price">MAD 600<small>$60 <span data-i18n="common.perMonth">per month</span></small></div>
             <p data-i18n="programs.day.text">Build fluency and confidence in everyday conversational English for social and professional contexts.</p>
-            <div class="pill">✓ <span data-i18n="common.liveZoom">Live via Zoom</span></div>
             <a class="btn btn-primary" href="booking.html" data-i18n="common.enroll">Enroll Now</a>
           </article>
 
@@ -963,7 +1437,6 @@
             <h3 class="card-title" data-i18n="programs.private.title">Private Tutoring</h3>
             <div class="price">MAD 350<small>$35 <span data-i18n="common.perMonth">per month</span></small></div>
             <p data-i18n="programs.private.text">One-on-one personalized coaching tailored to your specific goals and learning pace.</p>
-            <div class="pill">✓ <span data-i18n="common.liveZoom">Live via Zoom</span></div>
             <a class="btn btn-primary" href="booking.html" data-i18n="common.enroll">Enroll Now</a>
           </article>
 
@@ -971,9 +1444,114 @@
             <h3 class="card-title" data-i18n="programs.speaking.title">Speaking Classes</h3>
             <div class="price" data-i18n="programs.speaking.price">Contact for pricing</div>
             <p data-i18n="programs.speaking.text">Specialized focus on developing confident, articulate English speaking skills in group settings.</p>
-            <div class="pill">✓ <span data-i18n="common.liveZoom">Live via Zoom</span></div>
             <a class="btn btn-primary" href="booking.html" data-i18n="common.enroll">Enroll Now</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-trial" class="trial-section" aria-labelledby="freeTrialHeading">
+      <div class="container">
+        <div class="trial-shell">
+          <div class="trial-info-card">
+            <div>
+              <div class="eyebrow" data-i18n="trial.eyebrow">Free 1-on-1 Trial Lesson</div>
+              <h2 id="freeTrialHeading" data-i18n="trial.title">Book a Free Trial Lesson</h2>
+              <p class="trial-info-lead" data-i18n="trial.lead">Experience a live 50-minute 1-on-1 English lesson with a certified S+ Academy teacher before committing to any program.</p>
+              <ul class="trial-benefits">
+                <li><span class="trial-check" aria-hidden="true">✓</span><span data-i18n="trial.b1">Live 1-on-1 session via our built-in website video service with friendly, certified instructors</span></li>
+                <li><span class="trial-check" aria-hidden="true">✓</span><span data-i18n="trial.b2">Quick speaking &amp; CEFR level assessment with personalized feedback</span></li>
+                <li><span class="trial-check" aria-hidden="true">✓</span><span data-i18n="trial.b3">Open to kids, teens, adults, and professionals at any level</span></li>
+                <li><span class="trial-check" aria-hidden="true">✓</span><span data-i18n="trial.b4">100% free (0 MAD) with zero obligation or card required</span></li>
+              </ul>
+            </div>
+            <div class="trial-meta-foot">
+              <span data-i18n="trial.footNote">No student account required · Confirmation within 24 hours</span>
+              <a id="ftQuickWhatsappLink" href="https://wa.me/212718613036?text=Hello%20S%2B%20English%20Academy%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20lesson." target="_blank" rel="noopener" style="color:#8bf3ee;font-weight:700;text-decoration:underline;" data-i18n="trial.whatsappQuick">WhatsApp +212 718 613 036</a>
+            </div>
+          </div>
+
+          <div class="trial-form-card">
+            <div id="ftFormContainer">
+              <div class="trial-form-head">
+                <h3 data-i18n="trial.formTitle">Reserve Your Free Trial Slot</h3>
+                <p data-i18n="trial.formSubtitle">Pick your preferred day and time. We will send your live lesson link promptly.</p>
+              </div>
+              <form id="freeTrialForm" novalidate>
+                <div class="trial-form-grid">
+                  <div class="trial-field">
+                    <label for="ftFullName" data-i18n="trial.labelName">Full Name</label>
+                    <input type="text" id="ftFullName" name="fullName" required minlength="2" maxlength="120" data-i18n-placeholder="trial.phName" placeholder="e.g. Salma Benali" autocomplete="name" />
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftEmail" data-i18n="trial.labelEmail">Email Address</label>
+                    <input type="email" id="ftEmail" name="email" required maxlength="254" data-i18n-placeholder="trial.phEmail" placeholder="you@gmail.com" autocomplete="email" />
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftPhone" data-i18n="trial.labelPhone">Phone / WhatsApp</label>
+                    <input type="tel" id="ftPhone" name="phone" required maxlength="40" data-i18n-placeholder="trial.phPhone" placeholder="+212 600 000 000" autocomplete="tel" />
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftGroup" data-i18n="trial.labelGroup">Learner Age Group</label>
+                    <select id="ftGroup" name="learnerGroup">
+                      <option value="Kids (6-12)" data-i18n="trial.groupKids">Kids (6–12)</option>
+                      <option value="Teens / Secondary (13-17)" data-i18n="trial.groupTeens">Teens / Secondary (13–17)</option>
+                      <option value="Adults" selected data-i18n="trial.groupAdults">Adults</option>
+                      <option value="Professionals" data-i18n="trial.groupPros">Professionals</option>
+                    </select>
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftProgram" data-i18n="trial.labelProgram">Program of Interest</label>
+                    <select id="ftProgram" name="program">
+                      <option value="General Trial Assessment" data-i18n="trial.progGeneral">General Trial Assessment</option>
+                      <option value="Business English" data-i18n="programs.business.title">Business English</option>
+                      <option value="Exam Preparation" data-i18n="programs.exam.title">Exam Preparation</option>
+                      <option value="Day-to-Day English" data-i18n="programs.day.title">Day-to-Day English</option>
+                      <option value="Private Tutoring" data-i18n="programs.private.title">Private Tutoring</option>
+                      <option value="Speaking Classes" data-i18n="programs.speaking.title">Speaking Classes</option>
+                    </select>
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftLevel" data-i18n="trial.labelLevel">Estimated Level</label>
+                    <select id="ftLevel" name="estimatedLevel">
+                      <option value="Not sure yet" data-i18n="trial.levelUnsure">Not sure yet</option>
+                      <option value="Beginner (A1-A2)" data-i18n="trial.levelBeginner">Beginner (A1–A2)</option>
+                      <option value="Intermediate (B1-B2)" data-i18n="trial.levelIntermediate">Intermediate (B1–B2)</option>
+                      <option value="Advanced (C1-C2)" data-i18n="trial.levelAdvanced">Advanced (C1–C2)</option>
+                    </select>
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftDate" data-i18n="trial.labelDate">Preferred Date</label>
+                    <input type="date" id="ftDate" name="preferredDate" required />
+                  </div>
+                  <div class="trial-field">
+                    <label for="ftTime" data-i18n="trial.labelTime">Preferred Time</label>
+                    <input type="time" id="ftTime" name="preferredTime" value="16:00" required />
+                  </div>
+                  <div class="trial-field trial-field--full">
+                    <label for="ftGoals" data-i18n="trial.labelGoals">Learning Goals (optional)</label>
+                    <textarea id="ftGoals" name="goals" rows="2" maxlength="400" data-i18n-placeholder="trial.phGoals" placeholder="e.g. Speaking fluency, school exams, job interviews…"></textarea>
+                  </div>
+                </div>
+                <div class="trial-submit-row">
+                  <button type="submit" id="ftSubmitBtn" class="btn btn-primary" data-i18n="trial.submitBtn">Book a Free Trial Lesson</button>
+                  <p id="ftStatus" class="trial-status" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+            </div>
+
+            <div id="ftSuccessBox" class="trial-success-box" hidden>
+              <div class="eyebrow" style="margin-bottom:4px;color:#0e8688;" data-i18n="trial.successEyebrow">Free Trial Requested</div>
+              <h3 style="margin:0 0 6px;font-family:var(--serif);font-size:28px;" data-i18n="trial.successTitle">Your Free Trial Lesson is Reserved!</h3>
+              <p style="margin:0;color:var(--muted);" data-i18n="trial.successSubtitle">Our academic team has received your request and will send your live video classroom access before your session.</p>
+              <div class="trial-success-ref" id="ftSuccessRef">FT-000000</div>
+              <div class="trial-success-details" id="ftSuccessDetails"></div>
+              <div class="trial-success-actions">
+                <a id="ftWhatsappConfirmLink" class="btn btn-primary" href="https://wa.me/212718613036" target="_blank" rel="noopener" data-i18n="trial.successWhatsapp">Confirm on WhatsApp</a>
+                <button type="button" id="ftBookAnotherBtn" class="btn btn-outline" data-i18n="trial.bookAnother">Book Another Trial</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -994,7 +1572,7 @@
           </article>
           <article class="card feature-card">
             <div class="icon">▶</div>
-            <h3 class="card-title" data-i18n="why.f2.title">Live Interactive Zoom Sessions</h3>
+            <h3 class="card-title" data-i18n="why.f2.title">Live Interactive Website Video Sessions</h3>
             <p data-i18n="why.f2.text">Real-time, structured learning with direct instructor interaction and immediate feedback.</p>
           </article>
           <article class="card feature-card">
@@ -1020,98 +1598,122 @@
     <section id="testimonials" aria-labelledby="testimonialsTitle">
       <div class="container">
         <div class="section-head">
-          <div class="eyebrow" data-i18n="testimonials.eyebrow">Student &amp; Alumni Stories</div>
-          <h2 id="testimonialsTitle" class="section-title" data-i18n="testimonials.title">Voices of Fluency</h2>
-          <p class="section-text" data-i18n="testimonials.text">Hear how S+ Academy learners transformed hesitation into confident, natural English across classrooms and global careers.</p>
+          <div class="eyebrow" data-i18n="testimonials.eyebrow">Student &amp; Professional Stories</div>
+          <h2 id="testimonialsTitle" class="section-title" data-i18n="testimonials.title">Voices of Fluency &amp; Confidence</h2>
+          <p class="section-text" data-i18n="testimonials.text">Discover how secondary school students and ambitious professionals transformed their English into natural, confident fluency with S+ Academy.</p>
         </div>
 
         <div class="testimonials-grid">
           <figure class="card testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            <div>
+              <div class="testimonial-top">
+                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+              </div>
+              <blockquote class="testimonial-quote" data-i18n="testimonials.t1.quote">
+                “Before joining S+ Academy, I hesitated every time I had to speak English in class. After consistent live video speaking sessions on the website, I now lead group discussions and present my school projects fluently without fear.”
+              </blockquote>
             </div>
-            <blockquote class="testimonial-quote" data-i18n="testimonials.t1.quote">Before joining S+ Academy, I hesitated whenever I had to speak in class. Through live Zoom sessions, I learned to lead group discussions and present my school projects fluently.</blockquote>
             <figcaption class="testimonial-author">
               <div class="testimonial-avatar" aria-hidden="true">A</div>
               <div>
-                <div class="testimonial-name" data-i18n="testimonials.t1.name">Aziz</div>
-                <div class="testimonial-role" data-i18n="testimonials.t1.role">Secondary School Student · Fluent English Speaker</div>
+                <span class="testimonial-name" data-i18n="testimonials.t1.name">Aziz</span>
+                <span class="testimonial-role" data-i18n="testimonials.t1.role">Secondary School Student · Fluent English Speaker</span>
               </div>
             </figcaption>
           </figure>
 
           <figure class="card testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            <div>
+              <div class="testimonial-top">
+                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+              </div>
+              <blockquote class="testimonial-quote" data-i18n="testimonials.t2.quote">
+                “The interactive coaching at S+ Academy changed how I think in English. Instead of memorizing rules silently, I practiced real conversations every week and became a confident, fluent speaker.”
+              </blockquote>
             </div>
-            <blockquote class="testimonial-quote" data-i18n="testimonials.t2.quote">Interactive coaching replaced silent rule memorization with real weekly conversations. Today I speak English naturally and with genuine confidence.</blockquote>
             <figcaption class="testimonial-author">
               <div class="testimonial-avatar" aria-hidden="true">M</div>
               <div>
-                <div class="testimonial-name" data-i18n="testimonials.t2.name">Mariam</div>
-                <div class="testimonial-role" data-i18n="testimonials.t2.role">Secondary School Student · Fluent English Speaker</div>
+                <span class="testimonial-name" data-i18n="testimonials.t2.name">Mariam</span>
+                <span class="testimonial-role" data-i18n="testimonials.t2.role">Secondary School Student · Fluent English Speaker</span>
               </div>
             </figcaption>
           </figure>
 
           <figure class="card testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            <div>
+              <div class="testimonial-top">
+                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+              </div>
+              <blockquote class="testimonial-quote" data-i18n="testimonials.t3.quote">
+                “My instructors gave me immediate feedback on pronunciation and structure during every live session. Today I express my ideas naturally in English with classmates, teachers, and international friends.”
+              </blockquote>
             </div>
-            <blockquote class="testimonial-quote" data-i18n="testimonials.t3.quote">Immediate instructor feedback on pronunciation and sentence structure helped me express my ideas clearly and naturally in English every day.</blockquote>
             <figcaption class="testimonial-author">
               <div class="testimonial-avatar" aria-hidden="true">A</div>
               <div>
-                <div class="testimonial-name" data-i18n="testimonials.t3.name">Asma</div>
-                <div class="testimonial-role" data-i18n="testimonials.t3.role">Secondary School Student · Fluent English Speaker</div>
+                <span class="testimonial-name" data-i18n="testimonials.t3.name">Asma</span>
+                <span class="testimonial-role" data-i18n="testimonials.t3.role">Secondary School Student · Fluent English Speaker</span>
               </div>
             </figcaption>
           </figure>
 
           <figure class="card testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            <div>
+              <div class="testimonial-top">
+                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+              </div>
+              <blockquote class="testimonial-quote" data-i18n="testimonials.t4.quote">
+                “I used to understand English when reading, yet freeze when speaking. S+ Academy’s structured speaking drills helped me build real fluency for school debates, oral exams, and everyday conversations.”
+              </blockquote>
             </div>
-            <blockquote class="testimonial-quote" data-i18n="testimonials.t4.quote">I used to understand written English well but struggled to speak. Now I participate fluently in school debates, oral exams, and everyday conversations.</blockquote>
             <figcaption class="testimonial-author">
               <div class="testimonial-avatar" aria-hidden="true">N</div>
               <div>
-                <div class="testimonial-name" data-i18n="testimonials.t4.name">Nathir</div>
-                <div class="testimonial-role" data-i18n="testimonials.t4.role">Secondary School Student · Fluent English Speaker</div>
+                <span class="testimonial-name" data-i18n="testimonials.t4.name">Nathir</span>
+                <span class="testimonial-role" data-i18n="testimonials.t4.role">Secondary School Student · Fluent English Speaker</span>
               </div>
             </figcaption>
           </figure>
 
           <figure class="card testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+            <div>
+              <div class="testimonial-top">
+                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="testimonial-badge" data-i18n="testimonials.fluentBadge">Fluent Speaker</span>
+              </div>
+              <blockquote class="testimonial-quote" data-i18n="testimonials.t5.quote">
+                “Every session felt supportive yet challenging. Within a few months, I went from short nervous sentences to speaking English smoothly and confidently in front of my entire secondary school class.”
+              </blockquote>
             </div>
-            <blockquote class="testimonial-quote" data-i18n="testimonials.t5.quote">Within a few months, I went from short, nervous sentences to speaking smoothly and confidently in front of my entire secondary school class.</blockquote>
             <figcaption class="testimonial-author">
               <div class="testimonial-avatar" aria-hidden="true">B</div>
               <div>
-                <div class="testimonial-name" data-i18n="testimonials.t5.name">Balkiss</div>
-                <div class="testimonial-role" data-i18n="testimonials.t5.role">Secondary School Student · Fluent English Speaker</div>
+                <span class="testimonial-name" data-i18n="testimonials.t5.name">Balkiss</span>
+                <span class="testimonial-role" data-i18n="testimonials.t5.role">Secondary School Student · Fluent English Speaker</span>
               </div>
             </figcaption>
           </figure>
 
           <figure class="card testimonial-card">
-            <div class="testimonial-top">
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <span class="testimonial-badge" data-i18n="testimonials.proBadge">Business English</span>
+            <div>
+              <div class="testimonial-top">
+                <span class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="testimonial-badge" data-i18n="testimonials.proBadge">Business English</span>
+              </div>
+              <blockquote class="testimonial-quote" data-i18n="testimonials.t6.quote">
+                “S+ Academy sharpened how I present machine learning findings and analytics insights to international stakeholders. The flexible live video schedule fit seamlessly around my full-time data science work.”
+              </blockquote>
             </div>
-            <blockquote class="testimonial-quote" data-i18n="testimonials.t6.quote">The Business English program sharpened how I present machine learning findings and analytics insights to international stakeholders, with flexible Zoom scheduling around my data science work.</blockquote>
             <figcaption class="testimonial-author">
               <div class="testimonial-avatar" aria-hidden="true">W</div>
               <div>
-                <div class="testimonial-name" data-i18n="testimonials.t6.name">Walid</div>
-                <div class="testimonial-role" data-i18n="testimonials.t6.role">Data Scientist · Business English Graduate</div>
+                <span class="testimonial-name" data-i18n="testimonials.t6.name">Walid</span>
+                <span class="testimonial-role" data-i18n="testimonials.t6.role">Data Scientist · Business English Graduate</span>
               </div>
             </figcaption>
           </figure>
@@ -1124,7 +1726,7 @@
         <div class="section-head">
           <div class="eyebrow" data-i18n="booking.eyebrow">Schedule Your Learning</div>
           <h2 class="section-title" data-i18n="booking.title">Book Your Class</h2>
-          <p class="section-text" data-i18n="booking.text">Select your preferred program, date, and time. All sessions are conducted live via Zoom with expert instructors. You'll receive confirmation and Zoom access within 24 hours.</p>
+          <p class="section-text" data-i18n="booking.text">Select your preferred program, date, and time. All sessions are conducted live via our built-in video service with expert instructors. You'll receive confirmation and video classroom access within 24 hours.</p>
         </div>
 
         <div class="booking-steps">
@@ -1148,7 +1750,7 @@
         <div class="assistant-box">
           <h3 data-i18n="booking.chatTitle">Book via WhatsApp</h3>
           <p data-i18n="booking.chatText">Message us on WhatsApp to book your English class. Tell us which program and schedule work for you, and our team will follow up.</p>
-          <a class="btn btn-primary" href="https://wa.me/212718613036?text=Hello%20I%20want%20to%20book%20an%20English%20class" target="_blank" rel="noopener" data-i18n="booking.chatBtn">Start Booking Now</a>
+          <a id="bookingWhatsappLink" class="btn btn-primary" href="https://wa.me/212718613036?text=Hello%20I%20want%20to%20book%20an%20English%20class" target="_blank" rel="noopener" data-i18n="booking.chatBtn">Start Booking Now</a>
         </div>
       </div>
     </section>
@@ -1158,7 +1760,7 @@
         <div class="section-head">
           <div class="eyebrow" data-i18n="apply.eyebrow">Ready to Transform</div>
           <h2 class="section-title" data-i18n="apply.title">Apply & Secure Your Seat</h2>
-          <p class="section-text" data-i18n="apply.text">Limited seats per group. Submit your application to secure your spot. Our team will send you confirmation details with Zoom access information.</p>
+          <p class="section-text" data-i18n="apply.text">Limited seats per group. Submit your application to secure your spot. Our team will send you confirmation details with live video classroom access information.</p>
         </div>
 
         <div class="apply-steps">
@@ -1181,7 +1783,7 @@
 
         <div class="apply-box">
           <h3 data-i18n="apply.boxTitle">Join S+ Academy Today</h3>
-          <p data-i18n="apply.boxText">Transform your English skills with our live, interactive Zoom-based courses. Use our friendly booking assistant to secure your spot and receive your confirmation with all Zoom details.</p>
+          <p data-i18n="apply.boxText">Transform your English skills with our live, interactive video service courses directly on the website. Use our friendly booking assistant to secure your spot and receive your confirmation with all video classroom details.</p>
           <div class="benefits">
             <div class="benefit">✓ <div><strong data-i18n="apply.b1.title">Quick Application Process</strong><div data-i18n="apply.b1.text">Complete your application in minutes</div></div></div>
             <div class="benefit">✓ <div><strong data-i18n="apply.b2.title">24-Hour Response</strong><div data-i18n="apply.b2.text">Our team reviews and contacts you within 24 hours</div></div></div>
@@ -1234,18 +1836,18 @@
         <div id="blogContent">
           <div class="blog-heading">
             <div>
-              <div class="eyebrow">Learn with S+ Academy</div>
-              <h2 class="section-title">English Learning Blog</h2>
-              <p class="blog-intro">Practical ideas, study strategies, and useful English for your classroom, career, and everyday life.</p>
+              <div class="eyebrow" data-i18n="blog.eyebrow">Learn with S+ Academy</div>
+              <h2 class="section-title" data-i18n="blog.title">English Learning Blog</h2>
+              <p class="blog-intro" data-i18n="blog.intro">Practical ideas, study strategies, and useful English for your classroom, career, and everyday life.</p>
             </div>
             <span class="blog-count" id="postCount" aria-live="polite">25 articles</span>
           </div>
           <div class="blog-filters">
-            <label class="blog-visually-hidden" for="searchInput">Search articles</label>
-            <input id="searchInput" type="search" placeholder="Search articles, skills, or topics…">
-            <label class="blog-visually-hidden" for="categoryFilter">Filter articles by topic</label>
+            <label class="blog-visually-hidden" for="searchInput" data-i18n="blog.searchLabel">Search articles</label>
+            <input id="searchInput" type="search" data-i18n-placeholder="blog.searchPh" placeholder="Search articles, skills, or topics…">
+            <label class="blog-visually-hidden" for="categoryFilter" data-i18n="blog.filterLabel">Filter articles by topic</label>
             <select id="categoryFilter">
-              <option value="all">All topics</option>
+              <option value="all" data-i18n="blog.allTopics">All topics</option>
             </select>
           </div>
           <div class="blog-grid" id="postGrid" aria-live="polite"></div>
@@ -1267,10 +1869,29 @@
           <h4 class="brand-name" style="margin:0 0 12px; display:block;" data-i18n="brandName">S+ Academy</h4>
           <p data-i18n="footer.about">An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
           <div class="socials">
-            <a class="social" href="https://web.facebook.com/profile.php?id=61575084196785" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-            <a class="social" href="https://www.instagram.com/splusenglishcourse/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-            <a class="social" href="https://www.youtube.com/@S.Plus.English.Course" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
-            <a class="social" href="https://wa.me/212718613036" target="_blank" rel="noopener" aria-label="WhatsApp">◔</a>
+            <a class="social social--facebook" href="https://web.facebook.com/profile.php?id=61575084196785" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.68 21v-8.21h2.76l.41-3.2h-3.17V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.29-.04-1.3-.13-2.47-.13-2.45 0-4.12 1.49-4.12 4.24v2.35H7.61v3.2h2.77V21h3.3z"/>
+              </svg>
+            </a>
+            <a class="social social--instagram" href="https://www.instagram.com/splusenglishcourse/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" stroke="#FFFFFF" stroke-width="2.1"/>
+                <circle cx="12" cy="12" r="4.1" stroke="#FFFFFF" stroke-width="2.1"/>
+                <circle cx="17.3" cy="6.7" r="1.25" fill="#FFFFFF"/>
+              </svg>
+            </a>
+            <a class="social social--youtube" href="https://www.youtube.com/@S.Plus.English.Course" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#FF0000" d="M22.54 7.42a2.78 2.78 0 0 0-1.95-1.96C18.88 5 12 5 12 5s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 7.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 4.58 2.78 2.78 0 0 0 1.95 1.96C5.12 19 12 19 12 19s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-4.58z"/>
+                <path fill="#FFFFFF" d="M9.75 15.02V8.98L15.45 12l-5.7 3.02z"/>
+              </svg>
+            </a>
+            <a class="social social--whatsapp" href="https://wa.me/212718613036" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.53 2 2.05 6.48 2.05 11.99c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.95 9.95 0 0 0 4.89 1.25h.01c5.51 0 9.99-4.48 9.99-9.99A9.93 9.93 0 0 0 12.04 2zm5.82 14.13c-.24.69-1.41 1.32-1.95 1.4-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.39z"/>
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -1316,23 +1937,83 @@
           <a href="#refund" data-legal="refund" data-i18n="footer.refund">Refund Policy</a>
           <a href="#cookies" data-legal="cookies" data-i18n="footer.cookies">Cookie Policy</a>
         </div>
-        <span data-i18n="footer.copy">© 2026 S+ Academy. All rights reserved. Live via Zoom.</span>
+        <span data-i18n="footer.copy">© 2026 S+ Academy. All rights reserved.</span>
       </div>
     </div>
   </footer>
 
   <div class="floating-actions">
-    <a class="float-btn" href="booking.html" aria-label="Booking chat">◔</a>
-    <a class="float-btn" href="teacher-apply.html" aria-label="Apply to teach at S+ Academy">✉</a>
+    <a class="float-btn float-btn--booking" href="booking.html" aria-label="Student Class Booking" data-label="Student Booking" data-i18n-label="float.booking">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="6" y="8.5" width="24" height="21" rx="5.5" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M6 14.5H30" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M12.5 5.5V10.5M23.5 5.5V10.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="24" cy="23.5" r="5" fill="#642B83" stroke="#FFFFFF" stroke-width="1.6"/>
+        <path d="M22 23.5L23.4 24.9L26.2 22.1" stroke="#2ED1C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 19.5H17M11 24H15.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <a class="float-btn float-btn--teacher" href="teacher-apply.html" aria-label="Teacher Application at S+ Academy" data-label="Teacher Application" data-i18n-label="float.teacher">
+      <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 6.5L6.5 12L18 17.5L29.5 12L18 6.5Z" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M11 14.5V21.2C11 23.8 14.1 26 18 26C21.9 26 25 23.8 25 21.2V14.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29.5 12V19.5" stroke="#2ED1C7" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="29.5" cy="21" r="1.7" fill="#2ED1C7"/>
+        <path d="M18 19.5V23.5M16 21.5H20" stroke="#2ED1C7" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a>
   </div>
 
   <script>
     const translations = {
       en: {
         brandName: 'S+ Academy',
-        nav: { home: 'Home', about: 'About', programs: 'Programs', blog: 'Blog', book: 'Book a Class', apply: 'Apply', studentLogin: 'Student Login', adminLogin: 'Admin Login', payments: 'Payments', test: 'Test Your Level' },
-        hero: { eyebrow: 'Elite Online English Academy', title: 'Master English with Authority & Confidence', text: 'An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.', subtext: 'All programs are delivered live via Zoom, ensuring structured, interactive, and professional learning from anywhere.', ctaPrimary: 'Apply Now', ctaSecondary: 'Explore Programs' },
-        about: { eyebrow: 'About Our Academy', title: 'About S+ Academy', text: 'S+ Academy is a results-focused English academy designed for ambitious students and professionals who demand excellence.', b1: 'A results-focused English academy', b2: 'Designed for ambitious students & professionals', b3: 'Focused on fluency, confidence, and career advancement', b4: 'Delivering structured, interactive live sessions via Zoom', highlight: 'Comparable to a top-tier international online language academy.' },
+        nav: { home: 'Home', about: 'About', programs: 'Programs', freeTrial: 'Free Trial', blog: 'Blog', book: 'Book a Class', apply: 'Apply', studentLogin: 'Student Login', adminLogin: 'Admin Login', payments: 'Payments', test: 'Test Your Level' },
+        hero: { eyebrow: 'Elite Online English Academy', title: 'Master English with Authority & Confidence', text: 'An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.', subtext: 'All programs are delivered through our built-in live video service directly on the website, ensuring structured, interactive, and professional learning from anywhere.', ctaTrial: 'Book a Free Trial Lesson', ctaPrimary: 'Apply Now', ctaSecondary: 'Explore Programs', watchFilm: 'Watch Academy Intro (0:55)', videoCaption: 'Inside S+ English Academy · Live Teachers & Free Trial', videoQuality: '1080p Full HD' },
+        about: { eyebrow: 'About Our Academy', title: 'About S+ Academy', text: 'S+ Academy is a results-focused English academy designed for ambitious students and professionals who demand excellence.', b1: 'A results-focused English academy', b2: 'Designed for ambitious students & professionals', b3: 'Focused on fluency, confidence, and career advancement', b4: 'Delivering structured, interactive classes through our built-in video service' },
+        trial: {
+          eyebrow: 'Free 1-on-1 Trial Lesson',
+          title: 'Book a Free Trial Lesson',
+          lead: 'Experience a live 50-minute 1-on-1 English lesson with a certified S+ Academy teacher before committing to any program.',
+          b1: 'Live 1-on-1 session via our built-in website video service with friendly, certified instructors',
+          b2: 'Quick speaking & CEFR level assessment with personalized feedback',
+          b3: 'Open to kids, teens, adults, and professionals at any level',
+          b4: '100% free (0 MAD) with zero obligation or card required',
+          footNote: 'No student account required · Confirmation within 24 hours',
+          whatsappQuick: 'WhatsApp +212 718 613 036',
+          formTitle: 'Reserve Your Free Trial Slot',
+          formSubtitle: 'Pick your preferred day and time. We will send your live lesson link promptly.',
+          labelName: 'Full Name',
+          phName: 'e.g. Salma Benali',
+          labelEmail: 'Email Address',
+          phEmail: 'you@gmail.com',
+          labelPhone: 'Phone / WhatsApp',
+          phPhone: '+212 600 000 000',
+          labelGroup: 'Learner Age Group',
+          groupKids: 'Kids (6–12)',
+          groupTeens: 'Teens / Secondary (13–17)',
+          groupAdults: 'Adults',
+          groupPros: 'Professionals',
+          labelProgram: 'Program of Interest',
+          progGeneral: 'General Trial Assessment',
+          labelLevel: 'Estimated Level',
+          levelUnsure: 'Not sure yet',
+          levelBeginner: 'Beginner (A1–A2)',
+          levelIntermediate: 'Intermediate (B1–B2)',
+          levelAdvanced: 'Advanced (C1–C2)',
+          labelDate: 'Preferred Date',
+          labelTime: 'Preferred Time',
+          labelGoals: 'Learning Goals (optional)',
+          phGoals: 'e.g. Speaking fluency, school exams, job interviews…',
+          submitBtn: 'Book a Free Trial Lesson',
+          submitting: 'Booking your free trial lesson...',
+          successEyebrow: 'Free Trial Requested',
+          successTitle: 'Your Free Trial Lesson is Reserved!',
+          successSubtitle: 'Our academic team has received your request and will send your live video classroom access before your session.',
+          successWhatsapp: 'Confirm on WhatsApp',
+          bookAnother: 'Book Another Trial',
+          errorGeneric: 'Please check your details and try again.'
+        },
         programs: {
           eyebrow: 'Premium Offerings', title: 'Premium Programs', text: 'Choose the program that aligns with your goals and embark on a transformative English learning journey.',
           business: { title: 'Business English', text: 'Master professional communication for executive-level impact in international business environments.' },
@@ -1341,29 +2022,66 @@
           private: { title: 'Private Tutoring', text: 'One-on-one personalized coaching tailored to your specific goals and learning pace.' },
           speaking: { title: 'Speaking Classes', price: 'Contact for pricing', text: 'Specialized focus on developing confident, articulate English speaking skills in group settings.' }
         },
-        common: { liveZoom: 'Live via Zoom', enroll: 'Enroll Now', perMonth: 'per month' },
+        common: { enroll: 'Enroll Now', perMonth: 'per month' },
         why: {
           eyebrow: 'Our Distinction', title: 'Why Choose S+ Academy', text: 'We combine international teaching standards with personalized coaching to deliver exceptional results.',
           f1: { title: 'Executive-level Communication Training', text: 'International standards designed for ambitious professionals seeking career advancement.' },
-          f2: { title: 'Live Interactive Zoom Sessions', text: 'Real-time, structured learning with direct instructor interaction and immediate feedback.' },
+          f2: { title: 'Live Interactive Website Video Sessions', text: 'Real-time, structured learning with direct instructor interaction and immediate feedback.' },
           f3: { title: 'Personalized Learning Paths', text: 'Customized curricula tailored to your specific goals, pace, and learning style.' },
           f4: { title: 'Flexible Scheduling', text: 'Learn on your own time with adaptable class schedules that fit your professional life.' },
           f5: { title: 'International Teaching Standards', text: 'Instructors trained to world-class standards ensuring premium quality education.' },
           note: 'A premium investment in your professional growth.'
         },
+        testimonials: {
+          eyebrow: 'Student & Professional Stories',
+          title: 'Voices of Fluency & Confidence',
+          text: 'Discover how secondary school students and ambitious professionals transformed their English into natural, confident fluency with S+ Academy.',
+          fluentBadge: 'Fluent Speaker',
+          proBadge: 'Business English',
+          t1: {
+            quote: '“Before joining S+ Academy, I hesitated every time I had to speak English in class. After consistent live video speaking sessions on the website, I now lead group discussions and present my school projects fluently without fear.”',
+            name: 'Aziz',
+            role: 'Secondary School Student · Fluent English Speaker'
+          },
+          t2: {
+            quote: '“The interactive coaching at S+ Academy changed how I think in English. Instead of memorizing rules silently, I practiced real conversations every week and became a confident, fluent speaker.”',
+            name: 'Mariam',
+            role: 'Secondary School Student · Fluent English Speaker'
+          },
+          t3: {
+            quote: '“My instructors gave me immediate feedback on pronunciation and structure during every live session. Today I express my ideas naturally in English with classmates, teachers, and international friends.”',
+            name: 'Asma',
+            role: 'Secondary School Student · Fluent English Speaker'
+          },
+          t4: {
+            quote: '“I used to understand English when reading, yet freeze when speaking. S+ Academy’s structured speaking drills helped me build real fluency for school debates, oral exams, and everyday conversations.”',
+            name: 'Nathir',
+            role: 'Secondary School Student · Fluent English Speaker'
+          },
+          t5: {
+            quote: '“Every session felt supportive yet challenging. Within a few months, I went from short nervous sentences to speaking English smoothly and confidently in front of my entire secondary school class.”',
+            name: 'Balkiss',
+            role: 'Secondary School Student · Fluent English Speaker'
+          },
+          t6: {
+            quote: '“S+ Academy sharpened how I present machine learning findings and analytics insights to international stakeholders. The flexible live video schedule fit seamlessly around my full-time data science work.”',
+            name: 'Walid',
+            role: 'Data Scientist · Business English Graduate'
+          }
+        },
         booking: {
-          eyebrow: 'Schedule Your Learning', title: 'Book Your Class', text: "Select your preferred program, date, and time. All sessions are conducted live via Zoom with expert instructors. You'll receive confirmation and Zoom access within 24 hours.",
+          eyebrow: 'Schedule Your Learning', title: 'Book Your Class', text: "Select your preferred program, date, and time. All sessions are conducted live via our built-in video service with expert instructors. You'll receive confirmation and video classroom access within 24 hours.",
           s1: { title: 'Choose Your Program', text: 'Select from our curated courses' },
           s2: { title: 'Pick Your Time', text: 'Select your preferred date & time' },
           s3: { title: 'Get Confirmation', text: 'Receive your PDF with reference number' },
           chatTitle: 'Book via WhatsApp', chatText: 'Message us on WhatsApp to book your English class. Tell us which program and schedule work for you, and our team will follow up.', chatBtn: 'Book on WhatsApp'
         },
         apply: {
-          eyebrow: 'Ready to Transform', title: 'Apply & Secure Your Seat', text: 'Limited seats per group. Submit your application to secure your spot. Our team will send you confirmation details with Zoom access information.',
+          eyebrow: 'Ready to Transform', title: 'Apply & Secure Your Seat', text: 'Limited seats per group. Submit your application to secure your spot. Our team will send you confirmation details with live video classroom access information.',
           s1: { title: 'Select Program', text: 'Choose your learning path' },
           s2: { title: 'Share Schedule', text: 'Tell us your availability' },
           s3: { title: 'Receive Confirmation', text: 'Get your enrollment document' },
-          boxTitle: 'Join S+ Academy Today', boxText: 'Transform your English skills with our live, interactive Zoom-based courses. Use our friendly booking assistant to secure your spot and receive your confirmation with all Zoom details.',
+          boxTitle: 'Join S+ Academy Today', boxText: 'Transform your English skills with our live, interactive video service courses directly on the website. Use our friendly booking assistant to secure your spot and receive your confirmation with all video classroom details.',
           b1: { title: 'Quick Application Process', text: 'Complete your application in minutes' },
           b2: { title: '24-Hour Response', text: 'Our team reviews and contacts you within 24 hours' },
           b3: { title: 'Premium Support', text: 'Personal guidance through every step' },
@@ -1378,7 +2096,7 @@
         },
         footer: {
           about: 'An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.',
-          quick: 'Quick Links', contact: 'Contact', email: 'Email:', phone: 'Phone:', newsletter: 'Newsletter', newsText: 'Get weekly insights on English mastery and academy updates.', emailPlaceholder: 'Enter your email', subscribe: 'Subscribe', newsConsent: 'I agree to receive S+ Academy updates by email.', newsSub: 'Get weekly insights on English mastery, exclusive tips, and academy updates.', privacy: 'Privacy Policy', terms: 'Terms & Conditions', refund: 'Refund Policy', cookies: 'Cookie Policy', copy: '© 2026 S+ Academy. All rights reserved. Live via Zoom.'
+          quick: 'Quick Links', contact: 'Contact', email: 'Email:', phone: 'Phone:', newsletter: 'Newsletter', newsText: 'Get weekly insights on English mastery and academy updates.', emailPlaceholder: 'Enter your email', subscribe: 'Subscribe', newsConsent: 'I agree to receive S+ Academy updates by email.', newsSub: 'Get weekly insights on English mastery, exclusive tips, and academy updates.', privacy: 'Privacy Policy', terms: 'Terms & Conditions', refund: 'Refund Policy', cookies: 'Cookie Policy', copy: '© 2026 S+ Academy. All rights reserved.'
         },
         test: {
           eyebrow: 'Placement Test', title: 'Test Your English Level', text: 'Take a 25-question multiple-choice sample drawn from 7,500 questions per CEFR level. Get an instant level estimate from A1 to C2.',
@@ -1388,49 +2106,64 @@
           b3: { title: 'Professional screening', text: 'Useful for applicants, students, and placement decisions' },
           start: 'Start Level Test', submit: 'Submit Test', new: 'Load Another Quiz'
         },
-        testimonials: {
-          eyebrow: 'Student & Alumni Stories',
-          title: 'Voices of Fluency',
-          text: 'Hear how S+ Academy learners transformed hesitation into confident, natural English across classrooms and global careers.',
-          fluentBadge: 'Fluent Speaker',
-          proBadge: 'Business English',
-          t1: {
-            name: 'Aziz',
-            role: 'Secondary School Student · Fluent English Speaker',
-            quote: 'Before joining S+ Academy, I hesitated whenever I had to speak in class. Through live Zoom sessions, I learned to lead group discussions and present my school projects fluently.'
-          },
-          t2: {
-            name: 'Mariam',
-            role: 'Secondary School Student · Fluent English Speaker',
-            quote: 'Interactive coaching replaced silent rule memorization with real weekly conversations. Today I speak English naturally and with genuine confidence.'
-          },
-          t3: {
-            name: 'Asma',
-            role: 'Secondary School Student · Fluent English Speaker',
-            quote: 'Immediate instructor feedback on pronunciation and sentence structure helped me express my ideas clearly and naturally in English every day.'
-          },
-          t4: {
-            name: 'Nathir',
-            role: 'Secondary School Student · Fluent English Speaker',
-            quote: 'I used to understand written English well but struggled to speak. Now I participate fluently in school debates, oral exams, and everyday conversations.'
-          },
-          t5: {
-            name: 'Balkiss',
-            role: 'Secondary School Student · Fluent English Speaker',
-            quote: 'Within a few months, I went from short, nervous sentences to speaking smoothly and confidently in front of my entire secondary school class.'
-          },
-          t6: {
-            name: 'Walid',
-            role: 'Data Scientist · Business English Graduate',
-            quote: 'The Business English program sharpened how I present machine learning findings and analytics insights to international stakeholders, with flexible Zoom scheduling around my data science work.'
-          }
-        }
+        titleSuffix: 'Elite Online English Academy',
+        float: { booking: 'Student Booking', teacher: 'Teacher Application' },
+        wa: {
+          trialQuick: 'Hello S+ English Academy, I would like to book a free trial lesson.',
+          bookingMsg: 'Hello, I want to book an English class with S+ Academy.',
+          trialConfirm: 'Hello S+ English Academy, I booked a free trial lesson (Ref: {ref}) for {date} at {time}. Name: {name}.'
+        },
+        blog: { eyebrow: 'Learn with S+ Academy', title: 'English Learning Blog', intro: 'Practical ideas, study strategies, and useful English for your classroom, career, and everyday life.', searchLabel: 'Search articles', searchPh: 'Search articles, skills, or topics…', filterLabel: 'Filter articles by topic', allTopics: 'All topics' },
+        legalBack: '← Back to Homepage'
       },
       fr: {
         brandName: 'S+ Academy',
-        nav: { home: 'Accueil', about: 'À propos', programs: 'Programmes', blog: 'Blog', book: 'Réserver un cours', apply: 'Postuler', studentLogin: 'Connexion étudiant', adminLogin: 'Connexion administrateur', payments: 'Paiements', test: 'Tester votre niveau' },
-        hero: { eyebrow: 'Académie d’anglais en ligne premium', title: 'Maîtrisez l’anglais avec confiance et autorité', text: 'Une académie d’anglais en ligne premium pour les étudiants ambitieux et les professionnels souhaitant améliorer leur aisance, leur confiance et leur évolution de carrière.', subtext: 'Tous nos cours sont dispensés en direct via Zoom, garantissant un apprentissage structuré, interactif et professionnel depuis n’importe où.', ctaPrimary: 'S’inscrire maintenant', ctaSecondary: 'Découvrir les programmes' },
-        about: { eyebrow: 'À propos de notre académie', title: 'À propos de S+ Academy', text: 'S+ Academy est une académie d’anglais axée sur les résultats, conçue pour les étudiants ambitieux et les professionnels en quête d’excellence.', b1: 'Une académie d’anglais orientée résultats', b2: 'Conçue pour les étudiants ambitieux et les professionnels', b3: 'Axée sur l’aisance, la confiance et l’évolution de carrière', b4: 'Cours en direct via Zoom, structurés et interactifs', highlight: 'Comparable à une académie internationale de langue en ligne haut de gamme.' },
+        nav: { home: 'Accueil', about: 'À propos', programs: 'Programmes', freeTrial: 'Essai gratuit', blog: 'Blog', book: 'Réserver un cours', apply: 'Postuler', studentLogin: 'Connexion étudiant', adminLogin: 'Connexion administrateur', payments: 'Paiements', test: 'Tester votre niveau' },
+        hero: { eyebrow: 'Académie d’anglais en ligne premium', title: 'Maîtrisez l’anglais avec confiance et autorité', text: 'Une académie d’anglais en ligne premium pour les étudiants ambitieux et les professionnels souhaitant améliorer leur aisance, leur confiance et leur évolution de carrière.', subtext: 'Tous nos programmes sont dispensés en direct grâce à notre service vidéo intégré sur le site, garantissant un apprentissage structuré, interactif et professionnel depuis n’importe où.', ctaTrial: 'Réserver un cours d’essai gratuit', ctaPrimary: 'S’inscrire maintenant', ctaSecondary: 'Découvrir les programmes', watchFilm: 'Voir la présentation (0:55)', videoCaption: 'Découvrir S+ English Academy · Professeurs en direct et essai gratuit', videoQuality: '1080p Full HD' },
+        about: { eyebrow: 'À propos de notre académie', title: 'À propos de S+ Academy', text: 'S+ Academy est une académie d’anglais axée sur les résultats, conçue pour les étudiants ambitieux et les professionnels en quête d’excellence.', b1: 'Une académie d’anglais orientée résultats', b2: 'Conçue pour les étudiants ambitieux et les professionnels', b3: 'Axée sur l’aisance, la confiance et l’évolution de carrière', b4: 'Cours en direct via notre service vidéo intégré, structurés et interactifs' },
+        trial: {
+          eyebrow: 'Cours d’essai 1-à-1 gratuit',
+          title: 'Réservez un cours d’essai gratuit',
+          lead: 'Découvrez un cours d’anglais individuel de 50 minutes en direct avec un professeur certifié S+ Academy avant de vous inscrire.',
+          b1: 'Séance individuelle en direct via notre service vidéo sur le site avec des professeurs bienveillants et certifiés',
+          b2: 'Évaluation rapide de votre aisance orale et niveau CECR avec retour personnalisé',
+          b3: 'Ouvert aux enfants, adolescents, adultes et professionnels de tout niveau',
+          b4: '100 % gratuit (0 MAD) sans engagement ni carte bancaire',
+          footNote: 'Aucun compte requis · Confirmation sous 24 heures',
+          whatsappQuick: 'WhatsApp +212 718 613 036',
+          formTitle: 'Réservez votre créneau d’essai gratuit',
+          formSubtitle: 'Choisissez le jour et l’heure qui vous conviennent. Nous vous enverrons le lien du cours rapidement.',
+          labelName: 'Nom complet',
+          phName: 'ex. Salma Benali',
+          labelEmail: 'Adresse e-mail',
+          phEmail: 'vous@gmail.com',
+          labelPhone: 'Téléphone / WhatsApp',
+          phPhone: '+212 600 000 000',
+          labelGroup: 'Catégorie d’apprenant',
+          groupKids: 'Enfants (6–12 ans)',
+          groupTeens: 'Ados / Lycéens (13–17 ans)',
+          groupAdults: 'Adultes',
+          groupPros: 'Professionnels',
+          labelProgram: 'Programme souhaité',
+          progGeneral: 'Évaluation d’essai générale',
+          labelLevel: 'Niveau estimé',
+          levelUnsure: 'Je ne sais pas encore',
+          levelBeginner: 'Débutant (A1–A2)',
+          levelIntermediate: 'Intermédiaire (B1–B2)',
+          levelAdvanced: 'Avancé (C1–C2)',
+          labelDate: 'Date souhaitée',
+          labelTime: 'Heure souhaitée',
+          labelGoals: 'Objectifs d’apprentissage (optionnel)',
+          phGoals: 'ex. Aisance à l’oral, examens scolaires, entretiens professionnels…',
+          submitBtn: 'Réserver mon cours d’essai gratuit',
+          submitting: 'Réservation de votre cours d’essai gratuit...',
+          successEyebrow: 'Essai gratuit enregistré',
+          successTitle: 'Votre cours d’essai gratuit est réservé !',
+          successSubtitle: 'Notre équipe pédagogique a bien reçu votre demande et vous enverra le lien de votre salle vidéo en direct avant la séance.',
+          successWhatsapp: 'Confirmer sur WhatsApp',
+          bookAnother: 'Réserver un autre essai',
+          errorGeneric: 'Veuillez vérifier vos informations et réessayer.'
+        },
         programs: {
           eyebrow: 'Offres premium', title: 'Programmes Premium', text: 'Choisissez le programme qui correspond à vos objectifs et commencez une véritable transformation en anglais.',
           business: { title: 'Anglais des affaires', text: 'Maîtrisez la communication professionnelle pour avoir un impact de haut niveau dans des environnements internationaux.' },
@@ -1439,29 +2172,66 @@
           private: { title: 'Cours particuliers', text: 'Un accompagnement personnalisé en individuel, adapté à vos objectifs et à votre rythme.' },
           speaking: { title: 'Cours de conversation', price: 'Contactez-nous pour les tarifs', text: 'Un travail spécialisé pour développer une expression orale claire, fluide et confiante.' }
         },
-        common: { liveZoom: 'En direct via Zoom', enroll: 'S’inscrire maintenant', perMonth: 'par mois' },
+        common: { enroll: 'S’inscrire maintenant', perMonth: 'par mois' },
         why: {
           eyebrow: 'Notre distinction', title: 'Pourquoi choisir S+ Academy', text: 'Nous combinons des standards d’enseignement internationaux avec un accompagnement personnalisé pour offrir des résultats exceptionnels.',
           f1: { title: 'Communication professionnelle avancée', text: 'Des standards internationaux conçus pour les professionnels ambitieux qui souhaitent progresser.' },
-          f2: { title: 'Sessions interactives en direct sur Zoom', text: 'Un apprentissage structuré en temps réel avec interaction directe et retour immédiat.' },
+          f2: { title: 'Sessions vidéo interactives en direct sur le site', text: 'Un apprentissage structuré en temps réel sur notre service vidéo intégré avec interaction directe et retour immédiat.' },
           f3: { title: 'Parcours d’apprentissage personnalisés', text: 'Des programmes conçus selon vos objectifs, votre rythme et votre style d’apprentissage.' },
           f4: { title: 'Horaires flexibles', text: 'Apprenez à votre rythme grâce à des horaires adaptables à votre vie professionnelle.' },
           f5: { title: 'Standards d’enseignement internationaux', text: 'Des enseignants formés selon des standards internationaux pour une qualité premium.' },
           note: 'Un investissement premium pour votre évolution professionnelle.'
         },
+        testimonials: {
+          eyebrow: 'Témoignages d’élèves et de professionnels',
+          title: 'Des parcours vers la maîtrise et la confiance',
+          text: 'Découvrez comment des lycéens et des professionnels ambitieux ont transformé leur anglais en une expression fluide et assurée grâce à S+ Academy.',
+          fluentBadge: 'Orateur fluide',
+          proBadge: 'Anglais des affaires',
+          t1: {
+            quote: '« Avant de rejoindre S+ Academy, j’hésitais à chaque fois que je devais parler anglais en classe. Grâce aux séances régulières sur notre service vidéo en direct, j’anime aujourd’hui des discussions de groupe et je présente mes projets scolaires avec aisance. »',
+            name: 'Aziz',
+            role: 'Élève du secondaire · Orateur fluide en anglais'
+          },
+          t2: {
+            quote: '« L’accompagnement interactif de S+ Academy a transformé ma façon de penser en anglais. Au lieu d’apprendre des règles en silence, j’ai pratiqué de vraies conversations chaque semaine jusqu’à parler couramment avec confiance. »',
+            name: 'Mariam',
+            role: 'Élève du secondaire · Oratrice fluide en anglais'
+          },
+          t3: {
+            quote: '« Mes enseignants me donnaient un retour immédiat sur ma prononciation et mes phrases à chaque cours en direct. Aujourd’hui, j’exprime mes idées naturellement en anglais avec mes camarades, mes professeurs et mes amis internationaux. »',
+            name: 'Asma',
+            role: 'Élève du secondaire · Oratrice fluide en anglais'
+          },
+          t4: {
+            quote: '« Je comprenais l’anglais à l’écrit, mais je bloquais à l’oral. Les exercices structurés d’expression orale de S+ Academy m’ont permis d’acquérir une vraie fluidité pour les débats scolaires, les examens oraux et le quotidien. »',
+            name: 'Nathir',
+            role: 'Élève du secondaire · Orateur fluide en anglais'
+          },
+          t5: {
+            quote: '« Chaque séance était à la fois bienveillante et stimulante. En quelques mois, je suis passée de phrases courtes et hésitantes à une prise de parole fluide et confiante devant toute ma classe au lycée. »',
+            name: 'Balkiss',
+            role: 'Élève du secondaire · Oratrice fluide en anglais'
+          },
+          t6: {
+            quote: '« S+ Academy a affiné ma façon de présenter mes analyses de données et résultats de machine learning à des partenaires internationaux. Les horaires flexibles en direct par vidéo se sont intégrés parfaitement à mon travail de data scientist. »',
+            name: 'Walid',
+            role: 'Data Scientist · Diplômé en anglais des affaires'
+          }
+        },
         booking: {
-          eyebrow: 'Planifiez votre apprentissage', title: 'Réservez votre cours', text: 'Choisissez votre programme, votre date et votre horaire. Tous les cours sont dispensés en direct via Zoom par des enseignants experts. Vous recevrez une confirmation et l’accès Zoom sous 24 heures.',
+          eyebrow: 'Planifiez votre apprentissage', title: 'Réservez votre cours', text: 'Choisissez votre programme, votre date et votre horaire. Tous les cours sont dispensés en direct via notre service vidéo intégré par des enseignants experts. Vous recevrez une confirmation et l’accès à la salle vidéo sous 24 heures.',
           s1: { title: 'Choisir un programme', text: 'Sélectionnez parmi nos programmes premium' },
           s2: { title: 'Choisir l’horaire', text: 'Sélectionnez la date et l’heure qui vous conviennent' },
           s3: { title: 'Recevoir la confirmation', text: 'Recevez votre PDF avec numéro de référence' },
           chatTitle: 'Réserver via WhatsApp', chatText: 'Écrivez-nous sur WhatsApp pour réserver votre cours d’anglais. Indiquez le programme et l’horaire qui vous conviennent, et notre équipe vous répondra.', chatBtn: 'Réserver sur WhatsApp'
         },
         apply: {
-          eyebrow: 'Prêt à transformer votre avenir', title: 'Postulez et réservez votre place', text: 'Les places sont limitées dans chaque groupe. Envoyez votre demande pour réserver votre place. Notre équipe vous transmettra votre confirmation avec les informations d’accès Zoom.',
+          eyebrow: 'Prêt à transformer votre avenir', title: 'Postulez et réservez votre place', text: 'Les places sont limitées dans chaque groupe. Envoyez votre demande pour réserver votre place. Notre équipe vous transmettra votre confirmation avec les informations d’accès à la classe vidéo en direct.',
           s1: { title: 'Choisir un programme', text: 'Choisissez votre parcours d’apprentissage' },
           s2: { title: 'Partager vos disponibilités', text: 'Indiquez-nous vos disponibilités' },
           s3: { title: 'Recevoir la confirmation', text: 'Recevez votre document d’inscription' },
-          boxTitle: 'Rejoignez S+ Academy dès aujourd’hui', boxText: 'Transformez votre anglais avec nos cours interactifs en direct via Zoom. Utilisez notre assistant simple pour réserver votre place et recevoir votre confirmation complète.',
+          boxTitle: 'Rejoignez S+ Academy dès aujourd’hui', boxText: 'Transformez votre anglais avec nos cours interactifs via notre service vidéo en direct sur le site. Utilisez notre assistant simple pour réserver votre place et recevoir votre confirmation complète.',
           b1: { title: 'Processus rapide', text: 'Complétez votre demande en quelques minutes' },
           b2: { title: 'Réponse sous 24 heures', text: 'Notre équipe examine votre demande et vous contacte sous 24 heures' },
           b3: { title: 'Accompagnement premium', text: 'Un suivi personnalisé à chaque étape' },
@@ -1476,7 +2246,7 @@
         },
         footer: {
           about: 'Une académie d’anglais en ligne premium pour les étudiants ambitieux et les professionnels qui visent l’aisance, la confiance et l’évolution de carrière.',
-          quick: 'Liens rapides', contact: 'Contact', email: 'E-mail :', phone: 'Téléphone :', newsletter: 'Newsletter', newsText: 'Recevez chaque semaine des conseils sur la maîtrise de l’anglais et les actualités de l’académie.', emailPlaceholder: 'Entrez votre e-mail', subscribe: 'S’abonner', newsConsent: 'J’accepte de recevoir par e-mail les actualités de S+ Academy.', newsSub: 'Recevez des conseils exclusifs, des mises à jour et des contenus utiles chaque semaine.', privacy: 'Politique de confidentialité', terms: 'Conditions générales', refund: 'Politique de remboursement', cookies: 'Politique de cookies', copy: '© 2026 S+ Academy. Tous droits réservés. En direct via Zoom.'
+          quick: 'Liens rapides', contact: 'Contact', email: 'E-mail :', phone: 'Téléphone :', newsletter: 'Newsletter', newsText: 'Recevez chaque semaine des conseils sur la maîtrise de l’anglais et les actualités de l’académie.', emailPlaceholder: 'Entrez votre e-mail', subscribe: 'S’abonner', newsConsent: 'J’accepte de recevoir par e-mail les actualités de S+ Academy.', newsSub: 'Recevez des conseils exclusifs, des mises à jour et des contenus utiles chaque semaine.', privacy: 'Politique de confidentialité', terms: 'Conditions générales', refund: 'Politique de remboursement', cookies: 'Politique de cookies', copy: '© 2026 S+ Academy. Tous droits réservés.'
         },
         test: {
           eyebrow: 'Test de niveau', title: 'Testez votre niveau d’anglais', text: 'Répondez à 25 questions à choix multiples tirées de 7 500 questions par niveau CECR. Obtenez une estimation instantanée de votre niveau de A1 à C2.',
@@ -1486,49 +2256,64 @@
           b3: { title: 'Évaluation professionnelle', text: 'Utile pour les candidats, les étudiants et le placement' },
           start: 'Commencer le test', submit: 'Soumettre le test', new: 'Charger un autre quiz'
         },
-        testimonials: {
-          eyebrow: 'Témoignages d’élèves et diplômés',
-          title: 'La voix de la maîtrise',
-          text: 'Découvrez comment les apprenants de S+ Academy ont transformé leur hésitation en un anglais fluide et naturel, en classe comme dans leur carrière internationale.',
-          fluentBadge: 'Expression fluide',
-          proBadge: 'Anglais des affaires',
-          t1: {
-            name: 'Aziz',
-            role: 'Lycéen · Anglais courant',
-            quote: 'Avant de rejoindre S+ Academy, j’hésitais dès qu’il fallait parler en classe. Grâce aux séances en direct sur Zoom, j’ai appris à animer des discussions de groupe et à présenter mes projets scolaires avec aisance.'
-          },
-          t2: {
-            name: 'Mariam',
-            role: 'Lycéenne · Anglais courant',
-            quote: 'L’accompagnement interactif a remplacé la mémorisation passive de règles par de vraies conversations hebdomadaires. Aujourd’hui, je parle anglais naturellement et avec une réelle assurance.'
-          },
-          t3: {
-            name: 'Asma',
-            role: 'Lycéenne · Anglais courant',
-            quote: 'Les retours immédiats des professeurs sur la prononciation et la structure des phrases m’ont aidée à exprimer mes idées clairement et naturellement au quotidien.'
-          },
-          t4: {
-            name: 'Nathir',
-            role: 'Lycéen · Anglais courant',
-            quote: 'Je comprenais bien l’anglais écrit, mais j’avais du mal à parler. Désormais, je participe avec fluidité aux débats scolaires, aux examens oraux et aux échanges de tous les jours.'
-          },
-          t5: {
-            name: 'Balkiss',
-            role: 'Lycéenne · Anglais courant',
-            quote: 'En quelques mois, je suis passée de courtes phrases hésitantes à une prise de parole fluide et assurée devant toute ma classe de lycée.'
-          },
-          t6: {
-            name: 'Walid',
-            role: 'Data Scientist · Diplômé en Anglais des affaires',
-            quote: 'Le programme d’anglais des affaires a affiné ma façon de présenter des résultats de machine learning et des analyses de données à des partenaires internationaux, avec des horaires Zoom flexibles adaptés à mon travail.'
-          }
-        }
+        titleSuffix: 'Académie d’anglais en ligne d’élite',
+        float: { booking: 'Réservation étudiant', teacher: 'Candidature enseignant' },
+        wa: {
+          trialQuick: 'Bonjour S+ English Academy, je souhaite réserver un cours d’essai gratuit.',
+          bookingMsg: 'Bonjour, je souhaite réserver un cours d’anglais avec S+ Academy.',
+          trialConfirm: 'Bonjour S+ English Academy, j’ai réservé un cours d’essai gratuit (Réf : {ref}) pour le {date} à {time}. Nom : {name}.'
+        },
+        blog: { eyebrow: 'Apprendre avec S+ Academy', title: 'Blog d’apprentissage de l’anglais', intro: 'Des conseils pratiques, des méthodes d’étude et un anglais utile pour vos cours, votre carrière et votre quotidien.', searchLabel: 'Rechercher des articles', searchPh: 'Rechercher des articles, compétences ou thèmes…', filterLabel: 'Filtrer par thème', allTopics: 'Tous les thèmes' },
+        legalBack: '← Retour à l’accueil'
       },
       es: {
         brandName: 'S+ Academy',
-        nav: { home: 'Inicio', about: 'Sobre nosotros', programs: 'Programas', blog: 'Blog', book: 'Reservar clase', apply: 'Aplicar', studentLogin: 'Acceso de estudiante', adminLogin: 'Acceso de administrador', payments: 'Pagos', test: 'Prueba tu nivel' },
-        hero: { eyebrow: 'Academia de inglés online premium', title: 'Domina el inglés con confianza y autoridad', text: 'Una academia de inglés online de alto nivel para estudiantes ambiciosos y profesionales que buscan fluidez, confianza y crecimiento profesional.', subtext: 'Todos los programas se imparten en directo a través de Zoom, con una experiencia estructurada, interactiva y profesional desde cualquier lugar.', ctaPrimary: 'Inscribirse ahora', ctaSecondary: 'Explorar programas' },
-        about: { eyebrow: 'Sobre nuestra academia', title: 'Sobre S+ Academy', text: 'S+ Academy es una academia de inglés enfocada en resultados, diseñada para estudiantes ambiciosos y profesionales que buscan excelencia.', b1: 'Una academia de inglés orientada a resultados', b2: 'Diseñada para estudiantes ambiciosos y profesionales', b3: 'Enfocada en fluidez, confianza y crecimiento profesional', b4: 'Sesiones en vivo por Zoom, estructuradas e interactivas', highlight: 'Comparable a una academia internacional de idiomas en línea de primer nivel.' },
+        nav: { home: 'Inicio', about: 'Sobre nosotros', programs: 'Programas', freeTrial: 'Clase gratuita', blog: 'Blog', book: 'Reservar clase', apply: 'Aplicar', studentLogin: 'Acceso de estudiante', adminLogin: 'Acceso de administrador', payments: 'Pagos', test: 'Prueba tu nivel' },
+        hero: { eyebrow: 'Academia de inglés online premium', title: 'Domina el inglés con confianza y autoridad', text: 'Una academia de inglés online de alto nivel para estudiantes ambiciosos y profesionales que buscan fluidez, confianza y crecimiento profesional.', subtext: 'Todos los programas se imparten en directo mediante nuestro servicio de video integrado en el sitio web, con una experiencia estructurada, interactiva y profesional desde cualquier lugar.', ctaTrial: 'Reserva una clase de prueba gratis', ctaPrimary: 'Inscribirse ahora', ctaSecondary: 'Explorar programas', watchFilm: 'Ver video de presentación (0:55)', videoCaption: 'Dentro de S+ English Academy · Profesores en vivo y clase de prueba', videoQuality: '1080p Full HD' },
+        about: { eyebrow: 'Sobre nuestra academia', title: 'Sobre S+ Academy', text: 'S+ Academy es una academia de inglés enfocada en resultados, diseñada para estudiantes ambiciosos y profesionales que buscan excelencia.', b1: 'Una academia de inglés orientada a resultados', b2: 'Diseñada para estudiantes ambiciosos y profesionales', b3: 'Enfocada en fluidez, confianza y crecimiento profesional', b4: 'Sesiones en vivo por nuestro servicio de video integrado, estructuradas e interactivas' },
+        trial: {
+          eyebrow: 'Clase de prueba 1 a 1 gratuita',
+          title: 'Reserva una clase de prueba gratis',
+          lead: 'Vive una clase de inglés individual en directo de 50 minutos con un profesor certificado de S+ Academy antes de elegir un programa.',
+          b1: 'Sesión 1 a 1 en vivo en nuestro servicio de video integrado con instructores cercanos y certificados',
+          b2: 'Evaluación rápida de expresión oral y nivel MCER con comentarios personalizados',
+          b3: 'Abierta a niños, adolescentes, adultos y profesionales de cualquier nivel',
+          b4: '100 % gratuita (0 MAD), sin compromiso ni tarjeta',
+          footNote: 'No requiere cuenta de estudiante · Confirmación en 24 horas',
+          whatsappQuick: 'WhatsApp +212 718 613 036',
+          formTitle: 'Reserva tu horario de prueba gratuito',
+          formSubtitle: 'Elige tu día y hora preferidos. Te enviaremos el enlace de la clase en breve.',
+          labelName: 'Nombre completo',
+          phName: 'ej. Salma Benali',
+          labelEmail: 'Correo electrónico',
+          phEmail: 'tu@gmail.com',
+          labelPhone: 'Teléfono / WhatsApp',
+          phPhone: '+212 600 000 000',
+          labelGroup: 'Grupo de edad',
+          groupKids: 'Niños (6–12)',
+          groupTeens: 'Adolescentes (13–17)',
+          groupAdults: 'Adultos',
+          groupPros: 'Profesionales',
+          labelProgram: 'Programa de interés',
+          progGeneral: 'Evaluación general de prueba',
+          labelLevel: 'Nivel estimado',
+          levelUnsure: 'Aún no estoy seguro',
+          levelBeginner: 'Principiante (A1–A2)',
+          levelIntermediate: 'Intermedio (B1–B2)',
+          levelAdvanced: 'Avanzado (C1–C2)',
+          labelDate: 'Fecha preferida',
+          labelTime: 'Hora preferida',
+          labelGoals: 'Objetivos de aprendizaje (opcional)',
+          phGoals: 'ej. Fluidez al hablar, exámenes, entrevistas laborales…',
+          submitBtn: 'Reservar clase de prueba gratis',
+          submitting: 'Reservando tu clase de prueba gratuita...',
+          successEyebrow: 'Prueba gratuita solicitada',
+          successTitle: '¡Tu clase de prueba gratuita está reservada!',
+          successSubtitle: 'Nuestro equipo académico ha recibido tu solicitud y te enviará el enlace de tu aula de video en vivo antes de la sesión.',
+          successWhatsapp: 'Confirmar por WhatsApp',
+          bookAnother: 'Reservar otra prueba',
+          errorGeneric: 'Revisa tus datos e inténtalo de nuevo.'
+        },
         programs: {
           eyebrow: 'Ofertas premium', title: 'Programas Premium', text: 'Elige el programa que mejor se adapte a tus objetivos y comienza una transformación real en inglés.',
           business: { title: 'Inglés de negocios', text: 'Domina la comunicación profesional para generar impacto ejecutivo en entornos empresariales internacionales.' },
@@ -1537,29 +2322,66 @@
           private: { title: 'Tutoría privada', text: 'Acompañamiento personalizado uno a uno, adaptado a tus metas y ritmo de aprendizaje.' },
           speaking: { title: 'Clases de conversación', price: 'Consultar precio', text: 'Enfoque especializado para desarrollar una expresión oral segura, clara y fluida en inglés.' }
         },
-        common: { liveZoom: 'En vivo por Zoom', enroll: 'Inscribirse ahora', perMonth: 'al mes' },
+        common: { enroll: 'Inscribirse ahora', perMonth: 'al mes' },
         why: {
           eyebrow: 'Nuestra diferencia', title: 'Por qué elegir S+ Academy', text: 'Combinamos estándares internacionales de enseñanza con acompañamiento personalizado para ofrecer resultados excepcionales.',
           f1: { title: 'Comunicación profesional avanzada', text: 'Estándares internacionales diseñados para profesionales ambiciosos que buscan avanzar en su carrera.' },
-          f2: { title: 'Sesiones interactivas en vivo por Zoom', text: 'Aprendizaje estructurado en tiempo real con interacción directa y retroalimentación inmediata.' },
+          f2: { title: 'Sesiones de video interactivas en directo en la web', text: 'Aprendizaje estructurado en tiempo real en nuestro servicio de video integrado con interacción directa y retroalimentación inmediata.' },
           f3: { title: 'Rutas de aprendizaje personalizadas', text: 'Programas diseñados según tus objetivos, tu ritmo y tu estilo de aprendizaje.' },
           f4: { title: 'Horarios flexibles', text: 'Aprende a tu propio ritmo con horarios adaptables a tu vida profesional.' },
           f5: { title: 'Estándares internacionales de enseñanza', text: 'Docentes formados con estándares de clase mundial para ofrecer educación premium.' },
           note: 'Una inversión premium en tu crecimiento profesional.'
         },
+        testimonials: {
+          eyebrow: 'Historias de estudiantes y profesionales',
+          title: 'Voces de fluidez y confianza',
+          text: 'Descubre cómo estudiantes de secundaria y profesionales ambiciosos transformaron su inglés en una comunicación natural y segura con S+ Academy.',
+          fluentBadge: 'Hablante fluido',
+          proBadge: 'Inglés de negocios',
+          t1: {
+            quote: '«Antes de unirme a S+ Academy dudaba cada vez que tenía que hablar inglés en clase. Después de las sesiones constantes en nuestro servicio de video en vivo, ahora dirijo debates en grupo y presento mis proyectos escolares con fluidez y sin miedo.»',
+            name: 'Aziz',
+            role: 'Estudiante de secundaria · Hablante fluido de inglés'
+          },
+          t2: {
+            quote: '«El acompañamiento interactivo en S+ Academy cambió mi forma de pensar en inglés. En lugar de memorizar reglas en silencio, practiqué conversaciones reales cada semana hasta hablar con total fluidez y seguridad.»',
+            name: 'Mariam',
+            role: 'Estudiante de secundaria · Hablante fluida de inglés'
+          },
+          t3: {
+            quote: '«Mis instructores me daban retroalimentación inmediata sobre pronunciación y estructura en cada clase en directo. Hoy expreso mis ideas en inglés con naturalidad frente a compañeros, profesores y amigos internacionales.»',
+            name: 'Asma',
+            role: 'Estudiante de secundaria · Hablante fluida de inglés'
+          },
+          t4: {
+            quote: '«Antes entendía el inglés al leer, pero me bloqueaba al hablar. Los ejercicios estructurados de conversación de S+ Academy me dieron fluidez real para debates escolares, exámenes orales y charlas diarias.»',
+            name: 'Nathir',
+            role: 'Estudiante de secundaria · Hablante fluido de inglés'
+          },
+          t5: {
+            quote: '«Cada sesión era cercana y retadora a la vez. En pocos meses pasé de frases cortas y nerviosas a hablar inglés con soltura y confianza delante de toda mi clase de secundaria.»',
+            name: 'Balkiss',
+            role: 'Estudiante de secundaria · Hablante fluida de inglés'
+          },
+          t6: {
+            quote: '«S+ Academy perfeccionó cómo presento hallazgos de análisis de datos y machine learning ante equipos internacionales. El horario flexible en video en directo se adaptó perfectamente a mi jornada como científico de datos.»',
+            name: 'Walid',
+            role: 'Científico de datos · Graduado en Inglés de Negocios'
+          }
+        },
         booking: {
-          eyebrow: 'Organiza tu aprendizaje', title: 'Reserva tu clase', text: 'Selecciona tu programa, fecha y horario preferidos. Todas las sesiones se realizan en vivo por Zoom con instructores expertos. Recibirás confirmación y acceso a Zoom en un plazo de 24 horas.',
+          eyebrow: 'Organiza tu aprendizaje', title: 'Reserva tu clase', text: 'Selecciona tu programa, fecha y horario preferidos. Todas las sesiones se realizan en vivo mediante nuestro servicio de video integrado con instructores expertos. Recibirás confirmación y acceso al aula de video en un plazo de 24 horas.',
           s1: { title: 'Elegir programa', text: 'Selecciona entre nuestros programas premium' },
           s2: { title: 'Elegir horario', text: 'Selecciona la fecha y la hora que prefieras' },
           s3: { title: 'Recibir confirmación', text: 'Recibe tu PDF con número de referencia' },
           chatTitle: 'Reserva por WhatsApp', chatText: 'Escríbenos por WhatsApp para reservar tu clase de inglés. Indícanos el programa y el horario que prefieres y nuestro equipo te responderá.', chatBtn: 'Reservar por WhatsApp'
         },
         apply: {
-          eyebrow: 'Listo para transformar tu futuro', title: 'Aplica y asegura tu plaza', text: 'Las plazas por grupo son limitadas. Envía tu solicitud para asegurar tu lugar. Nuestro equipo te enviará la confirmación con los detalles de acceso a Zoom.',
+          eyebrow: 'Listo para transformar tu futuro', title: 'Aplica y asegura tu plaza', text: 'Las plazas por grupo son limitadas. Envía tu solicitud para asegurar tu lugar. Nuestro equipo te enviará la confirmación con los detalles de acceso al aula de video en vivo.',
           s1: { title: 'Seleccionar programa', text: 'Elige tu ruta de aprendizaje' },
           s2: { title: 'Compartir horario', text: 'Cuéntanos tu disponibilidad' },
           s3: { title: 'Recibir confirmación', text: 'Obtén tu documento de inscripción' },
-          boxTitle: 'Únete hoy a S+ Academy', boxText: 'Transforma tu inglés con nuestros cursos en vivo e interactivos por Zoom. Usa nuestro asistente para asegurar tu plaza y recibir tu confirmación con todos los detalles.',
+          boxTitle: 'Únete hoy a S+ Academy', boxText: 'Transforma tu inglés con nuestros cursos interactivos en nuestro servicio de video en vivo en el sitio web. Usa nuestro asistente para asegurar tu plaza y recibir tu confirmación con todos los detalles.',
           b1: { title: 'Proceso rápido', text: 'Completa tu solicitud en pocos minutos' },
           b2: { title: 'Respuesta en 24 horas', text: 'Nuestro equipo revisa tu solicitud y te contacta en 24 horas' },
           b3: { title: 'Soporte premium', text: 'Orientación personalizada en cada paso' },
@@ -1574,7 +2396,7 @@
         },
         footer: {
           about: 'Una academia de inglés online premium para estudiantes ambiciosos y profesionales que buscan fluidez, confianza y crecimiento profesional.',
-          quick: 'Enlaces rápidos', contact: 'Contacto', email: 'Correo:', phone: 'Teléfono:', newsletter: 'Boletín', newsText: 'Recibe consejos semanales sobre dominio del inglés y novedades de la academia.', emailPlaceholder: 'Introduce tu correo', subscribe: 'Suscribirse', newsConsent: 'Acepto recibir novedades de S+ Academy por correo electrónico.', newsSub: 'Recibe consejos exclusivos, actualizaciones y contenido útil cada semana.', privacy: 'Política de privacidad', terms: 'Términos y condiciones', refund: 'Política de reembolso', cookies: 'Política de cookies', copy: '© 2026 S+ Academy. Todos los derechos reservados. En vivo por Zoom.'
+          quick: 'Enlaces rápidos', contact: 'Contacto', email: 'Correo:', phone: 'Teléfono:', newsletter: 'Boletín', newsText: 'Recibe consejos semanales sobre dominio del inglés y novedades de la academia.', emailPlaceholder: 'Introduce tu correo', subscribe: 'Suscribirse', newsConsent: 'Acepto recibir novedades de S+ Academy por correo electrónico.', newsSub: 'Recibe consejos exclusivos, actualizaciones y contenido útil cada semana.', privacy: 'Política de privacidad', terms: 'Términos y condiciones', refund: 'Política de reembolso', cookies: 'Política de cookies', copy: '© 2026 S+ Academy. Todos los derechos reservados.'
         },
         test: {
           eyebrow: 'Prueba de nivel', title: 'Prueba tu nivel de inglés', text: 'Haz una de nuestras 10 versiones de cuestionario para estimar tu nivel de A1 a C2. Cada intento selecciona un cuestionario aleatorio y muestra tu resultado al instante.',
@@ -1584,49 +2406,64 @@
           b3: { title: 'Evaluación profesional', text: 'Útil para postulantes, estudiantes y decisiones de nivelación' },
           start: 'Comenzar prueba', submit: 'Enviar prueba', new: 'Cargar otro cuestionario'
         },
-        testimonials: {
-          eyebrow: 'Historias de estudiantes y egresados',
-          title: 'Voces de fluidez',
-          text: 'Descubre cómo los estudiantes de S+ Academy transformaron sus dudas en un inglés fluido y natural tanto en el aula como en carreras internacionales.',
-          fluentBadge: 'Hablante fluido',
-          proBadge: 'Inglés de negocios',
-          t1: {
-            name: 'Aziz',
-            role: 'Estudiante de secundaria · Inglés fluido',
-            quote: 'Antes de unirme a S+ Academy, dudaba cada vez que tenía que hablar en clase. Con las sesiones en vivo por Zoom, aprendí a liderar debates en grupo y presentar mis proyectos escolares con fluidez.'
-          },
-          t2: {
-            name: 'Mariam',
-            role: 'Estudiante de secundaria · Inglés fluido',
-            quote: 'El acompañamiento interactivo reemplazó memorizar reglas en silencio por conversaciones reales cada semana. Hoy hablo inglés con naturalidad y verdadera confianza.'
-          },
-          t3: {
-            name: 'Asma',
-            role: 'Estudiante de secundaria · Inglés fluido',
-            quote: 'Las correcciones inmediatas del profesor sobre pronunciación y estructura me ayudaron a expresar mis ideas en inglés con claridad y naturalidad cada día.'
-          },
-          t4: {
-            name: 'Nathir',
-            role: 'Estudiante de secundaria · Inglés fluido',
-            quote: 'Antes entendía bien el inglés escrito pero me costaba hablarlo. Ahora participo con soltura en debates escolares, exámenes orales y conversaciones cotidianas.'
-          },
-          t5: {
-            name: 'Balkiss',
-            role: 'Estudiante de secundaria · Inglés fluido',
-            quote: 'En pocos meses pasé de decir frases cortas con nervios a hablar con fluidez y seguridad frente a toda mi clase de secundaria.'
-          },
-          t6: {
-            name: 'Walid',
-            role: 'Científico de datos · Graduado en Inglés de negocios',
-            quote: 'El programa de Inglés de negocios perfeccionó cómo presento hallazgos de machine learning e insights analíticos a clientes internacionales, con horarios flexibles por Zoom adaptados a mi trabajo.'
-          }
-        }
+        titleSuffix: 'Academia de inglés online de élite',
+        float: { booking: 'Reserva de estudiante', teacher: 'Solicitud docente' },
+        wa: {
+          trialQuick: 'Hola S+ English Academy, me gustaría reservar una clase de prueba gratuita.',
+          bookingMsg: 'Hola, quiero reservar una clase de inglés en S+ Academy.',
+          trialConfirm: 'Hola S+ English Academy, reservé una clase de prueba gratuita (Ref: {ref}) para el {date} a las {time}. Nombre: {name}.'
+        },
+        blog: { eyebrow: 'Aprende con S+ Academy', title: 'Blog de aprendizaje de inglés', intro: 'Ideas prácticas, estrategias de estudio e inglés útil para tu clase, carrera profesional y vida diaria.', searchLabel: 'Buscar artículos', searchPh: 'Buscar artículos, habilidades o temas…', filterLabel: 'Filtrar por tema', allTopics: 'Todos los temas' },
+        legalBack: '← Volver al inicio'
       },
       pt: {
         brandName: 'S+ Academy',
-        nav: { home: 'Início', about: 'Sobre', programs: 'Programas', blog: 'Blog', book: 'Reservar aula', apply: 'Candidatar-se', studentLogin: 'Acesso do aluno', adminLogin: 'Acesso do administrador', payments: 'Pagamentos', test: 'Teste seu nível' },
-        hero: { eyebrow: 'Academia premium de inglês online', title: 'Domine o inglês com confiança e autoridade', text: 'Uma academia premium de inglês online para estudantes ambiciosos e profissionais que desejam melhorar sua fluência, confiança e crescimento profissional.', subtext: 'Todos os programas são realizados ao vivo via Zoom, garantindo um aprendizado estruturado, interativo e profissional de qualquer lugar.', ctaPrimary: 'Inscreva-se agora', ctaSecondary: 'Explorar programas' },
-        about: { eyebrow: 'Sobre nossa academia', title: 'Sobre a S+ Academy', text: 'A S+ Academy é uma academia de inglês orientada para resultados, criada para estudantes ambiciosos e profissionais que buscam excelência.', b1: 'Uma academia de inglês orientada a resultados', b2: 'Feita para estudantes ambiciosos e profissionais', b3: 'Foco em fluência, confiança e crescimento profissional', b4: 'Aulas ao vivo via Zoom, estruturadas e interativas', highlight: 'Comparável a uma academia internacional de idiomas online de alto nível.' },
+        nav: { home: 'Início', about: 'Sobre', programs: 'Programas', freeTrial: 'Aula experimental', blog: 'Blog', book: 'Reservar aula', apply: 'Candidatar-se', studentLogin: 'Acesso do aluno', adminLogin: 'Acesso do administrador', payments: 'Pagamentos', test: 'Teste seu nível' },
+        hero: { eyebrow: 'Academia premium de inglês online', title: 'Domine o inglês com confiança e autoridade', text: 'Uma academia premium de inglês online para estudantes ambiciosos e profissionais que desejam melhorar sua fluência, confiança e crescimento profissional.', subtext: 'Todos os programas são realizados ao vivo pelo nosso serviço de vídeo integrado no site, garantindo um aprendizado estruturado, interativo e profissional de qualquer lugar.', ctaTrial: 'Agendar aula experimental grátis', ctaPrimary: 'Inscreva-se agora', ctaSecondary: 'Explorar programas', watchFilm: 'Assistir apresentação (0:55)', videoCaption: 'Por dentro da S+ English Academy · Professores ao vivo e aula experimental', videoQuality: '1080p Full HD' },
+        about: { eyebrow: 'Sobre nossa academia', title: 'Sobre a S+ Academy', text: 'A S+ Academy é uma academia de inglês orientada para resultados, criada para estudantes ambiciosos e profissionais que buscam excelência.', b1: 'Uma academia de inglês orientada a resultados', b2: 'Feita para estudantes ambiciosos e profissionais', b3: 'Foco em fluência, confiança e crescimento profissional', b4: 'Aulas ao vivo pelo nosso serviço de vídeo integrado, estruturadas e interativas' },
+        trial: {
+          eyebrow: 'Aula experimental individual gratuita',
+          title: 'Agende uma aula experimental grátis',
+          lead: 'Experimente uma aula individual ao vivo de 50 minutos com um professor certificado da S+ Academy antes de escolher um programa.',
+          b1: 'Sessão 1 a 1 ao vivo no nosso serviço de vídeo integrado com professores acolhedores e certificados',
+          b2: 'Avaliação rápida de fluência oral e nível CEFR com feedback personalizado',
+          b3: 'Aberto para crianças, adolescentes, adultos e profissionais de todos os níveis',
+          b4: '100% gratuito (0 MAD), sem compromisso e sem cartão',
+          footNote: 'Não exige conta de aluno · Confirmação em até 24 horas',
+          whatsappQuick: 'WhatsApp +212 718 613 036',
+          formTitle: 'Reserve seu horário experimental gratuito',
+          formSubtitle: 'Escolha seu dia e horário preferidos. Enviaremos o link da aula rapidamente.',
+          labelName: 'Nome completo',
+          phName: 'ex. Salma Benali',
+          labelEmail: 'E-mail',
+          phEmail: 'voce@gmail.com',
+          labelPhone: 'Telefone / WhatsApp',
+          phPhone: '+212 600 000 000',
+          labelGroup: 'Faixa etária',
+          groupKids: 'Crianças (6–12)',
+          groupTeens: 'Adolescentes (13–17)',
+          groupAdults: 'Adultos',
+          groupPros: 'Profissionais',
+          labelProgram: 'Programa de interesse',
+          progGeneral: 'Avaliação experimental geral',
+          labelLevel: 'Nível estimado',
+          levelUnsure: 'Ainda não tenho certeza',
+          levelBeginner: 'Iniciante (A1–A2)',
+          levelIntermediate: 'Intermediário (B1–B2)',
+          levelAdvanced: 'Avançado (C1–C2)',
+          labelDate: 'Data preferida',
+          labelTime: 'Horário preferido',
+          labelGoals: 'Objetivos de aprendizagem (opcional)',
+          phGoals: 'ex. Fluência ao falar, provas, entrevistas de emprego…',
+          submitBtn: 'Agendar aula experimental grátis',
+          submitting: 'Agendando sua aula experimental gratuita...',
+          successEyebrow: 'Aula experimental solicitada',
+          successTitle: 'Sua aula experimental gratuita está reservada!',
+          successSubtitle: 'Nossa equipe acadêmica recebeu seu pedido e enviará o link da sua sala de vídeo ao vivo antes da sessão.',
+          successWhatsapp: 'Confirmar no WhatsApp',
+          bookAnother: 'Agendar outro teste',
+          errorGeneric: 'Verifique os dados informados e tente novamente.'
+        },
         programs: {
           eyebrow: 'Ofertas premium', title: 'Programas Premium', text: 'Escolha o programa que melhor se adapta aos seus objetivos e comece uma verdadeira transformação no inglês.',
           business: { title: 'Inglês para negócios', text: 'Domine a comunicação profissional para gerar impacto em ambientes empresariais internacionais.' },
@@ -1635,29 +2472,66 @@
           private: { title: 'Aulas particulares', text: 'Acompanhamento individual personalizado, ajustado aos seus objetivos e ritmo de aprendizagem.' },
           speaking: { title: 'Aulas de conversação', price: 'Preço sob consulta', text: 'Foco especializado no desenvolvimento de uma fala em inglês confiante, clara e articulada.' }
         },
-        common: { liveZoom: 'Ao vivo via Zoom', enroll: 'Matricular-se agora', perMonth: 'por mês' },
+        common: { enroll: 'Matricular-se agora', perMonth: 'por mês' },
         why: {
           eyebrow: 'Nosso diferencial', title: 'Por que escolher a S+ Academy', text: 'Combinamos padrões internacionais de ensino com acompanhamento personalizado para entregar resultados excepcionais.',
           f1: { title: 'Treinamento avançado de comunicação', text: 'Padrões internacionais pensados para profissionais ambiciosos que buscam crescimento na carreira.' },
-          f2: { title: 'Aulas interativas ao vivo via Zoom', text: 'Aprendizado estruturado em tempo real com interação direta e feedback imediato.' },
+          f2: { title: 'Aulas de vídeo interativas ao vivo no site', text: 'Aprendizado estruturado em tempo real no nosso serviço de vídeo integrado com interação direta e feedback imediato.' },
           f3: { title: 'Trilhas de aprendizagem personalizadas', text: 'Currículos adaptados aos seus objetivos, ritmo e estilo de aprendizagem.' },
           f4: { title: 'Horários flexíveis', text: 'Aprenda no seu ritmo com horários adaptáveis à sua vida profissional.' },
           f5: { title: 'Padrões internacionais de ensino', text: 'Instrutores treinados em padrões de excelência para oferecer educação premium.' },
           note: 'Um investimento premium no seu crescimento profissional.'
         },
+        testimonials: {
+          eyebrow: 'Histórias de alunos e profissionais',
+          title: 'Vozes de fluência e confiança',
+          text: 'Descubra como estudantes do ensino secundário e profissionais ambiciosos transformaram seu inglês em fluência natural e confiante com a S+ Academy.',
+          fluentBadge: 'Falante fluente',
+          proBadge: 'Inglês para negócios',
+          t1: {
+            quote: '“Antes de entrar na S+ Academy, eu hesitava sempre que precisava falar inglês na aula. Com as sessões regulares no nosso serviço de vídeo ao vivo, hoje conduzo discussões em grupo e apresento meus trabalhos escolares com fluência e segurança.”',
+            name: 'Aziz',
+            role: 'Estudante do ensino secundário · Falante fluente de inglês'
+          },
+          t2: {
+            quote: '“O acompanhamento interativo na S+ Academy mudou a forma como eu penso em inglês. Em vez de apenas decorar regras, pratiquei conversas reais toda semana e me tornei uma falante confiante e fluente.”',
+            name: 'Mariam',
+            role: 'Estudante do ensino secundário · Falante fluente de inglês'
+          },
+          t3: {
+            quote: '“Meus professores davam feedback imediato sobre pronúncia e estrutura em cada aula ao vivo. Hoje expresso minhas ideias naturalmente em inglês com colegas, professores e amigos internacionais.”',
+            name: 'Asma',
+            role: 'Estudante do ensino secundário · Falante fluente de inglês'
+          },
+          t4: {
+            quote: '“Eu entendia inglês ao ler, mas travava na hora de falar. Os treinos estruturados de conversação da S+ Academy me ajudaram a construir fluência real para debates escolares, provas orais e conversas do dia a dia.”',
+            name: 'Nathir',
+            role: 'Estudante do ensino secundário · Falante fluente de inglês'
+          },
+          t5: {
+            quote: '“Cada aula era acolhedora e desafiadora ao mesmo tempo. Em poucos meses, saí de frases curtas e inseguras para falar inglês com naturalidade e confiança diante de toda a minha turma.”',
+            name: 'Balkiss',
+            role: 'Estudante do ensino secundário · Falante fluente de inglês'
+          },
+          t6: {
+            quote: '“A S+ Academy aprimorou a forma como apresento resultados de ciência de dados e análises para equipes internacionais. A agenda flexível de vídeo ao vivo se encaixou perfeitamente na minha rotina como cientista de dados.”',
+            name: 'Walid',
+            role: 'Cientista de Dados · Graduado em Inglês para Negócios'
+          }
+        },
         booking: {
-          eyebrow: 'Organize seu aprendizado', title: 'Reserve sua aula', text: 'Escolha seu programa, data e horário. Todas as sessões são realizadas ao vivo via Zoom com instrutores especialistas. Você receberá confirmação e acesso ao Zoom em até 24 horas.',
+          eyebrow: 'Organize seu aprendizado', title: 'Reserve sua aula', text: 'Escolha seu programa, data e horário. Todas as sessões são realizadas ao vivo pelo nosso serviço de vídeo integrado com instrutores especialistas. Você receberá confirmação e acesso à sala de vídeo em até 24 horas.',
           s1: { title: 'Escolher programa', text: 'Selecione entre nossos programas premium' },
           s2: { title: 'Escolher horário', text: 'Selecione a data e o horário desejados' },
           s3: { title: 'Receber confirmação', text: 'Receba seu PDF com número de referência' },
           chatTitle: 'Reserve pelo WhatsApp', chatText: 'Fale conosco pelo WhatsApp para reservar sua aula de inglês. Informe o programa e o horário desejados e nossa equipe responderá.', chatBtn: 'Reservar pelo WhatsApp'
         },
         apply: {
-          eyebrow: 'Pronto para transformar seu futuro', title: 'Candidate-se e garanta sua vaga', text: 'As vagas por grupo são limitadas. Envie sua candidatura para garantir seu lugar. Nossa equipe enviará sua confirmação com os detalhes de acesso ao Zoom.',
+          eyebrow: 'Pronto para transformar seu futuro', title: 'Candidate-se e garanta sua vaga', text: 'As vagas por grupo são limitadas. Envie sua candidatura para garantir seu lugar. Nossa equipe enviará sua confirmação com os detalhes de acesso à sala de vídeo ao vivo.',
           s1: { title: 'Selecionar programa', text: 'Escolha seu caminho de aprendizagem' },
           s2: { title: 'Compartilhar agenda', text: 'Informe sua disponibilidade' },
           s3: { title: 'Receber confirmação', text: 'Receba seu documento de matrícula' },
-          boxTitle: 'Junte-se à S+ Academy hoje', boxText: 'Transforme seu inglês com nossos cursos ao vivo e interativos via Zoom. Use nosso assistente para garantir sua vaga e receber sua confirmação com todos os detalhes.',
+          boxTitle: 'Junte-se à S+ Academy hoje', boxText: 'Transforme seu inglês com nossos cursos interativos pelo nosso serviço de vídeo ao vivo diretamente no site. Use nosso assistente para garantir sua vaga e receber sua confirmação com todos os detalhes.',
           b1: { title: 'Processo rápido', text: 'Conclua sua candidatura em poucos minutos' },
           b2: { title: 'Resposta em 24 horas', text: 'Nossa equipe analisa e entra em contato em até 24 horas' },
           b3: { title: 'Suporte premium', text: 'Orientação personalizada em cada etapa' },
@@ -1672,7 +2546,7 @@
         },
         footer: {
           about: 'Uma academia premium de inglês online para estudantes ambiciosos e profissionais que buscam fluência, confiança e crescimento profissional.',
-          quick: 'Links rápidos', contact: 'Contato', email: 'E-mail:', phone: 'Telefone:', newsletter: 'Newsletter', newsText: 'Receba insights semanais sobre domínio do inglês e novidades da academia.', emailPlaceholder: 'Digite seu e-mail', subscribe: 'Inscrever-se', newsConsent: 'Aceito receber atualizações da S+ Academy por e-mail.', newsSub: 'Receba dicas exclusivas, atualizações e conteúdos úteis toda semana.', privacy: 'Política de Privacidade', terms: 'Termos e Condições', refund: 'Política de Reembolso', cookies: 'Política de Cookies', copy: '© 2026 S+ Academy. Todos os direitos reservados. Ao vivo via Zoom.'
+          quick: 'Links rápidos', contact: 'Contato', email: 'E-mail:', phone: 'Telefone:', newsletter: 'Newsletter', newsText: 'Receba insights semanais sobre domínio do inglês e novidades da academia.', emailPlaceholder: 'Digite seu e-mail', subscribe: 'Inscrever-se', newsConsent: 'Aceito receber atualizações da S+ Academy por e-mail.', newsSub: 'Receba dicas exclusivas, atualizações e conteúdos úteis toda semana.', privacy: 'Política de Privacidade', terms: 'Termos e Condições', refund: 'Política de Reembolso', cookies: 'Política de Cookies', copy: '© 2026 S+ Academy. Todos os direitos reservados.'
         },
         test: {
           eyebrow: 'Teste de nivelamento', title: 'Teste seu nível de inglês', text: 'Responda 25 perguntas de múltipla escolha selecionadas de 7.500 perguntas por nível CEFR. Obtenha uma estimativa instantânea do seu nível de A1 a C2.',
@@ -1682,49 +2556,64 @@
           b3: { title: 'Triagem profissional', text: 'Útil para candidatos, alunos e decisões de nivelamento' },
           start: 'Começar teste', submit: 'Enviar teste', new: 'Carregar outro quiz'
         },
-        testimonials: {
-          eyebrow: 'Histórias de alunos e ex-alunos',
-          title: 'Vozes de fluência',
-          text: 'Veja como os alunos da S+ Academy transformaram a hesitação em um inglês natural e fluente nas salas de aula e em carreiras globais.',
-          fluentBadge: 'Falante fluente',
-          proBadge: 'Inglês para negócios',
-          t1: {
-            name: 'Aziz',
-            role: 'Estudante do ensino médio · Inglês fluente',
-            quote: 'Antes de entrar na S+ Academy, eu hesitava sempre que precisava falar na aula. Com as sessões ao vivo pelo Zoom, aprendi a conduzir discussões em grupo e apresentar meus projetos escolares com fluência.'
-          },
-          t2: {
-            name: 'Mariam',
-            role: 'Estudante do ensino médio · Inglês fluente',
-            quote: 'A orientação interativa substituiu a memorização silenciosa de regras por conversas reais toda semana. Hoje falo inglês naturalmente e com confiança genuína.'
-          },
-          t3: {
-            name: 'Asma',
-            role: 'Estudante do ensino médio · Inglês fluente',
-            quote: 'O retorno imediato do professor sobre pronúncia e estrutura das frases me ajudou a expressar minhas ideias em inglês com clareza e naturalidade no dia a dia.'
-          },
-          t4: {
-            name: 'Nathir',
-            role: 'Estudante do ensino médio · Inglês fluente',
-            quote: 'Eu entendia bem o inglês escrito, mas tinha dificuldade para falar. Agora participo com fluência de debates escolares, provas orais e conversas do cotidiano.'
-          },
-          t5: {
-            name: 'Balkiss',
-            role: 'Estudante do ensino médio · Inglês fluente',
-            quote: 'Em poucos meses, passei de frases curtas e nervosas para falar com tranquilidade e confiança diante de toda a minha turma do ensino médio.'
-          },
-          t6: {
-            name: 'Walid',
-            role: 'Cientista de dados · Formado em Inglês para negócios',
-            quote: 'O programa de Inglês para negócios aprimorou a forma como apresento resultados de machine learning e análises para stakeholders internacionais, com horários flexíveis no Zoom compatíveis com meu trabalho.'
-          }
-        }
+        titleSuffix: 'Academia de inglês online de elite',
+        float: { booking: 'Agendamento do aluno', teacher: 'Candidatura docente' },
+        wa: {
+          trialQuick: 'Olá S+ English Academy, gostaria de agendar uma aula experimental gratuita.',
+          bookingMsg: 'Olá, quero agendar uma aula de inglês com a S+ Academy.',
+          trialConfirm: 'Olá S+ English Academy, agendei uma aula experimental gratuita (Ref: {ref}) para {date} às {time}. Nome: {name}.'
+        },
+        blog: { eyebrow: 'Aprenda com a S+ Academy', title: 'Blog de aprendizagem de inglês', intro: 'Ideias práticas, estratégias de estudo e inglês útil para suas aulas, carreira e dia a dia.', searchLabel: 'Pesquisar artigos', searchPh: 'Pesquisar artigos, habilidades ou temas…', filterLabel: 'Filtrar por tema', allTopics: 'Todos os temas' },
+        legalBack: '← Voltar à página inicial'
       },
       zh: {
         brandName: 'S+ Academy',
-        nav: { home: '首页', about: '关于我们', programs: '课程', blog: '博客', book: '预约课程', apply: '申请', studentLogin: '学生登录', adminLogin: '管理员登录', payments: '支付', test: '测试水平' },
-        hero: { eyebrow: '高端在线英语学院', title: '自信而高效地掌握英语', text: '我们是一所高端在线英语学院，专为有抱负的学生和专业人士打造，帮助他们提升英语流利度、自信心，并推动职业发展。', subtext: '我们的所有课程都通过 Zoom 直播进行，确保您无论身在何处都能获得结构化、互动化且专业的学习体验。', ctaPrimary: '立即申请', ctaSecondary: '探索课程' },
-        about: { eyebrow: '关于我们的学院', title: '关于 S+ 英语学院', text: 'S+ 英语学院是一所以成果为导向的在线英语学院，专为有抱负的学生和专业人士打造，帮助他们提升英语能力，实现职业发展。', b1: '以成果为导向的英语学院', b2: '专为有抱负的学生和专业人士设计', b3: '专注提升英语流利度、自信心与职业发展', b4: '通过 Zoom 提供结构化、互动式直播课程', highlight: '可与国际顶级在线语言学院媲美。' },
+        nav: { home: '首页', about: '关于我们', programs: '课程', freeTrial: '免费试听', blog: '博客', book: '预约课程', apply: '申请', studentLogin: '学生登录', adminLogin: '管理员登录', payments: '支付', test: '测试水平' },
+        hero: { eyebrow: '高端在线英语学院', title: '自信而高效地掌握英语', text: '我们是一所高端在线英语学院，专为有抱负的学生和专业人士打造，帮助他们提升英语流利度、自信心，并推动职业发展。', subtext: '我们的所有课程都通过网站内置直播视频服务进行，确保您无论身在何处都能获得结构化、互动化且专业的学习体验。', ctaTrial: '预约免费试听课', ctaPrimary: '立即申请', ctaSecondary: '探索课程', watchFilm: '观看学院介绍视频 (0:55)', videoCaption: '走进 S+ English Academy · 真人直播外教与免费试听课', videoQuality: '1080p 全高清' },
+        about: { eyebrow: '关于我们的学院', title: '关于 S+ 英语学院', text: 'S+ 英语学院是一所以成果为导向的在线英语学院，专为有抱负的学生和专业人士打造，帮助他们提升英语能力，实现职业发展。', b1: '以成果为导向的英语学院', b2: '专为有抱负的学生和专业人士设计', b3: '专注提升英语流利度、自信心与职业发展', b4: '通过网站内置视频服务提供结构化、互动式直播课程' },
+        trial: {
+          eyebrow: '免费一对一试听课',
+          title: '预约免费试听课',
+          lead: '在报名正式课程前，先体验 S+ Academy 认证导师带来的 50 分钟一对一直播英语试听课。',
+          b1: '网站内置视频教室一对一互动直播课程，温和友好的认证外教亲自授课',
+          b2: '快速口语与 CEFR 等级评估，并提供个性化学习反馈',
+          b3: '适合少儿、青少年、成人及职场人士等各年龄与基础学员',
+          b4: '100% 免费（0 MAD），无需绑定银行卡或任何义务',
+          footNote: '无需预先注册账号 · 24 小时内确认上课时间',
+          whatsappQuick: 'WhatsApp +212 718 613 036',
+          formTitle: '选择您的免费试听时段',
+          formSubtitle: '请选择您方便的日期和时间，我们将尽快发送直播教室链接。',
+          labelName: '姓名',
+          phName: '例如：Salma Benali',
+          labelEmail: '电子邮箱',
+          phEmail: 'you@gmail.com',
+          labelPhone: '电话 / WhatsApp',
+          phPhone: '+212 600 000 000',
+          labelGroup: '学员年龄段',
+          groupKids: '少儿 (6–12岁)',
+          groupTeens: '青少年 / 中学生 (13–17岁)',
+          groupAdults: '成人',
+          groupPros: '职场人士',
+          labelProgram: '意向课程',
+          progGeneral: '综合英语试听评估',
+          labelLevel: '目前英语水平',
+          levelUnsure: '暂不确定',
+          levelBeginner: '初级 (A1–A2)',
+          levelIntermediate: '中级 (B1–B2)',
+          levelAdvanced: '高级 (C1–C2)',
+          labelDate: '期望日期',
+          labelTime: '期望时间',
+          labelGoals: '学习目标（选填）',
+          phGoals: '例如：提高口语流利度、备考、英语面试…',
+          submitBtn: '立即预约免费试听课',
+          submitting: '正在为您预约免费试听课...',
+          successEyebrow: '已提交免费试听预约',
+          successTitle: '您的免费试听课已成功预约！',
+          successSubtitle: '我们的教务团队已收到您的预约，将在课前把网站直播视频教室链接发送给您。',
+          successWhatsapp: '通过 WhatsApp 确认',
+          bookAnother: '再预约一次试听',
+          errorGeneric: '请检查您的填写信息并重试。'
+        },
         programs: {
           eyebrow: '精品课程', title: '高级课程', text: '选择符合您目标的课程，开启您的英语提升之旅。',
           business: { title: '商务英语', text: '掌握专业英语沟通技巧，在国际商业环境中自信表达并提升影响力。' },
@@ -1733,29 +2622,66 @@
           private: { title: '一对一辅导', text: '个性化的一对一英语辅导，根据您的学习目标和节奏量身定制。' },
           speaking: { title: '口语课程', price: '价格请咨询', text: '专注提升英语口语表达能力，在真实交流环境中建立自信并提高流利度。' }
         },
-        common: { liveZoom: 'Zoom 直播课程', enroll: '立即报名', perMonth: '每月' },
+        common: { enroll: '立即报名', perMonth: '每月' },
         why: {
           eyebrow: '我们的优势', title: '为什么选择 S+ 英语学院', text: '我们将国际教学标准与个性化辅导相结合，帮助学员取得卓越的学习成果。',
           f1: { title: '高阶商务沟通培训', text: '专为希望提升职业发展的专业人士设计，符合国际教学标准。' },
-          f2: { title: '通过 Zoom 进行互动直播课程', text: '实时、结构化的学习，与讲师直接互动并获得即时反馈。' },
+          f2: { title: '网站内置直播视频互动课程', text: '通过我们内置直播视频服务进行实时、结构化学习，与讲师直接互动并获得即时反馈。' },
           f3: { title: '个性化学习路径', text: '根据您的目标、学习节奏和学习风格定制课程。' },
           f4: { title: '灵活的学习时间安排', text: '根据您的节奏学习，课程时间灵活安排以适应您的工作与生活。' },
           f5: { title: '国际教学标准', text: '所有讲师均接受国际标准培训，确保高质量的教学体验。' },
           note: '为您的职业发展做出的高价值投资。'
         },
+        testimonials: {
+          eyebrow: '学员与职场人士真实反馈',
+          title: '流利表达与自信成长之声',
+          text: '了解中学生和有抱负的职场人士如何通过 S+ Academy 将英语转化为自然、自信的流利表达。',
+          fluentBadge: '流利英语表达者',
+          proBadge: '商务英语',
+          t1: {
+            quote: '“在加入 S+ Academy 之前，每次在课堂上说英语我都会犹豫。经过持续的网站直播视频口语训练后，我现在能够毫无畏惧地主导小组讨论并流利展示学校项目。”',
+            name: 'Aziz',
+            role: '中学生 · 流利英语表达者'
+          },
+          t2: {
+            quote: '“S+ Academy 的互动式辅导改变了我用英语思考的方式。我不再只是默默背诵语法规则，而是每周进行真实对话练习，成为了自信流利的英语表达者。”',
+            name: 'Mariam',
+            role: '中学生 · 流利英语表达者'
+          },
+          t3: {
+            quote: '“每节直播课上，老师都会针对我的发音和句式给予即时反馈。如今，我可以自然地用英语向同学、老师和国际朋友表达自己的想法。”',
+            name: 'Asma',
+            role: '中学生 · 流利英语表达者'
+          },
+          t4: {
+            quote: '“以前我能看懂英文阅读，但一开口就紧张卡壳。S+ Academy 结构化的口语训练帮助我在校园辩论、口试和日常交流中建立了真正的流利度。”',
+            name: 'Nathir',
+            role: '中学生 · 流利英语表达者'
+          },
+          t5: {
+            quote: '“每一节课既充满支持又富有挑战。短短几个月内，我从紧张地讲出简短句子，成长为能够在全班同学面前流畅自信地用英语发言。”',
+            name: 'Balkiss',
+            role: '中学生 · 流利英语表达者'
+          },
+          t6: {
+            quote: '“S+ Academy 全面提升了我在跨国团队面前用英语汇报数据分析和机器学习成果的能力。灵活的直播视频课程安排与我全职的数据科学工作无缝衔接。”',
+            name: 'Walid',
+            role: '数据科学家 · 商务英语毕业生'
+          }
+        },
         booking: {
-          eyebrow: '安排您的学习', title: '预约您的课程', text: '选择您喜欢的课程、日期和时间。所有课程都通过 Zoom 由专家讲师授课。您将在 24 小时内收到确认和 Zoom 访问信息。',
+          eyebrow: '安排您的学习', title: '预约您的课程', text: '选择您喜欢的课程、日期和时间。所有课程都通过网站内置直播视频服务由专家讲师授课。您将在 24 小时内收到确认和视频教室访问信息。',
           s1: { title: '选择课程', text: '从我们的精选课程中选择' },
           s2: { title: '选择时间', text: '选择您希望的日期和时间' },
           s3: { title: '获取确认', text: '获取包含参考编号的确认 PDF' },
           chatTitle: '通过 WhatsApp 预约', chatText: '通过 WhatsApp 联系我们预订英语课程。请告知您选择的课程和时间，我们的团队会与您联系。', chatBtn: '通过 WhatsApp 预约'
         },
         apply: {
-          eyebrow: '准备开启改变', title: '申请并保留您的席位', text: '每个班级席位有限。提交申请以保留您的席位。我们的团队将发送确认详细信息和 Zoom 访问信息。',
+          eyebrow: '准备开启改变', title: '申请并保留您的席位', text: '每个班级席位有限。提交申请以保留您的席位。我们的团队将发送确认详细信息和网站直播视频教室访问信息。',
           s1: { title: '选择课程', text: '选择适合您的学习路径' },
           s2: { title: '提交时间安排', text: '告诉我们您的可用时间' },
           s3: { title: '获取确认', text: '获取您的报名确认文件' },
-          boxTitle: '立即加入 S+ 英语学院', boxText: '通过我们的实时互动 Zoom 课程提升您的英语能力。使用我们的智能助手预订课程，并获取包含 Zoom 信息的确认文件。',
+          boxTitle: '立即加入 S+ 英语学院', boxText: '通过我们网站内置的实时互动视频服务课程提升您的英语能力。使用我们的智能助手预订课程，并获取包含视频教室信息的确认文件。',
           b1: { title: '快速申请流程', text: '几分钟内即可通过聊天助手完成申请' },
           b2: { title: '24 小时内回复', text: '我们的团队将在 24 小时内审核并联系您' },
           b3: { title: '专业支持服务', text: '全程为您提供专业指导' },
@@ -1770,7 +2696,7 @@
         },
         footer: {
           about: '一所高端在线英语学院，专为有抱负的学生和专业人士打造，帮助他们提升流利度、自信心与职业发展。',
-          quick: '快速链接', contact: '联系方式', email: '电子邮箱：', phone: '电话：', newsletter: '订阅简报', newsText: '获取每周英语提升建议和学院最新动态。', emailPlaceholder: '输入您的邮箱', subscribe: '订阅', newsConsent: '我同意通过电子邮件接收 S+ Academy 的动态。', newsSub: '获取独家技巧、更新资讯和英语学习内容。', privacy: '隐私政策', terms: '条款与条件', refund: '退款政策', cookies: 'Cookie 政策', copy: '© 2026 S+ Academy。保留所有权利。课程通过 Zoom 直播。'
+          quick: '快速链接', contact: '联系方式', email: '电子邮箱：', phone: '电话：', newsletter: '订阅简报', newsText: '获取每周英语提升建议和学院最新动态。', emailPlaceholder: '输入您的邮箱', subscribe: '订阅', newsConsent: '我同意通过电子邮件接收 S+ Academy 的动态。', newsSub: '获取独家技巧、更新资讯和英语学习内容。', privacy: '隐私政策', terms: '条款与条件', refund: '退款政策', cookies: 'Cookie 政策', copy: '© 2026 S+ Academy。保留所有权利。'
         },
         test: {
           eyebrow: '分级测试', title: '测试您的英语水平', text: '参加我们的 10 套随机测验之一，快速估算您的英语水平（A1 至 C2）。每次开始都会随机抽取一套题，完成后立即显示等级结果。',
@@ -1780,141 +2706,165 @@
           b3: { title: '专业筛选工具', text: '适用于申请者、学生和分班判断' },
           start: '开始测试', submit: '提交测试', new: '加载另一套试题'
         },
-        testimonials: {
-          eyebrow: '学员与毕业生故事',
-          title: '流利表达的声音',
-          text: '了解 S+ Academy 学员如何在课堂与国际职场中克服犹豫，自信自然地用英语交流。',
-          fluentBadge: '流利表达者',
-          proBadge: '商务英语',
-          t1: {
-            name: 'Aziz',
-            role: '中学生 · 流利英语表达者',
-            quote: '加入 S+ Academy 之前，我在课堂上每次开口都会犹豫。通过 Zoom 直播课程，我学会了主导小组讨论并流利展示学校项目。'
-          },
-          t2: {
-            name: 'Mariam',
-            role: '中学生 · 流利英语表达者',
-            quote: '互动式指导用每周真实的英语对话取代了死记硬背语法规则。如今我能自然且充满自信地用英语交流。'
-          },
-          t3: {
-            name: 'Asma',
-            role: '中学生 · 流利英语表达者',
-            quote: '导师对发音和句型的即时反馈，帮助我每天都能用英语清晰自然地表达自己的想法。'
-          },
-          t4: {
-            name: 'Nathir',
-            role: '中学生 · 流利英语表达者',
-            quote: '我过去能看懂英文读写，却很难开口说。现在我能在校园辩论、口语考试和日常对话中流利表达。'
-          },
-          t5: {
-            name: 'Balkiss',
-            role: '中学生 · 流利英语表达者',
-            quote: '短短几个月内，我从紧张地讲出零星短句，进步到能够在全班同学面前从容流利地用英语发言。'
-          },
-          t6: {
-            name: 'Walid',
-            role: '数据科学家 · 商务英语毕业生',
-            quote: '商务英语课程大幅提升了我向国际合作方展示机器学习成果与数据分析洞察的能力，灵活的 Zoom 排课也完美契合我的数据科学工作。'
-          }
-        }
+        titleSuffix: '高端在线英语学院',
+        float: { booking: '学生预约课程', teacher: '教师职位申请' },
+        wa: {
+          trialQuick: '您好 S+ English Academy，我想预约一节免费试听课。',
+          bookingMsg: '您好，我想预约 S+ Academy 的英语课程。',
+          trialConfirm: '您好 S+ English Academy，我已预约免费试听课（编号：{ref}），时间：{date} {time}，姓名：{name}。'
+        },
+        blog: { eyebrow: '与 S+ Academy 一起学习', title: '英语学习博客', intro: '实用的学习方法、备考策略与地道英语表达，助力课堂、职场与日常生活。', searchLabel: '搜索文章', searchPh: '搜索文章、技能或主题…', filterLabel: '按主题筛选', allTopics: '全部主题' },
+        legalBack: '← 返回首页'
       },
       ar: {
         brandName: 'أكاديمية +S',
-        nav: { home: 'الرئيسية', about: 'من نحن', programs: 'البرامج', blog: 'المدونة', book: 'احجز درسًا', apply: 'التقديم', studentLogin: 'تسجيل دخول الطالب', adminLogin: 'تسجيل دخول المسؤول', payments: 'المدفوعات', test: 'اختبر مستواك' },
-        hero: { eyebrow: 'أكاديمية راقية لتعليم اللغة الإنجليزية عبر الإنترنت', title: 'أتقن اللغة الإنجليزية بثقة وتمكّن', text: 'أكاديمية متخصصة في تعليم اللغة الإنجليزية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتطور المهني.', subtext: 'تُقدَّم جميع برامجنا في حصص مباشرة عبر Zoom، مما يضمن تعلّمًا منظمًا وتفاعليًا واحترافيًا من أي مكان.', ctaPrimary: 'سجّل الآن', ctaSecondary: 'استكشف البرامج' },
-        about: { eyebrow: 'عن أكاديميتنا', title: 'عن أكاديمية +S', text: 'نحن لا نعلّم الكلمات فحسب، بل نعيد صياغة علاقتك باللغة. نؤمن بأن الطلاقة ليست رفاهيةً، بل ضرورة، وأن الثقة تُبنى بالتدريب والممارسة.', b1: 'أكاديمية لتعليم الإنجليزية تركّز على النتائج', b2: 'مصممة للطلاب الطموحين والمهنيين', b3: 'تركيز على الطلاقة والثقة والتقدم الوظيفي', b4: 'جلسات مباشرة منظمة وتفاعلية عبر Zoom', highlight: 'تُضاهي أرقى الأكاديميات الدولية لتعليم اللغات عبر الإنترنت.' },
+        nav: { home: 'الرئيسية', about: 'من نحن', programs: 'البرامج', freeTrial: 'حصة تجريبية مجانية', blog: 'المدونة', book: 'احجز درسًا', apply: 'التقديم', studentLogin: 'تسجيل دخول الطالب', adminLogin: 'تسجيل دخول المسؤول', payments: 'المدفوعات', test: 'اختبر مستواك' },
+        hero: { eyebrow: 'أكاديمية إنجليزية راقية عبر الإنترنت', title: 'أتقن اللغة الإنجليزية بثقة وإتقان', text: 'أكاديمية إنجليزية راقية عبر الإنترنت للطلاب الطموحين والمهنيين الذين يسعون إلى الطلاقة والثقة والتقدم المهني.', subtext: 'جميع برامجنا تُقدَّم مباشرة عبر خدمة الفيديو المدمجة في موقعنا، بما يضمن تعليمًا منظمًا وتفاعليًا واحترافيًا من أي مكان.', ctaTrial: 'احجز حصة تجريبية مجانية', ctaPrimary: 'سجل الآن', ctaSecondary: 'استكشف البرامج', watchFilm: 'شاهد الفيديو التعريفي (0:55)', videoCaption: 'داخل S+ English Academy · حصص مباشرة وحصة تجريبية مجانية', videoQuality: '1080p Full HD' },
+        about: { eyebrow: 'عن أكاديميتنا', title: 'عن أكاديمية +S', text: 'نحن لا نعلّم الكلمات فحسب، بل نعيد صياغة علاقتك باللغة. نؤمن أن الطلاقة ليست رفاهًا، بل ضرورة، وأن الثقة تُكتسب بالتدريب والممارسة.', b1: 'أكاديمية إنجليزية تركّز على النتائج', b2: 'مصممة للطلاب الطموحين والمهنيين', b3: 'تركيز على الطلاقة والثقة والتقدم الوظيفي', b4: 'جلسات مباشرة منظمة وتفاعلية عبر خدمة الفيديو في الموقع' },
+        trial: {
+          eyebrow: 'حصة تجريبية فردية مجانية',
+          title: 'احجز حصة تجريبية مجانية',
+          lead: 'جرّب درس لغة إنجليزية مباشرًا وفرديًا لمدة 50 دقيقة مع مدرس معتمد من أكاديمية +S قبل الالتزام بأي برنامج.',
+          b1: 'جلسة فردية مباشرة عبر خدمة الفيديو في موقعنا مع معلمين ودودين ومعتمدين',
+          b2: 'تقييم سريع للتحدث والمستوى وفق الإطار الأوروبي مع ملاحظات مخصصة',
+          b3: 'متاحة للأطفال والمراهقين والبالغين والمهنيين في جميع المستويات',
+          b4: 'مجانية 100% (0 درهم) دون أي التزام أو بطاقة بنكية',
+          footNote: 'لا تتطلب حساب طالب مسبق · تأكيد الموعد خلال 24 ساعة',
+          whatsappQuick: 'واتساب +212 718 613 036',
+          formTitle: 'اختر موعد حصتك التجريبية المجانية',
+          formSubtitle: 'حدد اليوم والوقت المناسبين لك، وسنرسل لك رابط الحصة المباشرة بسرعة.',
+          labelName: 'الاسم الكامل',
+          phName: 'مثال: سلمى بنعلي',
+          labelEmail: 'البريد الإلكتروني',
+          phEmail: 'you@gmail.com',
+          labelPhone: 'الهاتف / واتساب',
+          phPhone: '+212 600 000 000',
+          labelGroup: 'الفئة العمرية',
+          groupKids: 'أطفال (6–12 سنة)',
+          groupTeens: 'مراهقون / ثانوي (13–17 سنة)',
+          groupAdults: 'بالغون',
+          groupPros: 'مهنيون',
+          labelProgram: 'البرنامج المطلوب',
+          progGeneral: 'تقييم تجريبي عام',
+          labelLevel: 'المستوى التقديري',
+          levelUnsure: 'لست متأكدًا بعد',
+          levelBeginner: 'مبتدئ (A1–A2)',
+          levelIntermediate: 'متوسط (B1–B2)',
+          levelAdvanced: 'متقدم (C1–C2)',
+          labelDate: 'التاريخ المفضل',
+          labelTime: 'الوقت المفضل',
+          labelGoals: 'أهداف التعلم (اختياري)',
+          phGoals: 'مثال: طلاقة التحدث، امتحانات المدرسة، مقابلات العمل…',
+          submitBtn: 'احجز حصة تجريبية مجانية',
+          submitting: 'جارٍ حجز حصتك التجريبية المجانية...',
+          successEyebrow: 'تم استلام طلب الحصة التجريبية',
+          successTitle: 'تم حجز حصتك التجريبية المجانية بنجاح!',
+          successSubtitle: 'استلم فريقنا الأكاديمي طلبك وسيرسل لك رابط قاعة الفيديو المباشرة قبل موعد الحصة.',
+          successWhatsapp: 'تأكيد عبر واتساب',
+          bookAnother: 'حجز حصة تجريبية أخرى',
+          errorGeneric: 'يرجى التحقق من البيانات المدخلة والمحاولة مجددًا.'
+        },
         programs: {
-          eyebrow: 'البرامج المتميزة', title: 'برامجنا المتميزة', text: 'اختر البرنامج الذي يناسب أهدافك وابدأ رحلة تحوّل حقيقية نحو إتقان اللغة الإنجليزية.',
+          eyebrow: 'البرامج المتميزة', title: 'برامجنا المتميزة', text: 'اختر البرنامج الذي ينسجم مع أهدافك وابدأ رحلتك التحولية لإتقان اللغة الإنجليزية.',
           business: { title: 'الإنجليزية للأعمال', text: 'أتقن التواصل المهني باللغة الإنجليزية واصنع حضورًا مؤثرًا في البيئات الدولية.' },
           exam: { title: 'التحضير للاختبارات', text: 'تدريب موجّه لمساعدتك على التفوق في أهم اختبارات اللغة الإنجليزية باستراتيجيات فعّالة.' },
-          day: { title: 'الإنجليزية اليومية', text: 'طوّر طلاقتك وثقتك في استخدام الإنجليزية يوميًا للتواصل الاجتماعي والمهني.' },
-          private: { title: 'التدريب الفردي', text: 'توجيه شخصي فردي مصمّم وفق أهدافك الخاصة ووتيرة تعلّمك.' },
-          speaking: { title: 'دروس المحادثة', price: 'تواصل معنا لمعرفة السعر', text: 'تطوير مهارات التحدث بثقة ووضوح باللغة الإنجليزية في بيئة جماعية تفاعلية.' }
+          day: { title: 'الإنجليزية اليومية', text: 'طوّر طلاقتك وثقتك في الإنجليزية اليومية للتواصل الاجتماعي والمهني.' },
+          private: { title: 'التدريب الفردي', text: 'توجيه شخصي واحد لواحد وفق أهدافك الخاصة وسرعة تعلمك.' },
+          speaking: { title: 'دروس المحادثة', price: 'تواصل معنا لمعرفة السعر', text: 'تركيز خاص على تنمية مهارات التحدث الواثق والواضح باللغة الإنجليزية في بيئة جماعية.' }
         },
-        common: { liveZoom: 'مباشر عبر Zoom', enroll: 'سجّل الآن', perMonth: 'شهريًا' },
+        common: { enroll: 'سجل الآن', perMonth: 'شهريًا' },
         why: {
-          eyebrow: 'ما يميزنا', title: 'لماذا تختار أكاديمية +S؟', text: 'نجمع بين صرامة المعايير الدولية ودفء التوجيه الشخصي لنمنحك أساسًا لغويًا راسخًا وحضورًا واثقًا في مسيرتك المهنية.',
-          f1: { title: 'تدريب على التواصل المهني الرفيع', text: 'معايير دولية مصممة للمهنيين الطموحين الساعين إلى الارتقاء الوظيفي.' },
-          f2: { title: 'جلسات Zoom مباشرة وتفاعلية', text: 'تعلّم مباشر ومنظّم مع تفاعل فوري وتوجيه مستمر من المدرّس.' },
-          f3: { title: 'مسارات تعلّم مخصصة', text: 'مناهج مصممة وفق أهدافك ووتيرتك وأسلوبك في التعلّم.' },
-          f4: { title: 'مواعيد مرنة', text: 'تعلّم وفق جدولك الخاص مع مواعيد مرنة تتكيف مع التزاماتك المهنية.' },
-          f5: { title: 'معايير تدريس دولية', text: 'مدرّسون مؤهلون وفق معايير عالمية لضمان أعلى جودة تعليمية.' },
-          note: 'استثمار قيّم في تطورك المهني.'
+          eyebrow: 'تميزنا', title: 'لماذا تختار أكاديمية +S؟', text: 'لأننا نزاوج بين صرامة المعايير ودفء التوجيه الشخصي لنمنحك علمًا راسخًا وصوتًا حاضرًا وخطوة أكثر ثقة في دربك المهني.',
+          f1: { title: 'تدريب على التواصل المهني الرفيع', text: 'معايير دولية مصممة للمهنيين الطموحين الساعين إلى التقدم المهني.' },
+          f2: { title: 'جلسات فيديو تفاعلية مباشرة على الموقع', text: 'تعلم منظم في الوقت الفعلي مع تفاعل مباشر وملاحظات فورية من المدرس.' },
+          f3: { title: 'مسارات تعلم مخصصة', text: 'مناهج مصممة وفق أهدافك وسرعتك وأسلوبك في التعلم.' },
+          f4: { title: 'مواعيد مرنة', text: 'تعلّم وفق وقتك الخاص مع جداول قابلة للتكيف مع حياتك المهنية.' },
+          f5: { title: 'معايير تدريس دولية', text: 'مدرسون مدربون وفق معايير عالمية لضمان جودة تعليم عالية.' },
+          note: 'استثمار متميز في نموك المهني.'
+        },
+        testimonials: {
+          eyebrow: 'قصص نجاح الطلاب والمهنيين',
+          title: 'أصوات الطلاقة والثقة',
+          text: 'اكتشف كيف نجح طلاب المرحلة الثانوية والمهنيون الطموحون في تحويل لغتهم الإنجليزية إلى طلاقة طبيعية وواثقة مع أكاديمية +S.',
+          fluentBadge: 'متحدث بطلاقة',
+          proBadge: 'الإنجليزية للأعمال',
+          t1: {
+            quote: '«قبل انضمامي إلى أكاديمية +S، كنت أتردد في كل مرة أضطر فيها للتحدث بالإنجليزية في الفصل. وبعد جلسات المحادثة المباشرة المنتظمة عبر خدمة الفيديو بالموقع، أصبحت اليوم أقود النقاشات الجماعية وأقدم مشاريعي المدرسية بطلاقة ودون خوف.»',
+            name: 'Aziz',
+            role: 'طالب ثانوي · متحدث بالإنجليزية بطلاقة'
+          },
+          t2: {
+            quote: '«غيّر التدريب التفاعلي في أكاديمية +S طريقة تفكيري باللغة الإنجليزية. فبدلًا من حفظ القواعد بصمت، مارست محادثات حقيقية كل أسبوع وأصبحت أتحدث الإنجليزية بطلاقة وثقة.»',
+            name: 'Mariam',
+            role: 'طالبة ثانوية · متحدثة بالإنجليزية بطلاقة'
+          },
+          t3: {
+            quote: '«كان أساتذتي يقدمون لي ملاحظات فورية حول النطق وبناء الجملة في كل حصة مباشرة. واليوم أعبّر عن أفكاري بالإنجليزية بشكل طبيعي مع زملائي وأساتذتي وأصدقائي الدوليين.»',
+            name: 'Asma',
+            role: 'طالبة ثانوية · متحدثة بالإنجليزية بطلاقة'
+          },
+          t4: {
+            quote: '«كنت أفهم الإنجليزية عند القراءة، لكنني أرتبك عند التحدث. ساعدتني تدريبات المحادثة المنظمة في أكاديمية +S على بناء طلاقة حقيقية للمناظرات المدرسية والاختبارات الشفوية والحوارات اليومية.»',
+            name: 'Nathir',
+            role: 'طالب ثانوي · متحدث بالإنجليزية بطلاقة'
+          },
+          t5: {
+            quote: '«كانت كل حصة تجمع بين التشجيع والتحدي. وخلال أشهر قليلة، انتقلت من جمل قصيرة مترددة إلى التحدث بالإنجليزية بسلاسة وثقة أمام جميع زملائي في الثانوية.»',
+            name: 'Balkiss',
+            role: 'طالبة ثانوية · متحدثة بالإنجليزية بطلاقة'
+          },
+          t6: {
+            quote: '«صقلت أكاديمية +S طريقة عرضي لنتائج تحليل البيانات وتعلّم الآلة أمام الفرق الدولية. كما انسجمت مرونة الحصص عبر خدمة الفيديو تمامًا مع جدولي في مجال علم البيانات.»',
+            name: 'Walid',
+            role: 'عالم بيانات · خريج برنامج الإنجليزية للأعمال'
+          }
         },
         booking: {
-          eyebrow: 'جدولة تعلّمك', title: 'احجز درسك', text: 'اختر برنامجك المفضل والتاريخ والوقت المناسبين لك. جميع الجلسات تُقدَّم مباشرة عبر Zoom مع مدرّسين خبراء، وستتلقى التأكيد ورابط الدخول إلى Zoom خلال 24 ساعة.',
+          eyebrow: 'جدولة تعلمك', title: 'احجز درسك', text: 'اختر برنامجك المفضل وتاريخك ووقتك. جميع الجلسات تقدم مباشرة عبر خدمة الفيديو المدمجة في موقعنا مع معلمين خبراء. ستتلقى التأكيد وإمكانية الدخول إلى قاعة الفيديو خلال 24 ساعة.',
           s1: { title: 'اختر البرنامج', text: 'اختر من بين برامجنا المتميزة' },
-          s2: { title: 'اختر الوقت', text: 'حدّد التاريخ والوقت المناسبين لك' },
-          s3: { title: 'استلم التأكيد', text: 'احصل على ملف PDF يتضمن رقم المرجع' },
+          s2: { title: 'اختر الوقت', text: 'حدد التاريخ والوقت المناسبين لك' },
+          s3: { title: 'استلم التأكيد', text: 'احصل على ملف PDF مع رقم المرجع' },
           chatTitle: 'احجز عبر واتساب', chatText: 'راسلنا عبر واتساب لحجز درسك في الإنجليزية. أخبرنا بالبرنامج والوقت المناسبين لك، وسيتواصل معك فريقنا.', chatBtn: 'احجز عبر واتساب'
         },
         apply: {
-          eyebrow: 'مستعد للانطلاق', title: 'قدّم طلبك واحجز مقعدك', text: 'المقاعد محدودة في كل مجموعة. قدّم طلبك الآن لتأمين مكانك، وسيرسل لك فريقنا تفاصيل التأكيد وبيانات الدخول إلى Zoom.',
+          eyebrow: 'مستعد للتحول', title: 'قدّم طلبك واحجز مقعدك', text: 'المقاعد محدودة في كل مجموعة. قدّم طلبك الآن لتأمين مكانك. سيرسل لك فريقنا تفاصيل التأكيد ومعلومات الدخول إلى قاعة الفيديو المباشرة.',
           s1: { title: 'اختر البرنامج', text: 'اختر المسار التعليمي المناسب لك' },
           s2: { title: 'شارك جدولك الزمني', text: 'أخبرنا بالأوقات التي تناسبك' },
           s3: { title: 'استلم التأكيد', text: 'احصل على وثيقة تأكيد التسجيل' },
-          boxTitle: 'انضم إلى أكاديمية +S اليوم', boxText: 'طوّر مهاراتك في اللغة الإنجليزية من خلال دوراتنا المباشرة والتفاعلية عبر Zoom. استخدم مساعدنا الذكي لحجز مقعدك واستلام تأكيدك مع جميع التفاصيل.',
+          boxTitle: 'انضم إلى أكاديمية +S اليوم', boxText: 'طوّر مهاراتك في اللغة الإنجليزية من خلال دوراتنا المباشرة والتفاعلية عبر خدمة الفيديو بالموقع. استخدم مساعدنا الذكي لحجز مقعدك واستلام تأكيدك مع جميع التفاصيل.',
           b1: { title: 'عملية تسجيل سريعة', text: 'أكمل طلبك خلال دقائق' },
           b2: { title: 'استجابة خلال 24 ساعة', text: 'يراجع فريقنا طلبك ويتواصل معك خلال 24 ساعة' },
           b3: { title: 'دعم متميز', text: 'إرشاد شخصي في كل خطوة' },
           button: 'ابدأ التسجيل الآن'
         },
         teachers: {
-          eyebrow: 'فرصة مهنية', title: 'انضم إلى فريق التدريس لدينا', text: 'هل أنت مدرّس لغة إنجليزية معتمد؟ نبحث عن معلمين شغوفين للانضمام إلى أكاديمية +S وتقديم دورات مباشرة متميزة للمتعلمين حول العالم.',
-          boxTitle: 'هل أنت مدرّس لغة إنجليزية معتمد؟', boxText: 'انضم إلى نخبة المدرّسين في أكاديمية +S. نوظّف مدرّسين معتمدين من ذوي الخبرة في التدريس عبر الإنترنت.',
-          needTitle: 'نبحث عن', need1: '✓ مدرّسي لغة إنجليزية معتمدين', need2: '✓ خبرة مهنية في التدريس عبر الإنترنت', need3: '✓ شغف بنجاح الطلاب', need4: '✓ مرونة والتزام وموثوقية',
-          offerTitle: 'نقدّم', offer1: '✓ رواتب ومزايا تنافسية', offer2: '✓ جداول عمل مرنة', offer3: '✓ فرص للتطوير المهني', offer4: '✓ قاعدة طلاب عالمية',
-          applyText: 'قدّم طلبك عبر مساعدنا التفاعلي وسنراجع مؤهلاتك خلال 24 ساعة.', button: 'قدّم للانضمام إلى فريقنا'
+          eyebrow: 'فرصة مهنية', title: 'انضم إلى فريق التدريس لدينا', text: 'هل أنت مدرس لغة إنجليزية معتمد؟ نحن نبحث عن تربويين شغوفين للانضمام إلى أكاديمية +S وتقديم دورات مباشرة متميزة للمتعلمين حول العالم.',
+          boxTitle: 'هل أنت مدرس لغة إنجليزية معتمد؟', boxText: 'انضم إلى نخبة المدرسين في أكاديمية +S. نحن نوظف مدرسين معتمدين لديهم خبرة في التدريس عبر الإنترنت.',
+          needTitle: 'نبحث عن', need1: '✓ مدرسين لغة إنجليزية معتمدين', need2: '✓ خبرة مهنية في التدريس عبر الإنترنت', need3: '✓ شغف بنجاح الطلاب', need4: '✓ مرونة وموثوقية',
+          offerTitle: 'نقدّم', offer1: '✓ تعويضات تنافسية', offer2: '✓ جداول مرنة', offer3: '✓ تطوير مهني', offer4: '✓ قاعدة طلاب عالمية',
+          applyText: 'قدّم طلبك باستخدام مساعدنا التفاعلي وسنراجع مؤهلاتك خلال 24 ساعة.', button: 'قدّم للانضمام إلى فريقنا'
         },
         footer: {
-          about: 'أكاديمية راقية لتعليم اللغة الإنجليزية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتطور الوظيفي.',
-          quick: 'روابط سريعة', contact: 'تواصل معنا', email: 'البريد الإلكتروني:', phone: 'الهاتف:', newsletter: 'النشرة البريدية', newsText: 'احصل على نصائح أسبوعية لإتقان الإنجليزية وآخر أخبار الأكاديمية.', emailPlaceholder: 'أدخل بريدك الإلكتروني', subscribe: 'اشترك', newsConsent: 'أوافق على تلقي تحديثات أكاديمية +S عبر البريد الإلكتروني.', newsSub: 'احصل على نصائح حصرية وتحديثات ومحتوى مفيد كل أسبوع.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', refund: 'سياسة الاسترجاع', cookies: 'سياسة ملفات تعريف الارتباط', copy: '© 2026 أكاديمية +S. جميع الحقوق محفوظة. حصص مباشرة عبر Zoom.'
+          about: 'أكاديمية إنجليزية راقية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتقدم الوظيفي.',
+          quick: 'روابط سريعة', contact: 'تواصل معنا', email: 'البريد الإلكتروني:', phone: 'الهاتف:', newsletter: 'النشرة البريدية', newsText: 'احصل على نصائح أسبوعية لإتقان الإنجليزية وآخر أخبار الأكاديمية.', emailPlaceholder: 'أدخل بريدك الإلكتروني', subscribe: 'اشترك', newsConsent: 'أوافق على تلقي تحديثات S+ Academy عبر البريد الإلكتروني.', newsSub: 'احصل على نصائح حصرية وتحديثات ومحتوى مفيد كل أسبوع.', privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', refund: 'سياسة الاسترجاع', cookies: 'سياسة ملفات تعريف الارتباط', copy: '© 2026 أكاديمية +S. جميع الحقوق محفوظة.'
         },
         test: {
-          eyebrow: 'اختبار تحديد المستوى', title: 'اختبر مستواك في اللغة الإنجليزية', text: 'أجب عن 25 سؤالًا بنظام الاختيار من متعدد، مختارة من بنك يضم 7,500 سؤال لكل مستوى من مستويات الإطار الأوروبي (CEFR)، واحصل على تقدير فوري لمستواك من A1 إلى C2.',
-          boxTitle: 'بنك يضم 7,500 سؤال لكل مستوى', boxText: 'يعتمد نظام تحديد المستوى لدينا على 7,500 سؤال لكل مستوى (CEFR) تغطي القواعد والمفردات والقراءة واللغة الوظيفية. يتكوّن كل نموذج من 25 سؤالًا بنظام الاختيار من متعدد، وفي النهاية تحصل على تقدير لمستواك من A1 إلى C2.',
-          b1: { title: '7,500 سؤال لكل مستوى', text: 'نموذج مختلف من 25 سؤالًا في كل مرة تبدأ فيها الاختبار' },
-          b2: { title: 'تقدير فوري للمستوى', text: 'احصل على نتيجتك النهائية من A1 إلى C2 فور الانتهاء' },
-          b3: { title: 'تقييم احترافي دقيق', text: 'أداة مثالية للمتقدمين والطلاب وتحديد المسار الدراسي المناسب' },
-          start: 'ابدأ الاختبار', submit: 'إرسال الإجابات', new: 'تحميل اختبار آخر'
+          eyebrow: 'اختبار تحديد المستوى', title: 'اختبر مستواك في اللغة الإنجليزية', text: 'اخضع لواحد من 10 اختبارات قصيرة لتقدير مستواك من A1 إلى C2. في كل مرة يبدأ اختبار جديد يتم اختيار نموذج عشوائي وتظهر النتيجة النهائية فورًا.',
+          boxTitle: 'بنك من 10 اختبارات', boxText: 'يعتمد نظام تحديد المستوى لدينا على 10 نماذج عشوائية تشمل القواعد والمفردات والقراءة والاستخدام العملي للغة. اختر الإجابة الأفضل في كل سؤال، وفي النهاية ستحصل على تقدير لمستواك من A1 إلى C2.',
+          b1: { title: '10 نماذج عشوائية', text: 'قد يظهر لك اختبار مختلف في كل مرة' },
+          b2: { title: 'نتيجة فورية', text: 'احصل على تقييم نهائي من A1 إلى C2 فور الانتهاء' },
+          b3: { title: 'أداة فرز احترافية', text: 'مناسبة للمتقدمين والطلاب وقرارات التسكين' },
+          start: 'ابدأ الاختبار', submit: 'إرسال الاختبار', new: 'تحميل اختبار آخر'
         },
-        testimonials: {
-          eyebrow: 'قصص طلابنا وخريجينا',
-          title: 'أصوات الطلاقة والنجاح',
-          text: 'اكتشف كيف حوّل متعلمو أكاديمية +S التردد إلى إنجليزية واثقة وطبيعية في الفصول الدراسية والمسارات المهنية العالمية.',
-          fluentBadge: 'متحدث بطلاقة',
-          proBadge: 'الإنجليزية للأعمال',
-          t1: {
-            name: 'عزيز',
-            role: 'طالب في المرحلة الثانوية · متحدث بطلاقة بالإنجليزية',
-            quote: 'قبل انضمامي إلى أكاديمية +S، كنت أتردد كلما اضطررت للتحدث في الفصل. ومن خلال جلسات Zoom المباشرة، تعلّمت قيادة النقاشات الجماعية وتقديم مشاريعي المدرسية بطلاقة.'
-          },
-          t2: {
-            name: 'مريم',
-            role: 'طالبة في المرحلة الثانوية · متحدثة بطلاقة بالإنجليزية',
-            quote: 'استبدل التوجيه التفاعلي حفظ القواعد الصامت بمحادثات أسبوعية حقيقية. واليوم أتحدث الإنجليزية بشكل طبيعي وبثقة حقيقية.'
-          },
-          t3: {
-            name: 'أسماء',
-            role: 'طالبة في المرحلة الثانوية · متحدثة بطلاقة بالإنجليزية',
-            quote: 'ساعدني التوجيه الفوري من المدرّس حول النطق وبناء الجمل على التعبير عن أفكاري بوضوح وسلاسة باللغة الإنجليزية كل يوم.'
-          },
-          t4: {
-            name: 'نذير',
-            role: 'طالب في المرحلة الثانوية · متحدث بطلاقة بالإنجليزية',
-            quote: 'كنت أفهم الإنجليزية المكتوبة جيدًا لكنني أجد صعوبة في التحدث. أما الآن فأشارك بطلاقة في المناظرات المدرسية والامتحانات الشفوية والمحادثات اليومية.'
-          },
-          t5: {
-            name: 'بلقيس',
-            role: 'طالبة في المرحلة الثانوية · متحدثة بطلاقة بالإنجليزية',
-            quote: 'خلال بضعة أشهر فقط، انتقلت من جمل قصيرة متوترة إلى التحدث بسلاسة وثقة أمام جميع زملائي في المدرسة الثانوية.'
-          },
-          t6: {
-            name: 'وليد',
-            role: 'عالم بيانات · خريج برنامج الإنجليزية للأعمال',
-            quote: 'صقل برنامج الإنجليزية للأعمال طريقتي في عرض نتائج تعلّم الآلة ورؤى تحليل البيانات أمام الشركاء الدوليين، مع مرونة كاملة في مواعيد Zoom تناسب عملي في علم البيانات.'
-          }
-        }
+        titleSuffix: 'أكاديمية إنجليزية راقية عبر الإنترنت',
+        float: { booking: 'حجز حصة الطالب', teacher: 'تقديم طلب المعلم' },
+        wa: {
+          trialQuick: 'مرحبًا S+ English Academy، أرغب في حجز حصة تجريبية مجانية.',
+          bookingMsg: 'مرحبًا، أرغب في حجز حصة لغة إنجليزية مع S+ Academy.',
+          trialConfirm: 'مرحبًا S+ English Academy، حجزت حصة تجريبية مجانية (المرجع: {ref}) ليوم {date} الساعة {time}. الاسم: {name}.'
+        },
+        blog: { eyebrow: 'تعلّم مع S+ Academy', title: 'مدونة تعلّم الإنجليزية', intro: 'أفكار عملية واستراتيجيات دراسة ومحتوى إنجليزي مفيد لدراستك ومسارك المهني وحياتك اليومية.', searchLabel: 'ابحث في المقالات', searchPh: 'ابحث عن مقال أو مهارة أو موضوع…', filterLabel: 'تصفية حسب الموضوع', allTopics: 'كل المواضيع' },
+        legalBack: '← العودة إلى الصفحة الرئيسية'
       }
     };
 
@@ -1960,7 +2910,7 @@
           <h2>3. Payment and Billing</h2>
           <p>All courses require payment before enrollment. Full payment must be completed before the course begins.</p>
           <h2>4. Course Access and Attendance</h2>
-          <ul><li>Zoom access details will be sent via email</li><li>Classes are conducted live at scheduled times</li><li>Regular attendance is required for certificate eligibility</li><li>Students are responsible for stable internet connectivity</li></ul>
+          <ul><li>Live video classroom access details will be sent via email</li><li>Classes are conducted live at scheduled times</li><li>Regular attendance is required for certificate eligibility</li><li>Students are responsible for stable internet connectivity</li></ul>
           <h2>5. User Conduct</h2>
           <ul><li>Behave respectfully during classes</li><li>Follow course guidelines and instructor directions</li><li>Do not record or share sessions without permission</li><li>Avoid harassment or discriminatory behavior</li><li>Maintain professionalism in all communications</li></ul>
           <h2>6. Intellectual Property</h2>
@@ -2031,19 +2981,65 @@
       }
     };
 
-    let currentLang = 'en';
+    let currentLang = window.SplusI18n ? window.SplusI18n.getLang() : (localStorage.getItem('splus-lang') || 'en');
+    let activeLegalKey = null;
 
     function getNested(obj, path) {
       return path.split('.').reduce((acc, key) => acc && acc[key], obj);
     }
 
+    const localizedLegalTitles = {
+      fr: { privacy: 'Politique de confidentialité', terms: 'Conditions générales', refund: 'Politique de remboursement', cookies: 'Politique de cookies' },
+      es: { privacy: 'Política de privacidad', terms: 'Términos y condiciones', refund: 'Política de reembolso', cookies: 'Política de cookies' },
+      pt: { privacy: 'Política de Privacidade', terms: 'Termos e Condições', refund: 'Política de Reembolso', cookies: 'Política de Cookies' },
+      zh: { privacy: '隐私政策', terms: '条款与条件', refund: '退款政策', cookies: 'Cookie 政策' },
+      ar: { privacy: 'سياسة الخصوصية', terms: 'الشروط والأحكام', refund: 'سياسة الاسترجاع', cookies: 'سياسة ملفات تعريف الارتباط' }
+    };
+
+    const localizedLegalBodies = {
+      fr: {
+        privacy: '<p><strong>S+ English Academy</strong> · Date d’entrée en vigueur : janvier 2026</p><p>S+ English Academy s’engage à protéger la confidentialité et les données personnelles de ses étudiants et visiteurs conformément à la loi marocaine n° 09-08. Les informations recueillies (nom, e-mail, téléphone, détails d’inscription) servent uniquement à l’organisation des cours, à l’envoi des accès à notre salle vidéo en direct et au suivi pédagogique. Pour exercer vos droits d’accès, de rectification ou de suppression : contact.englishcourse94@gmail.com (+212 718 613 036).</p>',
+        terms: '<p><strong>S+ English Academy</strong> · Date d’entrée en vigueur : janvier 2026</p><p>En vous inscrivant aux programmes en direct sur le service vidéo de S+ English Academy (Business English, Exam Preparation, Day-to-Day English, Private Tutoring, Speaking Classes), vous acceptez le règlement académique : respect mutuel en séance, ponctualité, interdiction d’enregistrer ou de diffuser les cours sans autorisation et utilisation personnelle du matériel pédagogique. Droit applicable : lois du Royaume du Maroc.</p>',
+        refund: '<p><strong>S+ English Academy</strong> · Date d’entrée en vigueur : janvier 2026</p><p>Un remboursement intégral est accordé pour toute demande envoyée à contact.englishcourse94@gmail.com dans les 7 jours suivant l’inscription et avant la première séance, ou en cas d’annulation d’une cohorte par l’académie. Après le début des cours ou pour les séances particulières déjà dispensées, un crédit transférable de 12 mois ou un remboursement partiel de 50 % sous 7 jours peut être étudié.</p>',
+        cookies: '<p><strong>S+ English Academy</strong> · Date d’entrée en vigueur : janvier 2026</p><p>Ce site utilise des cookies essentiels et des préférences locales (dont la langue choisie et l’historique local des tests) pour mémoriser votre session, sécuriser les formulaires et améliorer votre expérience de navigation. Vous pouvez gérer les cookies à tout moment dans les paramètres de votre navigateur.</p>'
+      },
+      es: {
+        privacy: '<p><strong>S+ English Academy</strong> · Fecha de vigencia: enero de 2026</p><p>S+ English Academy protege la privacidad y los datos personales de sus estudiantes y visitantes conforme a la Ley marroquí n.º 09-08. Los datos recopilados (nombre, correo, teléfono e inscripción) se utilizan exclusivamente para gestionar tus clases, enviarte los enlaces de nuestra sala de video en vivo y acompañarte en tu aprendizaje. Contacto de privacidad: contact.englishcourse94@gmail.com (+212 718 613 036).</p>',
+        terms: '<p><strong>S+ English Academy</strong> · Fecha de vigencia: enero de 2026</p><p>Al utilizar este sitio web e inscribirte en los cursos en vivo a través del servicio de video de S+ English Academy, aceptas nuestras normas de conducta respetuosa, puntualidad, uso exclusivamente personal del material didáctico y prohibición de grabar las sesiones sin permiso. Legislación aplicable: leyes de Marruecos.</p>',
+        refund: '<p><strong>S+ English Academy</strong> · Fecha de vigencia: enero de 2026</p><p>Puedes solicitar un reembolso completo escribiendo a contact.englishcourse94@gmail.com dentro de los 7 días posteriores a la inscripción y antes de la primera clase, o si la academia cancela un grupo. Las solicitudes aprobadas se procesan en 5 a 10 días hábiles; también ofrecemos crédito válido por 12 meses para reprogramar tu curso.</p>',
+        cookies: '<p><strong>S+ English Academy</strong> · Fecha de vigencia: enero de 2026</p><p>Utilizamos cookies esenciales y almacenamiento de preferencias para recordar tu idioma seleccionado, mantener tu sesión segura y mejorar el rendimiento del sitio. Puedes configurar o eliminar las cookies desde los ajustes de tu navegador.</p>'
+      },
+      pt: {
+        privacy: '<p><strong>S+ English Academy</strong> · Data de vigência: janeiro de 2026</p><p>A S+ English Academy compromete-se a proteger os dados pessoais de alunos e visitantes em conformidade com a Lei Marroquina n.º 09-08. As informações fornecidas (nome, e-mail, telefone e programa escolhido) são usadas apenas para organizar suas aulas ao vivo, enviar os acessos ao nosso serviço de vídeo e oferecer suporte acadêmico. Contato: contact.englishcourse94@gmail.com (+212 718 613 036).</p>',
+        terms: '<p><strong>S+ English Academy</strong> · Data de vigência: janeiro de 2026</p><p>Ao utilizar o site e matricular-se nos programas ao vivo pelo serviço de vídeo da S+ English Academy, você concorda com o código de conduta respeitosa, uso estritamente pessoal dos materiais didáticos e proibição de gravação sem autorização. Estes termos são regidos pelas leis de Marrocos.</p>',
+        refund: '<p><strong>S+ English Academy</strong> · Data de vigência: janeiro de 2026</p><p>O reembolso integral é elegível para pedidos feitos em até 7 dias após a matrícula e antes da primeira aula, ou em caso de cancelamento pela academia. Solicitações devem ser enviadas para contact.englishcourse94@gmail.com e são analisadas em até 3 dias úteis.</p>',
+        cookies: '<p><strong>S+ English Academy</strong> · Data de vigência: janeiro de 2026</p><p>Utilizamos cookies essenciais e armazenamento de preferências para lembrar o idioma escolhido, proteger os formulários e melhorar a navegação. Você pode gerenciar ou desativar cookies nas configurações do seu navegador.</p>'
+      },
+      zh: {
+        privacy: '<p><strong>S+ English Academy</strong> · 生效日期：2026 年 1 月</p><p>S+ English Academy 严格遵守摩洛哥第 09-08 号个人数据保护法，妥善保护学员与访客的隐私信息。您提交的姓名、邮箱、电话与课程选择仅用于课程安排、网站实时视频课堂通知与学术支持。如需查询、更正或删除个人数据，请联系 contact.englishcourse94@gmail.com（+212 718 613 036）。</p>',
+        terms: '<p><strong>S+ English Academy</strong> · 生效日期：2026 年 1 月</p><p>使用 S+ English Academy 网站并报名直播课程即表示您同意遵守课堂礼仪规范、仅限个人学习使用课程资料，未经许可不得录制或传播课程内容。本条款受摩洛哥法律管辖。</p>',
+        refund: '<p><strong>S+ English Academy</strong> · 生效日期：2026 年 1 月</p><p>在报名后 7 天内且首次正式课程开始前向 contact.englishcourse94@gmail.com 提交申请，或因学院取消班级，可获得全额退款。批准的退款将在 5–10 个工作日内退回原支付渠道，亦可转为 12 个月有效的课程学分。</p>',
+        cookies: '<p><strong>S+ English Academy</strong> · 生效日期：2026 年 1 月</p><p>本网站使用必要 Cookie 与语言偏好存储，以记住您选择的语言界面、保障表单安全并优化浏览体验。您可随时在浏览器设置中管理或清除 Cookie。</p>'
+      },
+      ar: {
+        privacy: '<p><strong>S+ English Academy</strong> · تاريخ السريان: يناير 2026</p><p>تلتزم أكاديمية S+ English Academy بحماية خصوصية وبيانات الطلاب والزوار وفقًا للقانون المغربي رقم 09-08. تُستخدم البيانات المقدّمة (الاسم، البريد الإلكتروني، الهاتف، وتفاصيل البرنامج) حصرًا لتنسيق الدروس المباشرة عبر خدمة الفيديو في الموقع والمتابعة الأكاديمية. للتواصل بشأن الخصوصية: contact.englishcourse94@gmail.com (+212 718 613 036).</p>',
+        terms: '<p><strong>S+ English Academy</strong> · تاريخ السريان: يناير 2026</p><p>باستخدام موقع أكاديمية S+ English Academy والتسجيل في برامجنا المباشرة عبر خدمة الفيديو المدمجة في الموقع، فإنك توافق على الالتزام بالسلوك المحترم أثناء الحصص، والاستخدام الشخصي فقط للمحتوى التعليمي، وعدم تسجيل الحصص دون إذن مسبق. تخضع هذه الشروط لقوانين المملكة المغربية.</p>',
+        refund: '<p><strong>S+ English Academy</strong> · تاريخ السريان: يناير 2026</p><p>يحق للطلبة استرداد المبلغ كاملًا عند إرسال طلب إلى contact.englishcourse94@gmail.com خلال 7 أيام من التسجيل وقبل حضور الحصة الأولى، أو في حال إلغاء المجموعة من قِبل الأكاديمية. كما يمكن تحويل الرصيد لدورة لاحقة خلال 12 شهرًا.</p>',
+        cookies: '<p><strong>S+ English Academy</strong> · تاريخ السريان: يناير 2026</p><p>نستخدم ملفات تعريف الارتباط الأساسية وتخزين التفضيلات لحفظ لغتك المختارة وحماية الجلسات وتحسين تجربة التصفح. يمكنك إدارة ملفات تعريف الارتباط أو تعطيلها من إعدادات المتصفح.</p>'
+      }
+    };
+
     function applyTranslations(lang) {
-      currentLang = lang;
-      const locale = translations[lang] || translations.en;
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-      const rtl = lang === 'ar';
-      document.body.classList.toggle('rtl', rtl);
-      document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      currentLang = (translations[lang] ? lang : 'en');
+      const locale = translations[currentLang] || translations.en;
+      if (window.SplusI18n) {
+        window.SplusI18n.setLang(currentLang, { silent: true });
+      } else {
+        document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : currentLang;
+        const rtl = currentLang === 'ar';
+        document.body.classList.toggle('rtl', rtl);
+        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -2057,21 +3053,59 @@
         if (value) el.placeholder = value;
       });
 
-      document.title = (locale.brandName || 'S+ Academy') + ' | Elite Online English Academy';
+      document.querySelectorAll('[data-i18n-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-label');
+        const value = getNested(locale, key);
+        if (value) {
+          el.setAttribute('data-label', value);
+          el.setAttribute('aria-label', value);
+        }
+      });
+
+      const ftQuickWa = document.getElementById('ftQuickWhatsappLink');
+      if (ftQuickWa && locale.wa?.trialQuick) {
+        ftQuickWa.href = `https://wa.me/212718613036?text=${encodeURIComponent(locale.wa.trialQuick)}`;
+      }
+      const bookWa = document.getElementById('bookingWhatsappLink');
+      if (bookWa && locale.wa?.bookingMsg) {
+        bookWa.href = `https://wa.me/212718613036?text=${encodeURIComponent(locale.wa.bookingMsg)}`;
+      }
+
+      if (window.SplusI18n) {
+        window.SplusI18n.syncLinks(document, currentLang);
+      }
+
+      document.title = (locale.brandName || 'S+ Academy') + ' | ' + (locale.titleSuffix || 'Elite Online English Academy');
+
+      if (activeLegalKey && !document.getElementById('legalPages')?.classList.contains('hidden')) {
+        showLegalPage(activeLegalKey);
+      }
+
+      window.dispatchEvent(new CustomEvent('splus:langchange', { detail: { lang: currentLang } }));
     }
 
     function showLegalPage(key) {
       const content = legalPages[key];
       if (!content) return;
+      activeLegalKey = key;
+      const locale = translations[currentLang] || translations.en;
       document.getElementById('siteContent').classList.add('hidden');
       const wrap = document.getElementById('legalPages');
       const panel = document.getElementById('legalContent');
-      panel.innerHTML = content.html;
+      const backBtnHtml = `<p style="margin:0 0 18px;"><button type="button" class="btn btn-outline" id="legalBackBtn">${locale.legalBack || '← Back to Homepage'}</button></p>`;
+      if (currentLang !== 'en' && localizedLegalBodies[currentLang]?.[key]) {
+        const locTitle = localizedLegalTitles[currentLang]?.[key] || content.title;
+        panel.innerHTML = `${backBtnHtml}<h1>${locTitle}</h1>${localizedLegalBodies[currentLang][key]}`;
+      } else {
+        panel.innerHTML = `${backBtnHtml}${content.html}`;
+      }
+      document.getElementById('legalBackBtn')?.addEventListener('click', hideLegalPage);
       wrap.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function hideLegalPage() {
+      activeLegalKey = null;
       document.getElementById('legalPages').classList.add('hidden');
       document.getElementById('siteContent').classList.remove('hidden');
     }
@@ -2092,10 +3126,166 @@
       if (!location.hash || location.hash === '#home') hideLegalPage();
     });
 
-    const savedLang = localStorage.getItem('splus-lang') || 'en';
+    const savedLang = currentLang;
     document.getElementById('languageSelect').value = savedLang;
     applyTranslations(savedLang);
+
+    const heroVideo = document.getElementById('heroLaunchVideo');
+    const heroVideoOverlay = document.getElementById('heroVideoOverlay');
+    if (heroVideo && heroVideoOverlay) {
+      heroVideo.load();
+      heroVideoOverlay.addEventListener('click', () => {
+        heroVideoOverlay.hidden = true;
+        heroVideo.play().catch(() => {});
+      });
+      heroVideo.addEventListener('play', () => {
+        heroVideoOverlay.hidden = true;
+      });
+      heroVideo.addEventListener('ended', () => {
+        heroVideoOverlay.hidden = false;
+      });
+    }
+
+    // Book a Free Trial Lesson handler (persists directly to /api/free-trials)
+    (function initFreeTrialBookingForm() {
+      const form = document.getElementById('freeTrialForm');
+      const formContainer = document.getElementById('ftFormContainer');
+      const successBox = document.getElementById('ftSuccessBox');
+      const statusEl = document.getElementById('ftStatus');
+      const submitBtn = document.getElementById('ftSubmitBtn');
+      const dateInput = document.getElementById('ftDate');
+      const successRefEl = document.getElementById('ftSuccessRef');
+      const successDetailsEl = document.getElementById('ftSuccessDetails');
+      const whatsappLinkEl = document.getElementById('ftWhatsappConfirmLink');
+      const anotherBtn = document.getElementById('ftBookAnotherBtn');
+      if (!form) return;
+
+      const todayDate = new Date();
+      const formatYmd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const todayIso = formatYmd(todayDate);
+      const tomorrowDate = new Date(todayDate);
+      tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+      if (dateInput) {
+        dateInput.min = todayIso;
+        if (!dateInput.value) dateInput.value = formatYmd(tomorrowDate);
+      }
+
+      const getTrialCopy = (key, fallback) => {
+        const locale = translations[currentLang] || translations.en;
+        return getNested(locale, `trial.${key}`) || fallback;
+      };
+
+      const renderSafeDetailRow = (label, value) => {
+        const row = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}: `;
+        row.appendChild(strong);
+        row.appendChild(document.createTextNode(String(value || '—')));
+        return row;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.classList.remove('is-error');
+        }
+
+        const fullName = String(document.getElementById('ftFullName')?.value || '').trim();
+        const email = String(document.getElementById('ftEmail')?.value || '').trim();
+        const phone = String(document.getElementById('ftPhone')?.value || '').trim();
+        const learnerGroup = String(document.getElementById('ftGroup')?.value || 'Adults');
+        const program = String(document.getElementById('ftProgram')?.value || 'General Trial Assessment');
+        const estimatedLevel = String(document.getElementById('ftLevel')?.value || 'Not sure yet');
+        const preferredDate = String(dateInput?.value || '').trim();
+        const preferredTime = String(document.getElementById('ftTime')?.value || '').trim();
+        const goals = String(document.getElementById('ftGoals')?.value || '').trim();
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Casablanca';
+
+        if (fullName.length < 2 || !email || !phone || !preferredDate || !preferredTime) {
+          if (statusEl) {
+            statusEl.textContent = getTrialCopy('errorGeneric', 'Please fill in your name, email, phone, preferred date, and time.');
+            statusEl.classList.add('is-error');
+          }
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusEl) statusEl.textContent = getTrialCopy('submitting', 'Booking your free trial lesson...');
+
+        try {
+          const resp = await fetch('/api/free-trials', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fullName,
+              email,
+              phone,
+              learnerGroup,
+              program,
+              estimatedLevel,
+              preferredDate,
+              preferredTime,
+              timezone,
+              goals,
+              source: 'website'
+            })
+          });
+          const payload = await resp.json().catch(() => ({}));
+          if (!resp.ok || !payload?.ok) {
+            throw new Error(payload?.error || getTrialCopy('errorGeneric', 'Unable to submit booking. Please check your details.'));
+          }
+
+          const trial = payload.trial || {};
+          if (successRefEl) successRefEl.textContent = trial.reference || 'FT-NEW';
+          if (successDetailsEl) {
+            successDetailsEl.textContent = '';
+            successDetailsEl.appendChild(renderSafeDetailRow(getTrialCopy('labelName', 'Full Name'), trial.fullName || fullName));
+            successDetailsEl.appendChild(renderSafeDetailRow(getTrialCopy('labelEmail', 'Email Address'), trial.email || email));
+            successDetailsEl.appendChild(renderSafeDetailRow(getTrialCopy('labelProgram', 'Program of Interest'), trial.program || program));
+            successDetailsEl.appendChild(renderSafeDetailRow(getTrialCopy('labelGroup', 'Learner Age Group'), trial.learnerGroup || learnerGroup));
+            successDetailsEl.appendChild(renderSafeDetailRow(
+              getTrialCopy('labelDate', 'Preferred Date'),
+              `${trial.preferredDate || preferredDate} · ${trial.preferredTime || preferredTime} (${trial.timezone || timezone})`
+            ));
+          }
+          if (whatsappLinkEl) {
+            const locale = translations[currentLang] || translations.en;
+            const tpl = locale.wa?.trialConfirm || 'Hello S+ English Academy, I booked a free trial lesson (Ref: {ref}) for {date} at {time}. Name: {name}.';
+            const waText = tpl
+              .replace('{ref}', trial.reference || '')
+              .replace('{date}', trial.preferredDate || preferredDate)
+              .replace('{time}', trial.preferredTime || preferredTime)
+              .replace('{name}', trial.fullName || fullName);
+            whatsappLinkEl.href = `https://wa.me/212718613036?text=${encodeURIComponent(waText)}`;
+          }
+
+          if (formContainer) formContainer.hidden = true;
+          if (successBox) successBox.hidden = false;
+          if (statusEl) statusEl.textContent = '';
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = err.message || getTrialCopy('errorGeneric', 'Could not complete your free trial request.');
+            statusEl.classList.add('is-error');
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+
+      anotherBtn?.addEventListener('click', () => {
+        form.reset();
+        if (dateInput) dateInput.value = formatYmd(tomorrowDate);
+        if (successBox) successBox.hidden = true;
+        if (formContainer) formContainer.hidden = false;
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.classList.remove('is-error');
+        }
+      });
+    })();
   </script>
+
   <script type="module" src="js/newsletter.js"></script>
   <script src="js/blog.js" defer></script>
 </body>

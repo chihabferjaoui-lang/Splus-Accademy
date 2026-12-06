@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>S+ English Academy | Booking Assistant</title>
   <meta name="description" content="Book your class with S+ English Academy. Choose the right program, select your date and time, and receive a PDF confirmation with a reference number." />
+  <script src="js/site-i18n.js"></script>
   <style>
     :root {
       --bg: #f6f6fb;
@@ -32,6 +33,8 @@
       background: linear-gradient(135deg, #f7f8fd 0%, #f3f5ff 30%, #f9fbff 100%);
       line-height: 1.6;
     }
+    body.rtl { direction: rtl; text-align: right; }
+    body.rtl .choice-btn, body.rtl .bubble.bot { text-align: right; }
 
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
@@ -430,30 +433,42 @@
     <div class="container nav">
       <a class="brand" href="index.html">
         <img src="logo.png" alt="S+ English Academy logo" onerror="this.src='S+ Eng Academy.png'" />
-        <span>S+ Academy</span>
+        <span data-i18n="brandName">S+ Academy</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#programs">Programs</a>
-        <a href="booking.html" class="active">Book a Class</a>
-        <a href="apply.html">Apply</a>
-        <a href="test.html">Test Your Level</a>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#about" data-i18n="nav.about">About</a>
+        <a href="index.html#programs" data-i18n="nav.programs">Programs</a>
+        <a href="booking.html" class="active" data-i18n="nav.book">Book a Class</a>
+        <a href="apply.html" data-i18n="nav.apply">Apply</a>
+        <a href="student-login.html" data-i18n="nav.studentLogin">Student Login</a>
+        <a href="test.html" data-i18n="nav.test">Test Your Level</a>
       </nav>
-      <a class="btn btn-primary" href="test.html">Test Your Level</a>
+      <div class="nav-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="test.html" data-i18n="nav.test">Test Your Level</a>
+        <select id="languageSelect" aria-label="Language" style="border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 12px;font-weight:600;color:var(--text);cursor:pointer;">
+          <option value="en">US English</option>
+          <option value="fr">FR Français</option>
+          <option value="es">ES Español</option>
+          <option value="pt">PT Português</option>
+          <option value="zh">CN 中文</option>
+          <option value="ar">SA العربية</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Booking Assistant</div>
-        <h1>Book the right English program with clarity and confidence.</h1>
-        <p class="lead">No clutter. No long forms. Just a premium guided booking assistant that helps students choose the right program, pick a preferred date and time, and confirm a booking request in minutes.</p>
-        <p class="sub">Every request is securely recorded with a unique reference number. S+ Academy will contact you to confirm availability and next steps.</p>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Booking Assistant</div>
+        <h1 data-i18n="hero.title">Book the right English program with clarity and confidence.</h1>
+        <p class="lead" data-i18n="hero.lead">No clutter. No long forms. Just a premium guided booking assistant that helps students choose the right program, pick a preferred date and time, and confirm a booking request in minutes.</p>
+        <p class="sub" data-i18n="hero.sub">Every request is securely recorded with a unique reference number. S+ Academy will contact you to confirm availability and next steps.</p>
         <div class="hero-actions">
-          <a href="#assistant" class="btn btn-primary">Start Booking</a>
-          <a href="index.html#programs" class="btn btn-outline">View Programs</a>
+          <a href="#assistant" class="btn btn-primary" id="heroFreeTrialBtn" data-i18n="hero.ctaTrial">Book a Free Trial Lesson</a>
+          <a href="#assistant" class="btn btn-outline" data-i18n="hero.ctaRegular">Regular Booking</a>
+          <a href="index.html#programs" class="btn btn-outline" data-i18n="hero.ctaPrograms">View Programs</a>
         </div>
       </div>
       <div class="hero-media">
@@ -465,14 +480,14 @@
   <section>
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">How it Works</div>
-        <h2>Three elegant steps to reserve your session</h2>
-        <p>Students are guided through a simple conversation flow instead of filling in cold, static forms. The process feels premium, personal, and mobile-friendly.</p>
+        <div class="eyebrow" data-i18n="how.eyebrow">How it Works</div>
+        <h2 data-i18n="how.title">Three elegant steps to reserve your session</h2>
+        <p data-i18n="how.text">Students are guided through a simple conversation flow instead of filling in cold, static forms. The process feels premium, personal, and mobile-friendly.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">1</div><strong>Choose the right program</strong><span>Select the program that best matches your goals and current level.</span></div>
-        <div class="step"><div class="num">2</div><strong>Select your date & time</strong><span>Pick any future day and any time that fits your schedule.</span></div>
-        <div class="step"><div class="num">3</div><strong>Confirm & receive PDF</strong><span>Get a PDF confirmation with a reference number and email instructions.</span></div>
+        <div class="step"><div class="num">1</div><strong data-i18n="how.s1Title">Choose the right program</strong><span data-i18n="how.s1Text">Select the program that best matches your goals and current level.</span></div>
+        <div class="step"><div class="num">2</div><strong data-i18n="how.s2Title">Select your date & time</strong><span data-i18n="how.s2Text">Pick any future day and any time that fits your schedule.</span></div>
+        <div class="step"><div class="num">3</div><strong data-i18n="how.s3Title">Confirm & receive PDF</strong><span data-i18n="how.s3Text">Get a PDF confirmation with a reference number and email instructions.</span></div>
       </div>
     </div>
   </section>
@@ -480,16 +495,16 @@
   <section>
     <div class="container value-grid">
       <div class="value-box">
-        <h3>Guided booking, not plain forms</h3>
-        <p>The page markets the service first, then opens an elegant assistant that walks the user step by step.</p>
+        <h3 data-i18n="values.v1Title">Guided booking, not plain forms</h3>
+        <p data-i18n="values.v1Text">The page markets the service first, then opens an elegant assistant that walks the user step by step.</p>
       </div>
       <div class="value-box">
-        <h3>Real date and time selection</h3>
-        <p>Students can now choose an actual calendar date and any preferred class time directly inside the assistant.</p>
+        <h3 data-i18n="values.v2Title">Real date and time selection</h3>
+        <p data-i18n="values.v2Text">Students can now choose an actual calendar date and any preferred class time directly inside the assistant.</p>
       </div>
       <div class="value-box">
-        <h3>Aligned with your brand colors</h3>
-        <p>The whole experience uses the purple, blue, and teal palette from your S+ English Academy logo for a consistent identity.</p>
+        <h3 data-i18n="values.v3Title">Aligned with your brand colors</h3>
+        <p data-i18n="values.v3Text">The whole experience uses the purple, blue, and teal palette from your S+ English Academy logo for a consistent identity.</p>
       </div>
     </div>
   </section>
@@ -497,15 +512,15 @@
   <section id="assistant">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">Interactive Experience</div>
-        <h2>Your live booking assistant</h2>
-        <p>This assistant securely records an unconfirmed booking request. S+ Academy will review your preferred date and time and contact you to confirm availability.</p>
+        <div class="eyebrow" data-i18n="assist.eyebrow">Interactive Experience</div>
+        <h2 data-i18n="assist.title">Your live booking assistant</h2>
+        <p data-i18n="assist.text">This assistant securely records an unconfirmed booking request. S+ Academy will review your preferred date and time and contact you to confirm availability.</p>
       </div>
 
       <div class="assistant-shell">
         <div class="assistant-top">
-          <h3>S+ Booking Assistant</h3>
-          <p>Choose your program • Select your preferred date and time • Confirm your booking</p>
+          <h3 data-i18n="assist.boxTitle">S+ Booking Assistant</h3>
+          <p data-i18n="assist.boxSub">Choose your program • Select your preferred date and time • Confirm your booking</p>
         </div>
         <div class="assistant-body">
           <div class="messages" id="messages"></div>
@@ -520,36 +535,837 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h4>S+ Academy</h4>
-          <p>An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
+          <h4 data-i18n="brandName">S+ Academy</h4>
+          <p data-i18n="footer.about">An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4 data-i18n="footer.quick">Quick Links</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#programs">Programs</a></li>
-            <li><a href="test.html">Test Your Level</a></li>
-            <li><a href="teacher-apply.html">Teacher Application</a></li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="index.html#programs" data-i18n="nav.programs">Programs</a></li>
+            <li><a href="test.html" data-i18n="nav.test">Test Your Level</a></li>
+            <li><a href="teacher-apply.html" data-i18n="footer.teacherApp">Teacher Application</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
-          <p><strong>Email:</strong><br>contact.englishcourse94@gmail.com</p>
-          <p><strong>Phone / WhatsApp:</strong><br>+212 718 613 036</p>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <p><strong data-i18n="footer.email">Email:</strong><br>contact.englishcourse94@gmail.com</p>
+          <p><strong data-i18n="footer.phone">Phone / WhatsApp:</strong><br>+212 718 613 036</p>
         </div>
       </div>
       <div class="bottom">
-        <span>© 2026 S+ English Academy. All rights reserved.</span>
-        <span>Live via Zoom</span>
+        <span data-i18n="footer.copy">© 2026 S+ English Academy. All rights reserved.</span>
       </div>
     </div>
   </footer>
 
+  <script src="js/supabase-config.js"></script>
   <script type="module">
-    import { submitPublicRequest } from "./js/public-submissions.js";
+    import { submitPublicRequest } from "./js/public-submissions.js?v=20261201a";
+    import { backendConfigured, getSignedInUser, getSupabaseClient } from "./js/supabase-client.js";
+
+    const bookingDict = {
+      en: {
+        brandName: 'S+ Academy',
+        pageTitle: 'S+ English Academy | Booking Assistant',
+        nav: { home: 'Home', about: 'About', programs: 'Programs', book: 'Book a Class', apply: 'Apply', studentLogin: 'Student Login', test: 'Test Your Level' },
+        hero: {
+          eyebrow: 'Booking Assistant',
+          title: 'Book the right English program with clarity and confidence.',
+          lead: 'No clutter. No long forms. Just a premium guided booking assistant that helps students choose the right program, pick a preferred date and time, and confirm a booking request in minutes.',
+          sub: 'Every request is securely recorded with a unique reference number. S+ Academy will contact you to confirm availability and next steps.',
+          ctaTrial: 'Book a Free Trial Lesson',
+          ctaRegular: 'Regular Booking',
+          ctaPrograms: 'View Programs'
+        },
+        how: {
+          eyebrow: 'How it Works',
+          title: 'Three elegant steps to reserve your session',
+          text: 'Students are guided through a simple conversation flow instead of filling in cold, static forms. The process feels premium, personal, and mobile-friendly.',
+          s1Title: 'Choose the right program',
+          s1Text: 'Select the program that best matches your goals and current level.',
+          s2Title: 'Select your date & time',
+          s2Text: 'Pick any future day and any time that fits your schedule.',
+          s3Title: 'Confirm & receive PDF',
+          s3Text: 'Get a PDF confirmation with a reference number and email instructions.'
+        },
+        values: {
+          v1Title: 'Guided booking, not plain forms',
+          v1Text: 'The page markets the service first, then opens an elegant assistant that walks the user step by step.',
+          v2Title: 'Real date and time selection',
+          v2Text: 'Students can now choose an actual calendar date and any preferred class time directly inside the assistant.',
+          v3Title: 'Aligned with your brand colors',
+          v3Text: 'The whole experience uses the purple, blue, and teal palette from your S+ English Academy logo for a consistent identity.'
+        },
+        assist: {
+          eyebrow: 'Interactive Experience',
+          title: 'Your live booking assistant',
+          text: 'This assistant securely records an unconfirmed booking request. S+ Academy will review your preferred date and time and contact you to confirm availability.',
+          boxTitle: 'S+ Booking Assistant',
+          boxSub: 'Choose your program • Select your preferred date and time • Confirm your booking'
+        },
+        footer: {
+          about: 'An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.',
+          quick: 'Quick Links', teacherApp: 'Teacher Application', contact: 'Contact', email: 'Email:', phone: 'Phone / WhatsApp:',
+          copy: '© 2026 S+ English Academy. All rights reserved.'
+        },
+        bot: {
+          welcomeBack: 'Welcome back{name}! You are signed in with your verified account ({email}). You can book directly from your student profile or reserve a free trial lesson below.',
+          readyTitle: 'Ready to book your class',
+          readyText: 'Choose whether to open booking inside your student profile, book a free 50-minute trial lesson, or continue here.',
+          bookInProfile: 'Book in My Student Profile',
+          continueHere: 'Continue Here',
+          freeTrialBtn: 'Book a Free Trial (0 MAD)',
+          welcomeGuest: 'Welcome to S+ Academy! Would you like to book a Free Trial Lesson (no account required), or book a paid program with your student account?',
+          freeTrialTitle: 'Book a Free Trial Lesson (0 MAD)',
+          freeTrialSub: '50-minute live 1-on-1 video class on our website with a teacher & level assessment — no account needed',
+          hasAccYes: 'Yes, I already have an account',
+          hasAccYesSub: 'Log in to book your session from your student profile',
+          hasAccNo: 'No, I don’t have an account',
+          hasAccNoSub: 'Create a real account, verify your email code, and log in',
+          hasAccReply: 'Yes, I have an account',
+          hasAccMsg: 'Great! Sign in to your verified student account and we will take you straight to the booking section in your student profile.',
+          signInTitle: 'Sign in to book your class',
+          signInSub: 'Once you log in, you can submit and track your class bookings directly from your student profile.',
+          signInOpen: 'Sign In & Open Student Booking',
+          back: 'Back',
+          noAccReply: 'No, I don’t have an account',
+          noAccMsg: 'To book a paid class, please create an S+ Academy student account using a real email address. Or you can book a free trial lesson right away with no account required.',
+          createAccTitle: 'Create your student account & log in',
+          createAccSteps: '1. Enter your name, real email, and password.<br>2. Enter the verification code sent to your inbox.<br>3. Log in and book your session inside your student profile.',
+          createVerifyBtn: 'Create Account & Verify Email',
+          alreadyCreatedBtn: 'Already created? Sign In',
+          ftIntro: 'Awesome! Enter your details and preferred date/time below to book your 50-minute free live English trial lesson.',
+          ftCardTitle: 'Book Your Free Trial Lesson (0 MAD)',
+          ftCardSub: 'Meet a real S+ English Academy teacher 1-on-1 via our built-in live video service, get your level evaluated, and receive a tailored learning plan.',
+          ftNameLbl: 'Full Name *', ftNamePh: 'e.g. Youssef El Amrani',
+          ftEmailLbl: 'Email Address *', ftEmailPh: 'name@example.com',
+          ftPhoneLbl: 'Phone / WhatsApp *', ftPhonePh: '+212 600 000 000',
+          ftGroupLbl: 'Student Age Group',
+          ftProgLbl: 'Program of Interest',
+          ftLevelLbl: 'Current English Level',
+          ftDateLbl: 'Preferred Date *', ftTimeLbl: 'Preferred Time *',
+          ftGoalsLbl: 'Learning Goals (optional)', ftGoalsPh: 'e.g. Speak confidently in job interviews, prepare for IELTS, or help my child build fluency...',
+          ftSubmit: 'Book My Free Trial Lesson',
+          ftErrName: 'Please enter your full name (at least 2 characters).',
+          ftErrDate: 'Please select today or a future date.',
+          ftReserving: 'Reserving your free trial lesson...',
+          ftBookedMsg: 'Your free trial lesson is booked! Reference: {ref}. Our team will send your live video classroom link via WhatsApp/email shortly.',
+          ftReservedTitle: 'Free Trial Reserved (0 MAD)',
+          ftRefLbl: 'Reference:', ftStudentLbl: 'Student:', ftProgSummaryLbl: 'Program:', ftSlotLbl: 'Requested Slot:', ftAt: 'at',
+          ftAnother: 'Book Another Free Trial',
+          chooseProg: 'Let’s choose the program that best matches your goal.',
+          chooseDate: 'Great choice. Please choose your preferred class date from the calendar below.',
+          selectDateTitle: 'Select your class date', dateLbl: 'Date', dateHelp: 'You can choose any date from today onward.', continueBtn: 'Continue',
+          errDateEmpty: 'Please choose a date.', errDatePast: 'Past dates cannot be selected. Please choose today or a future date.',
+          chooseTime: 'Perfect. Now choose any time that works best for you.',
+          selectTimeTitle: 'Select your preferred time', timeLbl: 'Time', timeHelp: 'You may choose any time you prefer.', errTimeEmpty: 'Please choose a time.',
+          reviewMsg: 'Please review your booking details below. If everything looks correct, confirm to continue.',
+          summaryProg: 'Program:', summaryPrice: 'Price:', summaryDate: 'Date:', summaryTime: 'Time:',
+          confirmBtn: 'Confirm', restartBtn: 'Start Over',
+          askName: 'To generate your PDF confirmation, please enter your full name.',
+          fullNameLbl: 'Full name', fullNamePh: 'Your full name', errNameEmpty: 'Please enter your full name.',
+          askEmail: 'Please enter your verified account email address.',
+          emailLbl: 'Email address', errEmailInvalid: 'Please enter a valid email address.',
+          askPhone: 'Finally, enter your phone or WhatsApp number.',
+          phoneLbl: 'Phone / WhatsApp', errPhoneEmpty: 'Please enter your phone number.',
+          submitBookingBtn: 'Submit Booking Request',
+          submittingBooking: 'Submitting your booking request...',
+          receivedMsg: 'Your booking request was received. Reference number: {ref}. S+ Academy will contact you to confirm availability.',
+          statusLbl: 'Status:', statusVal: 'Request received — not yet confirmed',
+          startNewBooking: 'Start New Booking',
+          receiptReady: 'Booking request receipt ready',
+          receiptRecorded: 'Your request is recorded with reference number <strong>{ref}</strong>.',
+          receiptRecords: 'You may print or save this receipt for your records. You do not need to email it to S+ Academy.',
+          printPdfBtn: 'Print / Save receipt', contactAcademy: 'Contact Academy',
+          receiptNote: 'The receipt includes your unique reference number. Your booking is not confirmed or paid.',
+          popupErr: 'Please allow pop-ups to view or print your booking confirmation.',
+          pdfTitle: 'Booking Request Receipt', pdfWatermark: 'REQUEST RECEIVED • NOT YET CONFIRMED', pdfDetails: 'Your Booking Details',
+          pdfGenerated: 'Document generated on', pdfNextStep: 'Next step:', pdfNextBody: 'Your request has been recorded. S+ Academy will contact you to confirm availability and explain the next steps. This request is not a confirmed or paid enrollment.',
+          groups: ['Kids (7–11)', 'Middle School (12–14)', 'High School (15–17)', 'University Student', 'Adult / Professional'],
+          ftPrograms: ['General Fluency', 'Business English', 'Exam Preparation (IELTS / TOEFL)', 'Kids & Teens English', 'Speaking & Conversation'],
+          levels: ['Not sure yet (Assess during trial)', 'Beginner (A1–A2)', 'Intermediate (B1–B2)', 'Advanced (C1–C2)'],
+          programs: [
+            { slug: 'business-english', name: 'Business English', mad: 'MAD 800', usd: '$80', text: 'For professionals seeking stronger international communication and executive presence.' },
+            { slug: 'exam-preparation', name: 'Exam Preparation', mad: 'MAD 500', usd: '$50', text: 'Targeted preparation for major English proficiency exams and academic goals.' },
+            { slug: 'day-to-day-english', name: 'Day-to-Day English', mad: 'MAD 600', usd: '$60', text: 'Build confidence in real conversation for daily, social, and work situations.' },
+            { slug: 'private-tutoring', name: 'Private Tutoring', mad: 'MAD 350', usd: '$35', text: 'One-to-one coaching tailored to your pace, level, and personal objectives.' },
+            { slug: 'speaking-classes', name: 'Speaking Classes', mad: 'Contact for pricing', usd: '', text: 'Focused speaking practice to help students become clear, confident, and fluent.' }
+          ]
+        }
+      },
+      fr: {
+        brandName: 'S+ Academy',
+        pageTitle: 'S+ English Academy | Assistant de réservation',
+        nav: { home: 'Accueil', about: 'À propos', programs: 'Programmes', book: 'Réserver un cours', apply: 'Postuler', studentLogin: 'Connexion étudiant', test: 'Tester votre niveau' },
+        hero: {
+          eyebrow: 'Assistant de réservation',
+          title: 'Réservez le bon programme d’anglais avec clarté et confiance.',
+          lead: 'Sans formulaires interminables. Notre assistant guidé vous aide à choisir le programme idéal, sélectionner votre date et horaire, et confirmer votre demande en quelques minutes.',
+          sub: 'Chaque demande reçoit un numéro de référence unique. S+ Academy vous contactera pour confirmer la disponibilité.',
+          ctaTrial: 'Réserver un cours d’essai gratuit',
+          ctaRegular: 'Réservation classique',
+          ctaPrograms: 'Voir les programmes'
+        },
+        how: {
+          eyebrow: 'Comment ça marche',
+          title: 'Trois étapes simples pour réserver votre séance',
+          text: 'Vous êtes guidé pas à pas grâce à une conversation claire, fluide et adaptée au mobile.',
+          s1Title: 'Choisissez le bon programme',
+          s1Text: 'Sélectionnez le cours le mieux adapté à vos objectifs et à votre niveau.',
+          s2Title: 'Choisissez votre date et heure',
+          s2Text: 'Sélectionnez le jour et l’horaire qui conviennent à votre emploi du temps.',
+          s3Title: 'Confirmez et recevez le PDF',
+          s3Text: 'Obtenez votre reçu PDF avec numéro de référence et instructions.'
+        },
+        values: {
+          v1Title: 'Réservation guidée étape par étape',
+          v1Text: 'Un accompagnement clair qui simplifie chaque choix sans formulaires froids.',
+          v2Title: 'Choix réel de date et d’horaire',
+          v2Text: 'Choisissez directement votre date sur le calendrier et l’heure souhaitée.',
+          v3Title: 'Identité S+ English Academy',
+          v3Text: 'Une expérience fluide aux couleurs de S+ English Academy.'
+        },
+        assist: {
+          eyebrow: 'Expérience interactive',
+          title: 'Votre assistant de réservation en direct',
+          text: 'Cet assistant enregistre votre demande de réservation. S+ Academy vérifiera votre créneau et confirmera votre séance.',
+          boxTitle: 'Assistant de réservation S+',
+          boxSub: 'Choisissez votre programme • Sélectionnez date et heure • Confirmez'
+        },
+        footer: {
+          about: 'Une académie d’anglais en ligne d’élite pour étudiants ambitieux et professionnels visant l’aisance et l’évolution de carrière.',
+          quick: 'Liens rapides', teacherApp: 'Candidature enseignant', contact: 'Contact', email: 'E-mail :', phone: 'Téléphone / WhatsApp :',
+          copy: '© 2026 S+ English Academy. Tous droits réservés.'
+        },
+        bot: {
+          welcomeBack: 'Bon retour{name} ! Vous êtes connecté avec votre compte vérifié ({email}). Vous pouvez réserver depuis votre profil étudiant ou réserver un essai gratuit ci-dessous.',
+          readyTitle: 'Prêt à réserver votre cours',
+          readyText: 'Ouvrez la réservation depuis votre espace étudiant, réservez un essai gratuit de 50 minutes ou continuez ici.',
+          bookInProfile: 'Réserver dans mon profil étudiant',
+          continueHere: 'Continuer ici',
+          freeTrialBtn: 'Réserver un essai gratuit (0 MAD)',
+          welcomeGuest: 'Bienvenue chez S+ Academy ! Souhaitez-vous réserver un cours d’essai gratuit (sans compte) ou réserver un programme payant avec votre compte étudiant ?',
+          freeTrialTitle: 'Réserver un cours d’essai gratuit (0 MAD)',
+          freeTrialSub: 'Cours individuel de 50 min en direct via notre service vidéo sur le site avec professeur et évaluation — sans compte',
+          hasAccYes: 'Oui, j’ai déjà un compte',
+          hasAccYesSub: 'Connectez-vous pour réserver depuis votre profil étudiant',
+          hasAccNo: 'Non, je n’ai pas encore de compte',
+          hasAccNoSub: 'Créez un compte réel, validez le code par e-mail et connectez-vous',
+          hasAccReply: 'Oui, j’ai un compte',
+          hasAccMsg: 'Parfait ! Connectez-vous à votre compte étudiant pour accéder directement à la réservation.',
+          signInTitle: 'Connexion pour réserver',
+          signInSub: 'Une fois connecté, vous pourrez soumettre et suivre vos réservations depuis votre profil.',
+          signInOpen: 'Se connecter et ouvrir la réservation',
+          back: 'Retour',
+          noAccReply: 'Non, je n’ai pas de compte',
+          noAccMsg: 'Pour réserver un cours payant, veuillez créer un compte étudiant avec une adresse e-mail valide, ou réservez dès maintenant un essai gratuit sans compte.',
+          createAccTitle: 'Créer votre compte étudiant',
+          createAccSteps: '1. Saisissez votre nom, e-mail réel et mot de passe.<br>2. Entrez le code reçu par e-mail.<br>3. Connectez-vous et réservez dans votre profil.',
+          createVerifyBtn: 'Créer un compte et vérifier l’e-mail',
+          alreadyCreatedBtn: 'Compte déjà créé ? Se connecter',
+          ftIntro: 'Parfait ! Remplissez vos coordonnées et votre créneau pour réserver votre essai gratuit de 50 minutes en direct.',
+          ftCardTitle: 'Réserver votre essai gratuit (0 MAD)',
+          ftCardSub: 'Rencontrez un professeur certifié en tête-à-tête via notre service vidéo en direct et recevez votre bilan personnalisé.',
+          ftNameLbl: 'Nom complet *', ftNamePh: 'ex. Youssef El Amrani',
+          ftEmailLbl: 'Adresse e-mail *', ftEmailPh: 'nom@exemple.com',
+          ftPhoneLbl: 'Téléphone / WhatsApp *', ftPhonePh: '+212 600 000 000',
+          ftGroupLbl: 'Catégorie d’âge',
+          ftProgLbl: 'Programme souhaité',
+          ftLevelLbl: 'Niveau actuel d’anglais',
+          ftDateLbl: 'Date souhaitée *', ftTimeLbl: 'Heure souhaitée *',
+          ftGoalsLbl: 'Objectifs d’apprentissage (facultatif)', ftGoalsPh: 'ex. Entretiens d’embauche, IELTS, expression orale...',
+          ftSubmit: 'Réserver mon cours d’essai gratuit',
+          ftErrName: 'Veuillez saisir votre nom complet (au moins 2 caractères).',
+          ftErrDate: 'Veuillez choisir aujourd’hui ou une date future.',
+          ftReserving: 'Enregistrement de votre essai gratuit...',
+          ftBookedMsg: 'Votre essai gratuit est réservé ! Référence : {ref}. Notre équipe vous enverra le lien de la salle vidéo en direct par WhatsApp/e-mail très bientôt.',
+          ftReservedTitle: 'Essai gratuit réservé (0 MAD)',
+          ftRefLbl: 'Référence :', ftStudentLbl: 'Étudiant :', ftProgSummaryLbl: 'Programme :', ftSlotLbl: 'Créneau demandé :', ftAt: 'à',
+          ftAnother: 'Réserver un autre essai gratuit',
+          chooseProg: 'Choisissons le programme qui correspond le mieux à votre objectif.',
+          chooseDate: 'Très bon choix. Sélectionnez votre date souhaitée dans le calendrier ci-dessous.',
+          selectDateTitle: 'Choisissez la date du cours', dateLbl: 'Date', dateHelp: 'Vous pouvez choisir toute date à partir d’aujourd’hui.', continueBtn: 'Continuer',
+          errDateEmpty: 'Veuillez choisir une date.', errDatePast: 'Veuillez sélectionner aujourd’hui ou une date future.',
+          chooseTime: 'Parfait. Choisissez maintenant l’horaire qui vous convient le mieux.',
+          selectTimeTitle: 'Choisissez votre horaire', timeLbl: 'Heure', timeHelp: 'Choisissez l’heure souhaitée.', errTimeEmpty: 'Veuillez choisir une heure.',
+          reviewMsg: 'Veuillez vérifier les détails de votre réservation ci-dessous avant de confirmer.',
+          summaryProg: 'Programme :', summaryPrice: 'Tarif :', summaryDate: 'Date :', summaryTime: 'Heure :',
+          confirmBtn: 'Confirmer', restartBtn: 'Recommencer',
+          askName: 'Pour générer votre confirmation PDF, veuillez saisir votre nom complet.',
+          fullNameLbl: 'Nom complet', fullNamePh: 'Votre nom complet', errNameEmpty: 'Veuillez saisir votre nom complet.',
+          askEmail: 'Veuillez saisir l’adresse e-mail de votre compte.',
+          emailLbl: 'Adresse e-mail', errEmailInvalid: 'Veuillez saisir une adresse e-mail valide.',
+          askPhone: 'Enfin, indiquez votre numéro de téléphone ou WhatsApp.',
+          phoneLbl: 'Téléphone / WhatsApp', errPhoneEmpty: 'Veuillez saisir votre numéro de téléphone.',
+          submitBookingBtn: 'Envoyer la demande de réservation',
+          submittingBooking: 'Envoi de votre demande...',
+          receivedMsg: 'Votre demande a bien été reçue. Numéro de référence : {ref}. S+ Academy vous contactera pour confirmer la disponibilité.',
+          statusLbl: 'Statut :', statusVal: 'Demande reçue — en attente de confirmation',
+          startNewBooking: 'Nouvelle réservation',
+          receiptReady: 'Reçu de réservation prêt',
+          receiptRecorded: 'Votre demande est enregistrée sous la référence <strong>{ref}</strong>.',
+          receiptRecords: 'Vous pouvez imprimer ou enregistrer ce reçu pour vos dossiers.',
+          printPdfBtn: 'Imprimer / Enregistrer le PDF', contactAcademy: 'Contacter l’académie',
+          receiptNote: 'Ce reçu contient votre référence unique. Votre inscription est en attente de confirmation.',
+          popupErr: 'Veuillez autoriser les fenêtres pop-up pour afficher ou imprimer votre reçu.',
+          pdfTitle: 'Reçu de demande de réservation', pdfWatermark: 'DEMANDE REÇUE • NON CONFIRMÉE', pdfDetails: 'Détails de votre réservation',
+          pdfGenerated: 'Document généré le', pdfNextStep: 'Prochaine étape :', pdfNextBody: 'Votre demande est enregistrée. S+ Academy vous contactera prochainement pour confirmer la disponibilité.',
+          groups: ['Enfants (7–11 ans)', 'Collège (12–14 ans)', 'Lycée (15–17 ans)', 'Étudiant universitaire', 'Adulte / Professionnel'],
+          ftPrograms: ['Anglais général', 'Business English', 'Préparation examens (IELTS / TOEFL)', 'Anglais enfants & ados', 'Conversation & expression orale'],
+          levels: ['Je ne sais pas encore (évaluation pendant l’essai)', 'Débutant (A1–A2)', 'Intermédiaire (B1–B2)', 'Avancé (C1–C2)'],
+          programs: [
+            { slug: 'business-english', name: 'Business English', mad: '800 MAD', usd: '80 $', text: 'Pour les professionnels souhaitant maîtriser la communication internationale.' },
+            { slug: 'exam-preparation', name: 'Préparation aux examens', mad: '500 MAD', usd: '50 $', text: 'Préparation ciblée pour réussir les principaux examens d’anglais.' },
+            { slug: 'day-to-day-english', name: 'Anglais du quotidien', mad: '600 MAD', usd: '60 $', text: 'Gagnez en aisance dans les conversations quotidiennes, sociales et professionnelles.' },
+            { slug: 'private-tutoring', name: 'Cours particuliers', mad: '350 MAD', usd: '35 $', text: 'Accompagnement individuel adapté à votre rythme et à vos objectifs.' },
+            { slug: 'speaking-classes', name: 'Cours de conversation', mad: 'Tarif sur demande', usd: '', text: 'Pratique intensive de l’oral pour parler avec fluidité et assurance.' }
+          ]
+        }
+      },
+      es: {
+        brandName: 'S+ Academy',
+        pageTitle: 'S+ English Academy | Asistente de reservas',
+        nav: { home: 'Inicio', about: 'Sobre nosotros', programs: 'Programas', book: 'Reservar clase', apply: 'Aplicar', studentLogin: 'Acceso de estudiante', test: 'Prueba tu nivel' },
+        hero: {
+          eyebrow: 'Asistente de reservas',
+          title: 'Reserva el programa de inglés adecuado con claridad y confianza.',
+          lead: 'Sin formularios largos. Nuestro asistente guiado te ayuda a elegir tu programa, seleccionar fecha y hora, y confirmar tu solicitud en minutos.',
+          sub: 'Cada solicitud recibe un número de referencia único. S+ Academy se pondrá en contacto para confirmar disponibilidad.',
+          ctaTrial: 'Reservar clase de prueba gratis',
+          ctaRegular: 'Reserva regular',
+          ctaPrograms: 'Ver programas'
+        },
+        how: {
+          eyebrow: 'Cómo funciona',
+          title: 'Tres pasos sencillos para reservar tu sesión',
+          text: 'Te guiamos paso a paso en una experiencia clara, personal y adaptada a móviles.',
+          s1Title: 'Elige tu programa',
+          s1Text: 'Selecciona el programa que mejor se adapte a tus objetivos y nivel.',
+          s2Title: 'Elige fecha y hora',
+          s2Text: 'Selecciona cualquier fecha futura y el horario que prefieras.',
+          s3Title: 'Confirma y descarga tu PDF',
+          s3Text: 'Obtén tu comprobante en PDF con número de referencia.'
+        },
+        values: {
+          v1Title: 'Reserva guiada paso a paso',
+          v1Text: 'Un asistente conversacional claro en lugar de formularios estáticos.',
+          v2Title: 'Selección real de fecha y horario',
+          v2Text: 'Elige directamente el día en el calendario y tu hora ideal.',
+          v3Title: 'Identidad S+ English Academy',
+          v3Text: 'Una experiencia coherente y elegante de principio a fin.'
+        },
+        assist: {
+          eyebrow: 'Experiencia interactiva',
+          title: 'Tu asistente de reservas en vivo',
+          text: 'Este asistente registra tu solicitud de reserva para que nuestro equipo confirme tu horario.',
+          boxTitle: 'Asistente de reservas S+',
+          boxSub: 'Elige programa • Selecciona fecha y hora • Confirma tu reserva'
+        },
+        footer: {
+          about: 'Una academia de inglés online de alto nivel para estudiantes ambiciosos y profesionales que buscan fluidez y avance profesional.',
+          quick: 'Enlaces rápidos', teacherApp: 'Solicitud docente', contact: 'Contacto', email: 'Correo:', phone: 'Teléfono / WhatsApp:',
+          copy: '© 2026 S+ English Academy. Todos los derechos reservados.'
+        },
+        bot: {
+          welcomeBack: '¡Bienvenido de nuevo{name}! Has iniciado sesión con tu cuenta verificada ({email}). Puedes reservar desde tu perfil o solicitar una prueba gratuita.',
+          readyTitle: 'Listo para reservar tu clase',
+          readyText: 'Elige reservar desde tu perfil de estudiante, agendar una prueba gratuita de 50 minutos o continuar aquí.',
+          bookInProfile: 'Reservar en mi perfil de estudiante',
+          continueHere: 'Continuar aquí',
+          freeTrialBtn: 'Reservar clase de prueba gratis (0 MAD)',
+          welcomeGuest: '¡Bienvenido a S+ Academy! ¿Quieres reservar una clase de prueba gratuita (sin necesidad de cuenta) o un programa completo con tu cuenta de estudiante?',
+          freeTrialTitle: 'Reservar clase de prueba gratis (0 MAD)',
+          freeTrialSub: 'Clase 1 a 1 en vivo de 50 min mediante nuestro servicio de video en la web con profesor y evaluación — sin cuenta',
+          hasAccYes: 'Sí, ya tengo cuenta',
+          hasAccYesSub: 'Inicia sesión para reservar desde tu perfil',
+          hasAccNo: 'No, no tengo cuenta',
+          hasAccNoSub: 'Crea una cuenta real, verifica tu correo e inicia sesión',
+          hasAccReply: 'Sí, tengo cuenta',
+          hasAccMsg: '¡Genial! Inicia sesión y te llevaremos directo a la sección de reservas.',
+          signInTitle: 'Inicia sesión para reservar',
+          signInSub: 'Al iniciar sesión podrás enviar y gestionar tus reservas desde tu perfil.',
+          signInOpen: 'Iniciar sesión y abrir reservas',
+          back: 'Volver',
+          noAccReply: 'No, no tengo cuenta',
+          noAccMsg: 'Para reservar una clase de pago crea tu cuenta con un correo real, o reserva ahora mismo una clase de prueba gratis sin cuenta.',
+          createAccTitle: 'Crea tu cuenta e inicia sesión',
+          createAccSteps: '1. Ingresa tu nombre, correo y contraseña.<br>2. Introduce el código enviado a tu correo.<br>3. Inicia sesión y reserva desde tu perfil.',
+          createVerifyBtn: 'Crear cuenta y verificar correo',
+          alreadyCreatedBtn: '¿Ya tienes cuenta? Iniciar sesión',
+          ftIntro: '¡Perfecto! Ingresa tus datos y horario preferido para reservar tu clase de prueba gratuita de 50 minutos.',
+          ftCardTitle: 'Reserva tu clase de prueba gratis (0 MAD)',
+          ftCardSub: 'Conoce a un profesor certificado en directo mediante nuestro servicio de video integrado y recibe un plan personalizado.',
+          ftNameLbl: 'Nombre completo *', ftNamePh: 'ej. Salma Benali',
+          ftEmailLbl: 'Correo electrónico *', ftEmailPh: 'nombre@ejemplo.com',
+          ftPhoneLbl: 'Teléfono / WhatsApp *', ftPhonePh: '+212 600 000 000',
+          ftGroupLbl: 'Grupo de edad',
+          ftProgLbl: 'Programa de interés',
+          ftLevelLbl: 'Nivel actual de inglés',
+          ftDateLbl: 'Fecha preferida *', ftTimeLbl: 'Hora preferida *',
+          ftGoalsLbl: 'Objetivos de aprendizaje (opcional)', ftGoalsPh: 'ej. Entrevistas, IELTS, conversación...',
+          ftSubmit: 'Reservar mi clase de prueba gratis',
+          ftErrName: 'Introduce tu nombre completo (mínimo 2 caracteres).',
+          ftErrDate: 'Selecciona hoy o una fecha futura.',
+          ftReserving: 'Reservando tu clase de prueba gratis...',
+          ftBookedMsg: '¡Tu clase de prueba gratuita está reservada! Referencia: {ref}. Te enviaremos el enlace de tu aula de video en vivo por WhatsApp o correo.',
+          ftReservedTitle: 'Prueba gratuita reservada (0 MAD)',
+          ftRefLbl: 'Referencia:', ftStudentLbl: 'Estudiante:', ftProgSummaryLbl: 'Programa:', ftSlotLbl: 'Horario solicitado:', ftAt: 'a las',
+          ftAnother: 'Reservar otra prueba gratis',
+          chooseProg: 'Elijamos el programa que mejor se ajuste a tu objetivo.',
+          chooseDate: 'Excelente elección. Elige la fecha que prefieras en el calendario.',
+          selectDateTitle: 'Selecciona la fecha de tu clase', dateLbl: 'Fecha', dateHelp: 'Puedes elegir cualquier fecha desde hoy en adelante.', continueBtn: 'Continuar',
+          errDateEmpty: 'Por favor elige una fecha.', errDatePast: 'No puedes elegir fechas pasadas.',
+          chooseTime: 'Perfecto. Ahora elige la hora que mejor te convenga.',
+          selectTimeTitle: 'Selecciona tu horario preferido', timeLbl: 'Hora', timeHelp: 'Elige la hora que prefieras.', errTimeEmpty: 'Por favor elige una hora.',
+          reviewMsg: 'Revisa los detalles de tu reserva antes de confirmar.',
+          summaryProg: 'Programa:', summaryPrice: 'Precio:', summaryDate: 'Fecha:', summaryTime: 'Hora:',
+          confirmBtn: 'Confirmar', restartBtn: 'Empezar de nuevo',
+          askName: 'Para generar tu comprobante PDF, escribe tu nombre completo.',
+          fullNameLbl: 'Nombre completo', fullNamePh: 'Tu nombre completo', errNameEmpty: 'Introduce tu nombre completo.',
+          askEmail: 'Introduce tu dirección de correo electrónico.',
+          emailLbl: 'Correo electrónico', errEmailInvalid: 'Introduce un correo válido.',
+          askPhone: 'Por último, escribe tu número de teléfono o WhatsApp.',
+          phoneLbl: 'Teléfono / WhatsApp', errPhoneEmpty: 'Introduce tu número de teléfono.',
+          submitBookingBtn: 'Enviar solicitud de reserva',
+          submittingBooking: 'Enviando tu solicitud...',
+          receivedMsg: 'Solicitud recibida. Número de referencia: {ref}. S+ Academy te contactará para confirmar disponibilidad.',
+          statusLbl: 'Estado:', statusVal: 'Solicitud recibida — pendiente de confirmación',
+          startNewBooking: 'Nueva reserva',
+          receiptReady: 'Comprobante de reserva listo',
+          receiptRecorded: 'Tu solicitud quedó registrada con la referencia <strong>{ref}</strong>.',
+          receiptRecords: 'Puedes imprimir o guardar este comprobante para tu registro.',
+          printPdfBtn: 'Imprimir / Guardar PDF', contactAcademy: 'Contactar academia',
+          receiptNote: 'El comprobante incluye tu referencia única. Tu reserva aún no está confirmada ni pagada.',
+          popupErr: 'Permite las ventanas emergentes para ver o imprimir tu comprobante.',
+          pdfTitle: 'Comprobante de solicitud de reserva', pdfWatermark: 'SOLICITUD RECIBIDA • PENDIENTE DE CONFIRMACIÓN', pdfDetails: 'Detalles de tu reserva',
+          pdfGenerated: 'Documento generado el', pdfNextStep: 'Siguiente paso:', pdfNextBody: 'Tu solicitud fue registrada. S+ Academy se comunicará para confirmar la disponibilidad.',
+          groups: ['Niños (7–11)', 'Secundaria (12–14)', 'Bachillerato (15–17)', 'Universitario', 'Adulto / Profesional'],
+          ftPrograms: ['Fluidez general', 'Inglés de negocios', 'Preparación de exámenes (IELTS / TOEFL)', 'Inglés para niños y jóvenes', 'Conversación'],
+          levels: ['Aún no lo sé (evaluar en la prueba)', 'Principiante (A1–A2)', 'Intermedio (B1–B2)', 'Avanzado (C1–C2)'],
+          programs: [
+            { slug: 'business-english', name: 'Inglés de negocios', mad: '800 MAD', usd: '$80', text: 'Para profesionales que buscan comunicación internacional de alto nivel.' },
+            { slug: 'exam-preparation', name: 'Preparación de exámenes', mad: '500 MAD', usd: '$50', text: 'Entrenamiento enfocado para destacar en exámenes oficiales de inglés.' },
+            { slug: 'day-to-day-english', name: 'Inglés cotidiano', mad: '600 MAD', usd: '$60', text: 'Gana fluidez y seguridad en conversaciones diarias y laborales.' },
+            { slug: 'private-tutoring', name: 'Tutoría privada', mad: '350 MAD', usd: '$35', text: 'Acompañamiento individual adaptado a tu ritmo y objetivos.' },
+            { slug: 'speaking-classes', name: 'Clases de conversación', mad: 'Consultar precio', usd: '', text: 'Práctica intensiva para expresarte con claridad y confianza.' }
+          ]
+        }
+      },
+      pt: {
+        brandName: 'S+ Academy',
+        pageTitle: 'S+ English Academy | Assistente de agendamento',
+        nav: { home: 'Início', about: 'Sobre', programs: 'Programas', book: 'Reservar aula', apply: 'Candidatar-se', studentLogin: 'Acesso do aluno', test: 'Teste seu nível' },
+        hero: {
+          eyebrow: 'Assistente de agendamento',
+          title: 'Agende o programa de inglês ideal com clareza e confiança.',
+          lead: 'Sem burocracia. Nosso assistente guiado ajuda você a escolher seu programa, selecionar data e horário e registrar sua solicitação em minutos.',
+          sub: 'Cada pedido recebe um número de referência único. A S+ Academy entrará em contato para confirmar a disponibilidade.',
+          ctaTrial: 'Agendar aula experimental grátis',
+          ctaRegular: 'Reserva regular',
+          ctaPrograms: 'Ver programas'
+        },
+        how: {
+          eyebrow: 'Como funciona',
+          title: 'Três passos simples para reservar sua aula',
+          text: 'Você é guiado por um fluxo de conversa claro, rápido e confortável no celular ou computador.',
+          s1Title: 'Escolha seu programa',
+          s1Text: 'Selecione o curso que melhor combina com seus objetivos e nível atual.',
+          s2Title: 'Selecione data e horário',
+          s2Text: 'Escolha qualquer dia futuro e o melhor horário para sua rotina.',
+          s3Title: 'Confirme e gere o PDF',
+          s3Text: 'Receba seu comprovante em PDF com código de referência.'
+        },
+        values: {
+          v1Title: 'Agendamento guiado passo a passo',
+          v1Text: 'Um assistente interativo que simplifica cada etapa sem formulários cansativos.',
+          v2Title: 'Escolha real de data e hora',
+          v2Text: 'Selecione sua data no calendário e o horário de sua preferência.',
+          v3Title: 'Identidade S+ English Academy',
+          v3Text: 'Experiência visual integrada com a identidade da academia.'
+        },
+        assist: {
+          eyebrow: 'Experiência interativa',
+          title: 'Seu assistente de agendamento ao vivo',
+          text: 'Este assistente registra sua solicitação de reserva para confirmação da nossa equipe.',
+          boxTitle: 'Assistente de agendamento S+',
+          boxSub: 'Escolha o programa • Selecione data e hora • Confirme sua reserva'
+        },
+        footer: {
+          about: 'Academia premium de inglês online para estudantes ambiciosos e profissionais em busca de fluência e evolução na carreira.',
+          quick: 'Links rápidos', teacherApp: 'Candidatura docente', contact: 'Contato', email: 'E-mail:', phone: 'Telefone / WhatsApp:',
+          copy: '© 2026 S+ English Academy. Todos os direitos reservados.'
+        },
+        bot: {
+          welcomeBack: 'Bem-vindo de volta{name}! Você está conectado com sua conta verificada ({email}). Agende pelo perfil do aluno ou reserve uma aula experimental grátis.',
+          readyTitle: 'Pronto para agendar sua aula',
+          readyText: 'Escolha agendar no seu perfil do aluno, marcar uma aula experimental gratuita de 50 minutos ou continuar aqui.',
+          bookInProfile: 'Agendar no meu perfil do aluno',
+          continueHere: 'Continuar aqui',
+          freeTrialBtn: 'Agendar aula experimental grátis (0 MAD)',
+          welcomeGuest: 'Bem-vindo à S+ Academy! Deseja agendar uma Aula Experimental Grátis (sem precisar de conta) ou um programa regular com sua conta de aluno?',
+          freeTrialTitle: 'Agendar Aula Experimental Grátis (0 MAD)',
+          freeTrialSub: 'Aula individual ao vivo de 50 min pelo nosso serviço de vídeo integrado com professor e avaliação — sem conta',
+          hasAccYes: 'Sim, já tenho uma conta',
+          hasAccYesSub: 'Faça login para agendar pelo seu perfil do aluno',
+          hasAccNo: 'Não, ainda não tenho conta',
+          hasAccNoSub: 'Crie sua conta, confirme o e-mail e faça login',
+          hasAccReply: 'Sim, tenho uma conta',
+          hasAccMsg: 'Ótimo! Entre na sua conta para abrir diretamente a agenda no perfil do aluno.',
+          signInTitle: 'Faça login para agendar',
+          signInSub: 'Após entrar, você poderá acompanhar suas reservas no perfil do aluno.',
+          signInOpen: 'Entrar e abrir agendamento',
+          back: 'Voltar',
+          noAccReply: 'Não, não tenho conta',
+          noAccMsg: 'Para agendar aulas regulares, crie uma conta de aluno ou agende já uma aula experimental grátis sem conta.',
+          createAccTitle: 'Crie sua conta de aluno',
+          createAccSteps: '1. Informe nome, e-mail real e senha.<br>2. Digite o código enviado ao seu e-mail.<br>3. Entre e agende sua aula no perfil.',
+          createVerifyBtn: 'Criar conta e verificar e-mail',
+          alreadyCreatedBtn: 'Já criou a conta? Entrar',
+          ftIntro: 'Perfeito! Preencha seus dados e o melhor horário para sua aula experimental grátis de 50 minutos.',
+          ftCardTitle: 'Agende sua Aula Experimental Grátis (0 MAD)',
+          ftCardSub: 'Converse ao vivo 1-a-1 pelo nosso serviço de vídeo integrado com um professor certificado e receba seu plano de estudos.',
+          ftNameLbl: 'Nome completo *', ftNamePh: 'ex. Youssef El Amrani',
+          ftEmailLbl: 'E-mail *', ftEmailPh: 'nome@exemplo.com',
+          ftPhoneLbl: 'Telefone / WhatsApp *', ftPhonePh: '+212 600 000 000',
+          ftGroupLbl: 'Faixa etária',
+          ftProgLbl: 'Programa de interesse',
+          ftLevelLbl: 'Nível atual de inglês',
+          ftDateLbl: 'Data preferida *', ftTimeLbl: 'Horário preferido *',
+          ftGoalsLbl: 'Objetivos de aprendizagem (opcional)', ftGoalsPh: 'ex. Entrevistas, IELTS, conversação...',
+          ftSubmit: 'Agendar minha aula experimental grátis',
+          ftErrName: 'Digite seu nome completo (pelo menos 2 caracteres).',
+          ftErrDate: 'Selecione hoje ou uma data futura.',
+          ftReserving: 'Reservando sua aula experimental grátis...',
+          ftBookedMsg: 'Sua aula experimental grátis foi reservada! Referência: {ref}. Enviaremos o link da sua sala de vídeo ao vivo por WhatsApp ou e-mail.',
+          ftReservedTitle: 'Aula Experimental Reservada (0 MAD)',
+          ftRefLbl: 'Referência:', ftStudentLbl: 'Aluno:', ftProgSummaryLbl: 'Programa:', ftSlotLbl: 'Horário solicitado:', ftAt: 'às',
+          ftAnother: 'Agendar outra aula experimental',
+          chooseProg: 'Vamos escolher o programa que melhor atende ao seu objetivo.',
+          chooseDate: 'Ótima escolha. Selecione a data desejada no calendário abaixo.',
+          selectDateTitle: 'Selecione a data da aula', dateLbl: 'Data', dateHelp: 'Escolha qualquer data a partir de hoje.', continueBtn: 'Continuar',
+          errDateEmpty: 'Selecione uma data.', errDatePast: 'Não é possível selecionar datas passadas.',
+          chooseTime: 'Perfeito. Agora escolha o horário ideal para você.',
+          selectTimeTitle: 'Selecione o horário preferido', timeLbl: 'Horário', timeHelp: 'Escolha o horário de sua preferência.', errTimeEmpty: 'Selecione um horário.',
+          reviewMsg: 'Confira os detalhes da reserva abaixo antes de confirmar.',
+          summaryProg: 'Programa:', summaryPrice: 'Valor:', summaryDate: 'Data:', summaryTime: 'Horário:',
+          confirmBtn: 'Confirmar', restartBtn: 'Recomeçar',
+          askName: 'Para gerar seu comprovante PDF, informe seu nome completo.',
+          fullNameLbl: 'Nome completo', fullNamePh: 'Seu nome completo', errNameEmpty: 'Informe seu nome completo.',
+          askEmail: 'Informe seu e-mail.',
+          emailLbl: 'E-mail', errEmailInvalid: 'Informe um e-mail válido.',
+          askPhone: 'Por fim, informe seu telefone ou WhatsApp.',
+          phoneLbl: 'Telefone / WhatsApp', errPhoneEmpty: 'Informe seu telefone.',
+          submitBookingBtn: 'Enviar solicitação de reserva',
+          submittingBooking: 'Enviando sua solicitação...',
+          receivedMsg: 'Solicitação recebida. Referência: {ref}. A S+ Academy entrará em contato para confirmar.',
+          statusLbl: 'Status:', statusVal: 'Solicitação recebida — aguardando confirmação',
+          startNewBooking: 'Nova reserva',
+          receiptReady: 'Comprovante pronto',
+          receiptRecorded: 'Sua solicitação foi registrada com a referência <strong>{ref}</strong>.',
+          receiptRecords: 'Você pode imprimir ou salvar este comprovante para seus registros.',
+          printPdfBtn: 'Imprimir / Salvar PDF', contactAcademy: 'Falar com a academia',
+          receiptNote: 'Este comprovante inclui sua referência única. A reserva ainda não foi confirmada nem paga.',
+          popupErr: 'Permita pop-ups para visualizar ou imprimir o comprovante.',
+          pdfTitle: 'Comprovante de solicitação de reserva', pdfWatermark: 'SOLICITAÇÃO RECEBIDA • NÃO CONFIRMADA', pdfDetails: 'Detalhes da reserva',
+          pdfGenerated: 'Documento gerado em', pdfNextStep: 'Próximo passo:', pdfNextBody: 'Sua solicitação foi registrada. A S+ Academy entrará em contato para confirmar a disponibilidade.',
+          groups: ['Crianças (7–11)', 'Ensino Fundamental II (12–14)', 'Ensino Médio (15–17)', 'Universitário', 'Adulto / Profissional'],
+          ftPrograms: ['Fluência geral', 'Inglês para negócios', 'Preparatório para exames (IELTS / TOEFL)', 'Inglês para crianças e jovens', 'Conversação'],
+          levels: ['Ainda não sei (avaliar na aula)', 'Iniciante (A1–A2)', 'Intermediário (B1–B2)', 'Avançado (C1–C2)'],
+          programs: [
+            { slug: 'business-english', name: 'Inglês para negócios', mad: '800 MAD', usd: '$80', text: 'Para profissionais que buscam comunicação internacional de alto nível.' },
+            { slug: 'exam-preparation', name: 'Preparação para exames', mad: '500 MAD', usd: '$50', text: 'Treinamento focado para obter excelentes notas em exames oficiais.' },
+            { slug: 'day-to-day-english', name: 'Inglês do dia a dia', mad: '600 MAD', usd: '$60', text: 'Desenvolva fluência e confiança para conversas diárias e profissionais.' },
+            { slug: 'private-tutoring', name: 'Aulas particulares', mad: '350 MAD', usd: '$35', text: 'Acompanhamento individual adaptado ao seu ritmo e metas.' },
+            { slug: 'speaking-classes', name: 'Aulas de conversação', mad: 'Preço sob consulta', usd: '', text: 'Prática intensa de fala para conquistar clareza e confiança.' }
+          ]
+        }
+      },
+      zh: {
+        brandName: 'S+ Academy',
+        pageTitle: 'S+ English Academy | 课程预约助手',
+        nav: { home: '首页', about: '关于我们', programs: '课程', book: '预约课程', apply: '申请', studentLogin: '学生登录', test: '测试水平' },
+        hero: {
+          eyebrow: '课程预约助手',
+          title: '清晰、放心地预约最适合您的英语课程。',
+          lead: '无需填写冗长繁琐的表单。通过我们的引导式预约助手，几分钟内即可挑选课程、选定日期时间并提交预约申请。',
+          sub: '每份申请都会生成专属参考编号，S+ Academy 将尽快联系您确认上课安排。',
+          ctaTrial: '预约免费试听课',
+          ctaRegular: '常规课程预约',
+          ctaPrograms: '浏览课程'
+        },
+        how: {
+          eyebrow: '预约流程',
+          title: '三步轻松完成预约',
+          text: '以自然清晰的对话引导代替枯燥表单，手机与电脑均可顺畅完成。',
+          s1Title: '选择合适课程',
+          s1Text: '根据您的英语目标与当前水平选择课程方案。',
+          s2Title: '选择日期与时间',
+          s2Text: '自由选择未来任意日期及方便的上课时段。',
+          s3Title: '确认并获取回执 PDF',
+          s3Text: '即时获得含专属参考编号的预约回执与邮件指引。'
+        },
+        values: {
+          v1Title: '分步引导式预约',
+          v1Text: '清晰直观的对话流程，让每一步选择都轻松省心。',
+          v2Title: '真实日历与时段选择',
+          v2Text: '直接在预约助手中选择心仪的日期与具体时间。',
+          v3Title: 'S+ English Academy 专属体验',
+          v3Text: '保持一致的高端视觉设计与流畅交互体验。'
+        },
+        assist: {
+          eyebrow: '交互式体验',
+          title: '在线预约助手',
+          text: '预约助手将安全记录您的课程意向，S+ Academy 随后会与您核对并确认上课时间。',
+          boxTitle: 'S+ 课程预约助手',
+          boxSub: '选择课程 • 选定日期与时间 • 确认预约申请'
+        },
+        footer: {
+          about: '专注于帮助学生与职场人士实现流利英语沟通和职业提升的高端在线英语学院。',
+          quick: '快速链接', teacherApp: '教师职位申请', contact: '联系方式', email: '电子邮箱：', phone: '电话 / WhatsApp：',
+          copy: '© 2026 S+ English Academy。保留所有权利。'
+        },
+        bot: {
+          welcomeBack: '欢迎回来{name}！您已使用已验证账号（{email}）登录。您可以直接在学生主页约课，或预约下方免费试听课。',
+          readyTitle: '准备预约课程',
+          readyText: '您可以前往学生个人中心预约、预约 50 分钟免费试听课，或直接在此继续。',
+          bookInProfile: '前往学生中心预约',
+          continueHere: '在此继续预约',
+          freeTrialBtn: '预约免费试听课 (0 MAD)',
+          welcomeGuest: '欢迎来到 S+ Academy！您想预约免费试听课（无需注册账号），还是使用学生账号预约正式课程？',
+          freeTrialTitle: '预约免费试听课 (0 MAD)',
+          freeTrialSub: '50 分钟网站内置视频教室一对一真人直播课与水平评估 —— 无需账号',
+          hasAccYes: '我已有学生账号',
+          hasAccYesSub: '登录账号后可在学生中心直接约课',
+          hasAccNo: '我还没有账号',
+          hasAccNoSub: '创建真实邮箱账号、完成验证并登录',
+          hasAccReply: '我已有账号',
+          hasAccMsg: '太好了！请登录您的学生账号，系统将自动跳转至预约页面。',
+          signInTitle: '登录后预约课程',
+          signInSub: '登录后即可在学生主页提交并查看课程预约进度。',
+          signInOpen: '登录并前往学生预约',
+          back: '返回',
+          noAccReply: '我还没有账号',
+          noAccMsg: '预约正式课程请使用真实邮箱创建账号；您也可以无需账号直接预约免费试听课。',
+          createAccTitle: '创建学生账号并登录',
+          createAccSteps: '1. 填写姓名、真实邮箱与密码。<br>2. 输入邮箱收到的验证码。<br>3. 登录后即可预约正式课程。',
+          createVerifyBtn: '创建账号并验证邮箱',
+          alreadyCreatedBtn: '已有账号？立即登录',
+          ftIntro: '太棒了！请填写您的信息与期望时间，预约 50 分钟一对一免费英语试听课。',
+          ftCardTitle: '预约免费试听课 (0 MAD)',
+          ftCardSub: '通过我们网站内置的直播视频服务与认证外教面对面交流，获取水平评估与专属学习建议。',
+          ftNameLbl: '姓名 *', ftNamePh: '例如：Youssef El Amrani',
+          ftEmailLbl: '电子邮箱 *', ftEmailPh: 'name@example.com',
+          ftPhoneLbl: '电话 / WhatsApp *', ftPhonePh: '+212 600 000 000',
+          ftGroupLbl: '学员年龄段',
+          ftProgLbl: '意向课程',
+          ftLevelLbl: '当前英语水平',
+          ftDateLbl: '期望日期 *', ftTimeLbl: '期望时间 *',
+          ftGoalsLbl: '学习目标（选填）', ftGoalsPh: '例如：求职面试、雅思备考、日常口语表达...',
+          ftSubmit: '立即预约免费试听课',
+          ftErrName: '请输入您的姓名（至少 2 个字符）。',
+          ftErrDate: '请选择今天或未来的日期。',
+          ftReserving: '正在提交您的免费试听预约...',
+          ftBookedMsg: '您的免费试听课已预约成功！参考编号：{ref}。我们将尽快通过 WhatsApp 或邮件发送网站直播视频教室链接。',
+          ftReservedTitle: '免费试听课已预约 (0 MAD)',
+          ftRefLbl: '参考编号：', ftStudentLbl: '学员：', ftProgSummaryLbl: '课程：', ftSlotLbl: '预约时段：', ftAt: ' ',
+          ftAnother: '再预约一节试听课',
+          chooseProg: '请选择最符合您学习目标的课程。',
+          chooseDate: '很好的选择！请从下方日历中选择期望上课日期。',
+          selectDateTitle: '选择上课日期', dateLbl: '日期', dateHelp: '可选择今天及之后的任意日期。', continueBtn: '继续',
+          errDateEmpty: '请选择日期。', errDatePast: '不能选择过去的日期，请选择今天或之后。',
+          chooseTime: '太好了，请选择最适合您的时间。',
+          selectTimeTitle: '选择期望时间', timeLbl: '时间', timeHelp: '请选择任意方便的时间。', errTimeEmpty: '请选择时间。',
+          reviewMsg: '请核对以下预约信息，确认无误后点击确认继续。',
+          summaryProg: '课程：', summaryPrice: '费用：', summaryDate: '日期：', summaryTime: '时间：',
+          confirmBtn: '确认', restartBtn: '重新开始',
+          askName: '为了生成 PDF 预约回执，请输入您的姓名。',
+          fullNameLbl: '姓名', fullNamePh: '您的姓名', errNameEmpty: '请输入您的姓名。',
+          askEmail: '请输入您的常用电子邮箱地址。',
+          emailLbl: '电子邮箱', errEmailInvalid: '请输入有效的电子邮箱地址。',
+          askPhone: '最后请输入您的电话或 WhatsApp 号码。',
+          phoneLbl: '电话 / WhatsApp', errPhoneEmpty: '请输入您的联系电话。',
+          submitBookingBtn: '提交预约申请',
+          submittingBooking: '正在提交预约申请...',
+          receivedMsg: '我们已收到您的预约申请，参考编号：{ref}。S+ Academy 将尽快联系您确认。',
+          statusLbl: '状态：', statusVal: '已收到申请 — 等待确认',
+          startNewBooking: '发起新预约',
+          receiptReady: '预约回执已就绪',
+          receiptRecorded: '您的申请已记录，参考编号为 <strong>{ref}</strong>。',
+          receiptRecords: '您可以打印或保存此回执作为个人留存。',
+          printPdfBtn: '打印 / 保存 PDF 回执', contactAcademy: '联系学院',
+          receiptNote: '回执包含唯一参考编号，目前处于待确认状态。',
+          popupErr: '请允许弹出窗口以查看或打印预约回执。',
+          pdfTitle: '课程预约申请回执', pdfWatermark: '已收到申请 • 待确认', pdfDetails: '预约详情',
+          pdfGenerated: '生成时间', pdfNextStep: '下一步：', pdfNextBody: '您的申请已记录，S+ Academy 将很快联系您确认时间与后续步骤。',
+          groups: ['少儿 (7–11岁)', '初中生 (12–14岁)', '高中生 (15–17岁)', '大学生', '成人 / 职场人士'],
+          ftPrograms: ['综合口语流利度', '商务英语', '考试备考 (IELTS / TOEFL)', '少儿与青少年英语', '口语对话课程'],
+          levels: ['暂不确定（试听时评估）', '初级 (A1–A2)', '中级 (B1–B2)', '高级 (C1–C2)'],
+          programs: [
+            { slug: 'business-english', name: '商务英语', mad: '800 MAD', usd: '$80', text: '助力职场人士提升跨文化商务沟通与职场领导力表达。' },
+            { slug: 'exam-preparation', name: '考试备考', mad: '500 MAD', usd: '$50', text: '针对雅思、托福等权威英语考试的专项高分辅导。' },
+            { slug: 'day-to-day-english', name: '日常英语', mad: '600 MAD', usd: '$60', text: '全面提升社交、生活与日常办公对话的自信与流畅度。' },
+            { slug: 'private-tutoring', name: '一对一辅导', mad: '350 MAD', usd: '$35', text: '根据您的个人目标与节奏定制一对一专属课程。' },
+            { slug: 'speaking-classes', name: '口语课程', mad: '价格请咨询', usd: '', text: '专注高频口语训练，让表达更自然、清晰、自信。' }
+          ]
+        }
+      },
+      ar: {
+        brandName: 'أكاديمية +S',
+        pageTitle: 'أكاديمية S+ للغة الإنجليزية | مساعد الحجز',
+        nav: { home: 'الرئيسية', about: 'من نحن', programs: 'البرامج', book: 'احجز درسًا', apply: 'التقديم', studentLogin: 'تسجيل دخول الطالب', test: 'اختبر مستواك' },
+        hero: {
+          eyebrow: 'مساعد الحجز',
+          title: 'احجز برنامج اللغة الإنجليزية المناسب لك بكل وضوح وثقة.',
+          lead: 'بلا تعقيد أو نماذج طويلة. يساعدك المساعد التفاعلي على اختيار البرنامج وتحديد اليوم والساعة وتأكيد طلبك خلال دقائق.',
+          sub: 'يتم تسجيل كل طلب برقم مرجعي فريد، وسيتواصل معك فريق الأكاديمية لتأكيد الموعد والخطوات التالية.',
+          ctaTrial: 'احجز حصة تجريبية مجانية',
+          ctaRegular: 'حجز عادي',
+          ctaPrograms: 'عرض البرامج'
+        },
+        how: {
+          eyebrow: 'كيف يعمل',
+          title: 'ثلاث خطوات أنيقة لحجز جلستك',
+          text: 'نرشدك عبر محادثة بسيطة وسريعة ومناسبة للهاتف والحاسوب.',
+          s1Title: 'اختر البرنامج المناسب',
+          s1Text: 'اختر البرنامج الذي يتوافق مع أهدافك ومستواك الحالي.',
+          s2Title: 'اختر التاريخ والوقت',
+          s2Text: 'اختر أي يوم قادم والوقت المناسب لجدولك.',
+          s3Title: 'أكّد واحصل على PDF',
+          s3Text: 'احصل على إيصال PDF يحتوي على رقمك المرجعي وتعليمات المتابعة.'
+        },
+        values: {
+          v1Title: 'حجز موجّه خطوة بخطوة',
+          v1Text: 'تجربة تفاعلية سلسة تغنيك عن النماذج الجامدة.',
+          v2Title: 'اختيار فعلي للتاريخ والساعة',
+          v2Text: 'حدد اليوم من التقويم والوقت المفضل مباشرة داخل المساعد.',
+          v3Title: 'هوية أكاديمية +S',
+          v3Text: 'تصميم موحّد يعكس ألوان وجودة S+ English Academy.'
+        },
+        assist: {
+          eyebrow: 'تجربة تفاعلية',
+          title: 'مساعد الحجز المباشر',
+          text: 'يسجّل هذا المساعد طلب الحجز المبدئي، وسيراجع فريقنا الموعد للتواصل معك وتأكيده.',
+          boxTitle: 'مساعد الحجز S+',
+          boxSub: 'اختر البرنامج • حدد التاريخ والوقت • أكّد طلبك'
+        },
+        footer: {
+          about: 'أكاديمية إنجليزية راقية عبر الإنترنت للطلاب الطموحين والمهنيين الساعين إلى الطلاقة والثقة والتقدم المهني.',
+          quick: 'روابط سريعة', teacherApp: 'تقديم طلب المعلم', contact: 'تواصل معنا', email: 'البريد الإلكتروني:', phone: 'الهاتف / واتساب:',
+          copy: '© 2026 S+ English Academy. جميع الحقوق محفوظة.'
+        },
+        bot: {
+          welcomeBack: 'مرحبًا بعودتك{name}! أنت مسجّل بحسابك المفعّل ({email}). يمكنك الحجز مباشرة من ملف الطالب أو حجز حصة تجريبية مجانية أدناه.',
+          readyTitle: 'مستعد لحجز حصتك',
+          readyText: 'اختر الحجز من ملف الطالب، أو احجز حصة تجريبية مجانية لمدة 50 دقيقة، أو تابع هنا.',
+          bookInProfile: 'الحجز من ملف الطالب',
+          continueHere: 'المتابعة هنا',
+          freeTrialBtn: 'احجز حصة تجريبية مجانية (0 درهم)',
+          welcomeGuest: 'مرحبًا بك في أكاديمية +S! هل ترغب في حجز حصة تجريبية مجانية (بدون حساب) أم حجز برنامج مدفوع عبر حساب الطالب؟',
+          freeTrialTitle: 'حجز حصة تجريبية مجانية (0 درهم)',
+          freeTrialSub: 'حصة فردية مباشرة لمدة 50 دقيقة عبر خدمة الفيديو المدمجة في موقعنا مع أستاذ وتقييم مستوى — بدون الحاجة إلى حساب',
+          hasAccYes: 'نعم، لدي حساب بالفعل',
+          hasAccYesSub: 'سجّل الدخول للحجز من ملفك الشخصي',
+          hasAccNo: 'لا، ليس لدي حساب',
+          hasAccNoSub: 'أنشئ حسابًا حقيقيًا وفعّل بريدك ثم سجّل الدخول',
+          hasAccReply: 'نعم، لدي حساب',
+          hasAccMsg: 'رائع! سجّل الدخول بحسابك المفعّل وسننقلك مباشرة إلى قسم الحجز.',
+          signInTitle: 'سجّل الدخول لحجز حصتك',
+          signInSub: 'بعد تسجيل الدخول يمكنك إرسال ومتابعة حجوزاتك مباشرة.',
+          signInOpen: 'تسجيل الدخول وفتح الحجز',
+          back: 'رجوع',
+          noAccReply: 'لا، ليس لدي حساب',
+          noAccMsg: 'لحجز برنامج مدفوع يرجى إنشاء حساب طالب ببريد إلكتروني حقيقي، أو يمكنك حجز حصة تجريبية مجانية فورًا بدون حساب.',
+          createAccTitle: 'إنشاء حساب طالب وتسجيل الدخول',
+          createAccSteps: '1. أدخل اسمك وبريدك الحقيقي وكلمة المرور.<br>2. أدخل رمز التحقق المرسل لبريدك.<br>3. سجّل الدخول واحجز من ملفك.',
+          createVerifyBtn: 'إنشاء حساب وتأكيد البريد',
+          alreadyCreatedBtn: 'أنشأت الحساب مسبقًا؟ تسجيل الدخول',
+          ftIntro: 'ممتاز! أدخل بياناتك واليوم والساعة المفضلة لحجز حصة تجريبية مجانية مباشرة لمدة 50 دقيقة.',
+          ftCardTitle: 'احجز حصتك التجريبية المجانية (0 درهم)',
+          ftCardSub: 'التقِ بأستاذ معتمد وجهًا لوجه عبر خدمة الفيديو المباشر في موقعنا واحصل على تقييم لمستواك وخطة تعلّم مناسبة.',
+          ftNameLbl: 'الاسم الكامل *', ftNamePh: 'مثال: سلمى بنعلي',
+          ftEmailLbl: 'البريد الإلكتروني *', ftEmailPh: 'name@example.com',
+          ftPhoneLbl: 'الهاتف / واتساب *', ftPhonePh: '+212 600 000 000',
+          ftGroupLbl: 'الفئة العمرية',
+          ftProgLbl: 'البرنامج المطلوب',
+          ftLevelLbl: 'المستوى الحالي في الإنجليزية',
+          ftDateLbl: 'التاريخ المفضل *', ftTimeLbl: 'الوقت المفضل *',
+          ftGoalsLbl: 'أهداف التعلم (اختياري)', ftGoalsPh: 'مثال: الطلاقة في المحادثة، مقابلات العمل، IELTS...',
+          ftSubmit: 'تأكيد حجز الحصة التجريبية المجانية',
+          ftErrName: 'يرجى إدخال اسمك الكامل (حرفان على الأقل).',
+          ftErrDate: 'يرجى اختيار تاريخ اليوم أو تاريخ قادم.',
+          ftReserving: 'جارٍ تسجيل حجزك التجريبي المجاني...',
+          ftBookedMsg: 'تم حجز حصتك التجريبية المجانية! الرقم المرجعي: {ref}. سيرسل لك فريقنا رابط قاعة الفيديو المباشرة عبر واتساب أو البريد قريبًا.',
+          ftReservedTitle: 'تم حجز الحصة التجريبية (0 درهم)',
+          ftRefLbl: 'المرجع:', ftStudentLbl: 'الطالب:', ftProgSummaryLbl: 'البرنامج:', ftSlotLbl: 'الموعد المطلوب:', ftAt: 'الساعة',
+          ftAnother: 'حجز حصة تجريبية أخرى',
+          chooseProg: 'لنختر البرنامج الأنسب لهدفك.',
+          chooseDate: 'اختيار موفق. يرجى تحديد التاريخ المفضل من التقويم أدناه.',
+          selectDateTitle: 'اختر تاريخ الحصة', dateLbl: 'التاريخ', dateHelp: 'يمكنك اختيار أي تاريخ من اليوم فصاعدًا.', continueBtn: 'متابعة',
+          errDateEmpty: 'يرجى اختيار التاريخ.', errDatePast: 'لا يمكن اختيار تاريخ ماضٍ.',
+          chooseTime: 'ممتاز. اختر الآن الوقت الأنسب لك.',
+          selectTimeTitle: 'اختر الوقت المفضل', timeLbl: 'الوقت', timeHelp: 'اختر أي ساعة تناسبك.', errTimeEmpty: 'يرجى اختيار الوقت.',
+          reviewMsg: 'يرجى مراجعة تفاصيل الحجز أدناه قبل التأكيد.',
+          summaryProg: 'البرنامج:', summaryPrice: 'السعر:', summaryDate: 'التاريخ:', summaryTime: 'الوقت:',
+          confirmBtn: 'تأكيد', restartBtn: 'ابدأ من جديد',
+          askName: 'لإصدار إيصال PDF، يرجى إدخال اسمك الكامل.',
+          fullNameLbl: 'الاسم الكامل', fullNamePh: 'اسمك الكامل', errNameEmpty: 'يرجى إدخال اسمك الكامل.',
+          askEmail: 'يرجى إدخال بريدك الإلكتروني.',
+          emailLbl: 'البريد الإلكتروني', errEmailInvalid: 'يرجى إدخال بريد إلكتروني صحيح.',
+          askPhone: 'أخيرًا، أدخل رقم الهاتف أو واتساب.',
+          phoneLbl: 'الهاتف / واتساب', errPhoneEmpty: 'يرجى إدخال رقم الهاتف.',
+          submitBookingBtn: 'إرسال طلب الحجز',
+          submittingBooking: 'جارٍ إرسال طلب الحجز...',
+          receivedMsg: 'تم استلام طلبك بنجاح. الرقم المرجعي: {ref}. ستتواصل معك أكاديمية +S لتأكيد الموعد.',
+          statusLbl: 'الحالة:', statusVal: 'تم استلام الطلب — قيد التأكيد',
+          startNewBooking: 'بدء حجز جديد',
+          receiptReady: 'إيصال طلب الحجز جاهز',
+          receiptRecorded: 'تم تسجيل طلبك بالرقم المرجعي <strong>{ref}</strong>.',
+          receiptRecords: 'يمكنك طباعة هذا الإيصال أو حفظه للرجوع إليه.',
+          printPdfBtn: 'طباعة / حفظ الإيصال PDF', contactAcademy: 'تواصل مع الأكاديمية',
+          receiptNote: 'يتضمن الإيصال رقمك المرجعي الفريد، والطلب ما زال قيد المراجعة والتأكيد.',
+          popupErr: 'يرجى السماح بالنوافذ المنبثقة لعرض الإيصال أو طباعته.',
+          pdfTitle: 'إيصال طلب حجز', pdfWatermark: 'تم استلام الطلب • بانتظار التأكيد', pdfDetails: 'تفاصيل حجزك',
+          pdfGenerated: 'تم إنشاء المستند بتاريخ', pdfNextStep: 'الخطوة التالية:', pdfNextBody: 'تم تسجيل طلبك، وسيتواصل معك فريق الأكاديمية لتأكيد الموعد المتاح.',
+          groups: ['الأطفال (7–11)', 'الإعدادي (12–14)', 'الثانوي (15–17)', 'طالب جامعي', 'بالغ / مهني'],
+          ftPrograms: ['الطلاقة العامة', 'الإنجليزية للأعمال', 'التحضير للامتحانات (IELTS / TOEFL)', 'الإنجليزية للأطفال واليافعين', 'المحادثة والتحدث'],
+          levels: ['لست متأكدًا بعد (تقييم أثناء الحصة)', 'مبتدئ (A1–A2)', 'متوسط (B1–B2)', 'متقدم (C1–C2)'],
+          programs: [
+            { slug: 'business-english', name: 'الإنجليزية للأعمال', mad: '800 درهم', usd: '$80', text: 'للمهنيين الباحثين عن تواصل دولي قوي وحضور تنفيذي واثق.' },
+            { slug: 'exam-preparation', name: 'التحضير للامتحانات', mad: '500 درهم', usd: '$50', text: 'تدريب موجّه للتفوق في اختبارات الإنجليزية المعتمدة.' },
+            { slug: 'day-to-day-english', name: 'الإنجليزية اليومية', mad: '600 درهم', usd: '$60', text: 'تطوير الطلاقة والثقة في المحادثات اليومية والعملية.' },
+            { slug: 'private-tutoring', name: 'الدروس الفردية الخاصة', mad: '350 درهم', usd: '$35', text: 'توجيه فردي مخصص حسب مستواك وسرعتك وأهدافك.' },
+            { slug: 'speaking-classes', name: 'دروس المحادثة', mad: 'تواصل معنا للسعر', usd: '', text: 'تدريب مكثف على التحدث بطلاقة ووضوح وثقة.' }
+          ]
+        }
+      }
+    };
+
+    const GROUP_VALUES = ['Kids (7-11)', 'Middle School (12-14)', 'High School (15-17)', 'University Student', 'Adult / Professional'];
+    const FT_PROG_VALUES = ['General Fluency', 'Business English', 'Exam Preparation (IELTS / TOEFL)', 'Kids & Teens English', 'Speaking & Conversation'];
+    const LEVEL_VALUES = ['Not sure yet', 'Beginner (A1-A2)', 'Intermediate (B1-B2)', 'Advanced (C1-C2)'];
+
+    function getLang() {
+      return window.SplusI18n ? window.SplusI18n.getLang() : (localStorage.getItem('splus-lang') || 'en');
+    }
+
+    function getCopy() {
+      const lang = getLang();
+      return bookingDict[lang] || bookingDict.en;
+    }
+
+    function applyBookingStaticI18n(lang) {
+      const dict = bookingDict[lang] || bookingDict.en;
+      if (window.SplusI18n) {
+        window.SplusI18n.applyDictionary(bookingDict, lang);
+        window.SplusI18n.mountLanguageSelect('.nav-actions');
+      }
+      document.title = dict.pageTitle || bookingDict.en.pageTitle;
+    }
 
     const state = {
       program: null,
+      programSlug: null,
       priceMAD: null,
       priceUSD: null,
       date: null,
@@ -560,16 +1376,9 @@
       name: null,
       email: null,
       phone: null,
-      reference: null
+      reference: null,
+      signedInUser: null
     };
-
-    const programs = [
-      { name: 'Business English', mad: 'MAD 800', usd: '$80', text: 'For professionals seeking stronger international communication and executive presence.' },
-      { name: 'Exam Preparation', mad: 'MAD 500', usd: '$50', text: 'Targeted preparation for major English proficiency exams and academic goals.' },
-      { name: 'Day-to-Day English', mad: 'MAD 600', usd: '$60', text: 'Build confidence in real conversation for daily, social, and work situations.' },
-      { name: 'Private Tutoring', mad: 'MAD 350', usd: '$35', text: 'One-to-one coaching tailored to your pace, level, and personal objectives.' },
-      { name: 'Speaking Classes', mad: 'Contact for pricing', usd: '', text: 'Focused speaking practice to help students become clear, confident, and fluent.' }
-    ];
 
     const messages = document.getElementById('messages');
     const interactiveArea = document.getElementById('interactiveArea');
@@ -597,20 +1406,22 @@
 
     function setInteractive(html) {
       interactiveArea.innerHTML = html;
+      if (window.SplusI18n) window.SplusI18n.syncLinks(interactiveArea);
     }
 
     function optionButtons(items) {
       return `<div class="option-grid">${items.map((item, idx) => `
         <button class="choice-btn" data-choice="${idx}">
-          <span>${item.label || item.name || item}</span>
-          ${(item.small || item.text || item.mad) ? `<small>${item.small || item.text || `${item.mad}${item.usd ? ` • ${item.usd}` : ''}`}</small>` : ''}
+          <span>${escapeHTML(item.label || item.name || item)}</span>
+          ${(item.small || item.text || item.mad) ? `<small>${escapeHTML(item.small || item.text || `${item.mad}${item.usd ? ` • ${item.usd}` : ''}`)}</small>` : ''}
         </button>`).join('')}</div>`;
     }
 
     function actionButtons() {
+      const b = getCopy().bot;
       return `<div class="action-row">
-        <button class="btn btn-primary" id="confirmBtn">Confirm</button>
-        <button class="btn btn-outline" id="restartBtn">Start Over</button>
+        <button class="btn btn-primary" id="confirmBtn">${escapeHTML(b.confirmBtn)}</button>
+        <button class="btn btn-outline" id="restartBtn">${escapeHTML(b.restartBtn)}</button>
       </div>`;
     }
 
@@ -626,7 +1437,8 @@
     function formatDateForDisplay(rawDate) {
       if (!rawDate) return '';
       const date = new Date(rawDate + 'T12:00:00');
-      return date.toLocaleDateString('en-US', {
+      const localeTag = window.SplusI18n ? window.SplusI18n.getLocaleTag() : 'en-US';
+      return date.toLocaleDateString(localeTag, {
         weekday: 'long',
         year: 'numeric',
         month: 'long',
@@ -639,7 +1451,8 @@
       const [hour, minute] = rawTime.split(':');
       const date = new Date();
       date.setHours(Number(hour), Number(minute));
-      return date.toLocaleTimeString('en-US', {
+      const localeTag = window.SplusI18n ? window.SplusI18n.getLocaleTag() : 'en-US';
+      return date.toLocaleTimeString(localeTag, {
         hour: 'numeric',
         minute: '2-digit'
       });
@@ -654,14 +1467,18 @@
     }
 
     function createBookingPDF() {
-      const dateText = new Date().toLocaleString();
+      const lang = getLang();
+      const b = getCopy().bot;
+      const dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const localeTag = window.SplusI18n ? window.SplusI18n.getLocaleTag(lang) : 'en-US';
+      const dateText = new Date().toLocaleString(localeTag);
       const html = `<!DOCTYPE html>
-<html>
+<html lang="${lang}" dir="${dir}">
 <head>
 <meta charset="UTF-8">
-<title>Booking Request Receipt - ${escapeHTML(state.reference)}</title>
+<title>${escapeHTML(b.pdfTitle)} - ${escapeHTML(state.reference)}</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color:#1f2748}
+body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color:#1f2748;direction:${dir}}
 .card{max-width:860px;margin:0 auto;background:#fff;border:1px solid #d9deea;border-radius:20px;padding:34px;box-shadow:0 12px 30px rgba(0,0,0,.06)}
 .head{text-align:center;border-bottom:1px solid #e2e7f2;padding-bottom:18px;margin-bottom:26px}
 .head h1{margin:0;color:#5e2ca5;font-size:34px}
@@ -674,42 +1491,42 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
 .row{margin:8px 0}
 .note{background:#eef8ff;border:1px solid #cfe6ff;padding:18px;border-radius:16px;color:#2b3558}
 .footer{margin-top:22px;color:#7a8299;font-size:14px}
-.watermark{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:64px;color:rgba(53,208,200,.12);font-weight:800;pointer-events:none;white-space:nowrap}
+.watermark{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);font-size:52px;color:rgba(53,208,200,.12);font-weight:800;pointer-events:none;white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="watermark">REQUEST RECEIVED • NOT YET CONFIRMED</div>
+<div class="watermark">${escapeHTML(b.pdfWatermark)}</div>
 <div class="card">
   <div class="head">
-    <h1>Booking Request Receipt</h1>
+    <h1>${escapeHTML(b.pdfTitle)}</h1>
     <p>S+ English Academy</p>
   </div>
   <div class="ref">
-    <small>Reference Number</small>
+    <small>${escapeHTML(b.ftRefLbl)}</small>
     <strong>${escapeHTML(state.reference)}</strong>
   </div>
   <div class="section">
-    <h2>Your Booking Details</h2>
-    <div class="row"><strong>Name:</strong> ${escapeHTML(state.name)}</div>
-    <div class="row"><strong>Email:</strong> ${escapeHTML(state.email)}</div>
-    <div class="row"><strong>Phone:</strong> ${escapeHTML(state.phone)}</div>
-    <div class="row"><strong>Program:</strong> ${escapeHTML(state.program)}</div>
-    <div class="row"><strong>Price:</strong> ${escapeHTML(state.priceMAD)} ${state.priceUSD ? `(${escapeHTML(state.priceUSD)})` : ''}</div>
-    <div class="row"><strong>Date:</strong> ${escapeHTML(state.date)}</div>
-    <div class="row"><strong>Time:</strong> ${escapeHTML(state.time)} (${escapeHTML(state.timezone)})</div>
-    <div class="row"><strong>Status:</strong> Request received — not yet confirmed</div>
+    <h2>${escapeHTML(b.pdfDetails)}</h2>
+    <div class="row"><strong>${escapeHTML(b.fullNameLbl)}:</strong> ${escapeHTML(state.name)}</div>
+    <div class="row"><strong>${escapeHTML(b.emailLbl)}:</strong> ${escapeHTML(state.email)}</div>
+    <div class="row"><strong>${escapeHTML(b.phoneLbl)}:</strong> ${escapeHTML(state.phone)}</div>
+    <div class="row"><strong>${escapeHTML(b.summaryProg)}</strong> ${escapeHTML(state.program)}</div>
+    <div class="row"><strong>${escapeHTML(b.summaryPrice)}</strong> ${escapeHTML(state.priceMAD)} ${state.priceUSD ? `(${escapeHTML(state.priceUSD)})` : ''}</div>
+    <div class="row"><strong>${escapeHTML(b.summaryDate)}</strong> ${escapeHTML(state.date)}</div>
+    <div class="row"><strong>${escapeHTML(b.summaryTime)}</strong> ${escapeHTML(state.time)} (${escapeHTML(state.timezone)})</div>
+    <div class="row"><strong>${escapeHTML(b.statusLbl)}</strong> ${escapeHTML(b.statusVal)}</div>
   </div>
   <div class="note">
-    <strong>Next step:</strong> Your request has been recorded. S+ Academy will contact you to confirm availability and explain the next steps. This request is not a confirmed or paid enrollment.
+    <strong>${escapeHTML(b.pdfNextStep)}</strong> ${escapeHTML(b.pdfNextBody)}
   </div>
-  <div class="footer">Document generated on ${escapeHTML(dateText)}</div>
+  <div class="footer">${escapeHTML(b.pdfGenerated)} ${escapeHTML(dateText)}</div>
 </div>
 </body>
 </html>`;
 
       const win = window.open('', '_blank');
       if (!win) {
-        alert('Please allow pop-ups to view or print your booking confirmation.');
+        alert(b.popupErr);
         return null;
       }
       win.document.open();
@@ -719,37 +1536,31 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
     }
 
     function renderPDFActions() {
-      const emailSubject = `Booking Request ${state.reference} - ${state.program || 'English Course'}`;
+      const b = getCopy().bot;
+      const emailSubject = `${b.pdfTitle} ${state.reference} - ${state.program || 'S+ Academy'}`;
       const emailBody = [
-        `Hello S+ Academy,`,
+        `S+ Academy,`,
         ``,
-        `I have just submitted a booking request and would like to proceed with the following course:`,
-        ``,
-        `- Reference Number: ${state.reference}`,
-        `- Course / Program: ${state.program || 'English Course'}`,
-        `- Preferred Date: ${state.date || state.dateISO || 'Flexible'}`,
-        `- Preferred Time: ${state.time || state.time24 || 'Flexible'} (${state.timezone || ''})`,
-        `- Student Name: ${state.name || ''}`,
-        `- Email: ${state.email || ''}`,
-        `- Phone: ${state.phone || ''}`,
-        ``,
-        `Please let me know the next steps to confirm my spot.`,
-        ``,
-        `Best regards,`,
-        `${state.name || ''}`
+        `${b.ftRefLbl} ${state.reference}`,
+        `${b.summaryProg} ${state.program || ''}`,
+        `${b.summaryDate} ${state.date || state.dateISO || ''}`,
+        `${b.summaryTime} ${state.time || state.time24 || ''} (${state.timezone || ''})`,
+        `${b.fullNameLbl}: ${state.name || ''}`,
+        `${b.emailLbl}: ${state.email || ''}`,
+        `${b.phoneLbl}: ${state.phone || ''}`
       ].join('\n');
       const mailtoHref = `mailto:contact.englishcourse94@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
       resultArea.innerHTML = `
         <div class="result-box">
-          <h4>Booking request receipt ready</h4>
-          <p>Your request is recorded with reference number <strong>${escapeHTML(state.reference)}</strong>.</p>
-          <p>You may print or save this receipt for your records. You do not need to email it to S+ Academy.</p>
+          <h4>${escapeHTML(b.receiptReady)}</h4>
+          <p>${b.receiptRecorded.replace('{ref}', escapeHTML(state.reference))}</p>
+          <p>${escapeHTML(b.receiptRecords)}</p>
           <div class="result-actions">
-            <button class="btn btn-primary" id="viewPdfBtn">Print / Save receipt</button>
-            <a class="btn btn-outline" href="${mailtoHref}">Contact Academy</a>
+            <button class="btn btn-primary" id="viewPdfBtn">${escapeHTML(b.printPdfBtn)}</button>
+            <a class="btn btn-outline" href="${mailtoHref}">${escapeHTML(b.contactAcademy)}</a>
           </div>
-          <div class="note">The receipt includes your unique reference number. Your booking is not confirmed or paid.</div>
+          <div class="note">${escapeHTML(b.receiptNote)}</div>
         </div>`;
       document.getElementById('viewPdfBtn').addEventListener('click', () => {
         const pdfWindow = createBookingPDF();
@@ -758,19 +1569,269 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
       resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function startFlow() {
+    async function startFlow() {
+      const b = getCopy().bot;
       messages.innerHTML = '';
       interactiveArea.innerHTML = '';
       resultArea.innerHTML = '';
-      Object.assign(state, { program: null, priceMAD: null, priceUSD: null, date: null, dateISO: null, time: null, time24: null, name: null, email: null, phone: null, reference: null });
+      Object.assign(state, {
+        program: null,
+        programSlug: null,
+        priceMAD: null,
+        priceUSD: null,
+        date: null,
+        dateISO: null,
+        time: null,
+        time24: null,
+        name: null,
+        email: null,
+        phone: null,
+        reference: null,
+        signedInUser: null
+      });
       state.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Casablanca';
 
-      bot('Welcome to S+ Academy. I am here to help you find the right session. Let’s begin by choosing the program that best matches your goal.');
-      setInteractive(optionButtons(programs));
+      let verifiedUser = null;
+      if (backendConfigured) {
+        try {
+          const supabase = getSupabaseClient();
+          const u = await getSignedInUser(supabase);
+          if (u && u.email_confirmed_at) verifiedUser = u;
+        } catch {
+          verifiedUser = null;
+        }
+      }
+
+      if (verifiedUser) {
+        state.signedInUser = verifiedUser;
+        state.email = verifiedUser.email || null;
+        state.name = verifiedUser.user_metadata?.full_name || null;
+        bot(
+          b.welcomeBack
+            .replace('{name}', state.name ? `, ${state.name}` : '')
+            .replace('{email}', verifiedUser.email)
+        );
+        setInteractive(`
+          <div class="picker-card">
+            <h4>${escapeHTML(b.readyTitle)}</h4>
+            <p class="helper-text" style="margin-top:0;">${escapeHTML(b.readyText)}</p>
+            <div class="action-row" style="margin-top:14px;">
+              <a class="btn btn-primary" href="student.html?book=1#book-class">${escapeHTML(b.bookInProfile)}</a>
+              <button type="button" class="btn btn-outline" id="btnContinueVerifiedBooking">${escapeHTML(b.continueHere)}</button>
+              <button type="button" class="btn btn-outline" id="btnFreeTrialOption">${escapeHTML(b.freeTrialBtn)}</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('btnContinueVerifiedBooking').addEventListener('click', () => {
+          user(b.continueHere);
+          chooseProgram();
+        });
+        document.getElementById('btnFreeTrialOption').addEventListener('click', () => {
+          user(b.freeTrialBtn);
+          startFreeTrialBookingFlow();
+        });
+        return;
+      }
+
+      bot(b.welcomeGuest);
+      setInteractive(`
+        <div class="option-grid">
+          <button type="button" class="choice-btn" id="btnFreeTrialOption" style="grid-column: 1 / -1; border-color: #35d0c8; background: linear-gradient(135deg, rgba(53,208,200,0.09), rgba(94,44,165,0.05));">
+            <span>${escapeHTML(b.freeTrialTitle)}</span>
+            <small>${escapeHTML(b.freeTrialSub)}</small>
+          </button>
+          <button type="button" class="choice-btn" id="btnHasAccountYes">
+            <span>${escapeHTML(b.hasAccYes)}</span>
+            <small>${escapeHTML(b.hasAccYesSub)}</small>
+          </button>
+          <button type="button" class="choice-btn" id="btnHasAccountNo">
+            <span>${escapeHTML(b.hasAccNo)}</span>
+            <small>${escapeHTML(b.hasAccNoSub)}</small>
+          </button>
+        </div>
+      `);
+
+      document.getElementById('btnFreeTrialOption').addEventListener('click', () => {
+        user(b.freeTrialBtn);
+        startFreeTrialBookingFlow();
+      });
+
+      document.getElementById('btnHasAccountYes').addEventListener('click', () => {
+        user(b.hasAccReply);
+        bot(b.hasAccMsg);
+        setInteractive(`
+          <div class="picker-card">
+            <h4>${escapeHTML(b.signInTitle)}</h4>
+            <p class="helper-text" style="margin-top:0;">${escapeHTML(b.signInSub)}</p>
+            <div class="action-row" style="margin-top:14px;">
+              <a class="btn btn-primary" href="student-login.html?next=booking">${escapeHTML(b.signInOpen)}</a>
+              <button type="button" class="btn btn-outline" id="btnAccountBackStart">${escapeHTML(b.back)}</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('btnAccountBackStart').addEventListener('click', startFlow);
+      });
+
+      document.getElementById('btnHasAccountNo').addEventListener('click', () => {
+        user(b.noAccReply);
+        bot(b.noAccMsg);
+        setInteractive(`
+          <div class="picker-card">
+            <h4>${escapeHTML(b.createAccTitle)}</h4>
+            <p class="helper-text" style="margin-top:0;">${b.createAccSteps}</p>
+            <div class="action-row" style="margin-top:14px;">
+              <a class="btn btn-primary" href="student-login.html?mode=signup&next=booking">${escapeHTML(b.createVerifyBtn)}</a>
+              <a class="btn btn-outline" href="student-login.html?next=booking">${escapeHTML(b.alreadyCreatedBtn)}</a>
+              <button type="button" class="btn btn-outline" id="btnNoAccountBackStart">${escapeHTML(b.back)}</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('btnNoAccountBackStart').addEventListener('click', startFlow);
+      });
+    }
+
+    function startFreeTrialBookingFlow() {
+      const b = getCopy().bot;
+      const todayIso = getTodayDateString();
+      const tmr = new Date();
+      tmr.setDate(tmr.getDate() + 1);
+      const tmrIso = `${tmr.getFullYear()}-${String(tmr.getMonth() + 1).padStart(2, '0')}-${String(tmr.getDate()).padStart(2, '0')}`;
+
+      bot(b.ftIntro);
+      setInteractive(`
+        <div class="picker-card">
+          <h4>${escapeHTML(b.ftCardTitle)}</h4>
+          <p class="helper-text" style="margin-top:0;">${escapeHTML(b.ftCardSub)}</p>
+          <form id="assistantFreeTrialForm">
+            <div class="option-grid" style="margin-top:12px;">
+              <div>
+                <div class="label">${escapeHTML(b.ftNameLbl)}</div>
+                <input class="inline-input" id="ftAssistName" type="text" placeholder="${escapeHTML(b.ftNamePh)}" value="${escapeHTML(state.name || '')}" minlength="2" maxlength="120" required />
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftEmailLbl)}</div>
+                <input class="inline-input" id="ftAssistEmail" type="email" placeholder="${escapeHTML(b.ftEmailPh)}" value="${escapeHTML(state.email || '')}" maxlength="254" required />
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftPhoneLbl)}</div>
+                <input class="inline-input" id="ftAssistPhone" type="tel" placeholder="${escapeHTML(b.ftPhonePh)}" maxlength="40" required />
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftGroupLbl)}</div>
+                <select class="inline-input" id="ftAssistGroup">
+                  ${GROUP_VALUES.map((val, idx) => `<option value="${escapeHTML(val)}"${idx === 4 ? ' selected' : ''}>${escapeHTML(b.groups[idx] || val)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftProgLbl)}</div>
+                <select class="inline-input" id="ftAssistProgram">
+                  ${FT_PROG_VALUES.map((val, idx) => `<option value="${escapeHTML(val)}">${escapeHTML(b.ftPrograms[idx] || val)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftLevelLbl)}</div>
+                <select class="inline-input" id="ftAssistLevel">
+                  ${LEVEL_VALUES.map((val, idx) => `<option value="${escapeHTML(val)}">${escapeHTML(b.levels[idx] || val)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftDateLbl)}</div>
+                <input class="inline-input" id="ftAssistDate" type="date" min="${todayIso}" value="${tmrIso}" required />
+              </div>
+              <div>
+                <div class="label">${escapeHTML(b.ftTimeLbl)}</div>
+                <input class="inline-input" id="ftAssistTime" type="time" value="17:00" required />
+              </div>
+            </div>
+            <div class="label" style="margin-top:12px;">${escapeHTML(b.ftGoalsLbl)}</div>
+            <textarea class="inline-input" id="ftAssistGoals" rows="2" maxlength="600" placeholder="${escapeHTML(b.ftGoalsPh)}"></textarea>
+            <p class="helper-text" id="ftAssistStatus" role="status" aria-live="polite" style="color:var(--primary);font-weight:600;"></p>
+            <div class="action-row" style="margin-top:14px;">
+              <button type="submit" class="btn btn-primary" id="ftAssistSubmit">${escapeHTML(b.ftSubmit)}</button>
+              <button type="button" class="btn btn-outline" id="ftAssistBack">${escapeHTML(b.back)}</button>
+            </div>
+          </form>
+        </div>
+      `);
+
+      document.getElementById('ftAssistBack').addEventListener('click', startFlow);
+      document.getElementById('assistantFreeTrialForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const curB = getCopy().bot;
+        const statusEl = document.getElementById('ftAssistStatus');
+        const submitBtn = document.getElementById('ftAssistSubmit');
+
+        const progSel = document.getElementById('ftAssistProgram');
+        const payload = {
+          fullName: document.getElementById('ftAssistName').value.trim(),
+          email: document.getElementById('ftAssistEmail').value.trim().toLowerCase(),
+          phone: document.getElementById('ftAssistPhone').value.trim(),
+          learnerGroup: document.getElementById('ftAssistGroup').value,
+          program: progSel.value,
+          level: document.getElementById('ftAssistLevel').value,
+          preferredDate: document.getElementById('ftAssistDate').value,
+          preferredTime: document.getElementById('ftAssistTime').value,
+          timezone: state.timezone,
+          goals: document.getElementById('ftAssistGoals').value.trim(),
+          source: 'booking-assistant'
+        };
+
+        if (payload.fullName.length < 2) {
+          statusEl.textContent = curB.ftErrName;
+          return;
+        }
+        if (payload.preferredDate < getTodayDateString()) {
+          statusEl.textContent = curB.ftErrDate;
+          return;
+        }
+
+        submitBtn.disabled = true;
+        statusEl.textContent = curB.ftReserving;
+
+        try {
+          const resp = await fetch('api/free-trials', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || 'Could not submit your free trial request.');
+          }
+          const trial = data.trial || {};
+          const ref = trial.reference || 'FT-BOOKED';
+          const progLabel = progSel.options[progSel.selectedIndex]?.textContent || payload.program;
+          bot(curB.ftBookedMsg.replace('{ref}', ref));
+          setInteractive(`
+            <div class="summary">
+              <strong>${escapeHTML(curB.ftReservedTitle)}</strong><br>
+              <strong>${escapeHTML(curB.ftRefLbl)}</strong> ${escapeHTML(ref)}<br>
+              <strong>${escapeHTML(curB.ftStudentLbl)}</strong> ${escapeHTML(trial.fullName || payload.fullName)}<br>
+              <strong>${escapeHTML(curB.ftProgSummaryLbl)}</strong> ${escapeHTML(progLabel)}<br>
+              <strong>${escapeHTML(curB.ftSlotLbl)}</strong> ${escapeHTML(formatDateForDisplay(payload.preferredDate))} ${escapeHTML(curB.ftAt)} ${escapeHTML(formatTimeForDisplay(payload.preferredTime))}
+            </div>
+            <div class="action-row" style="margin-top:14px;">
+              <button type="button" class="btn btn-outline" id="btnFtReset">${escapeHTML(curB.ftAnother)}</button>
+              <a class="btn btn-primary" href="index.html">${escapeHTML(getCopy().nav.home)}</a>
+            </div>
+          `);
+          document.getElementById('btnFtReset').addEventListener('click', startFlow);
+        } catch (err) {
+          statusEl.textContent = err.message || 'Unable to reserve your free trial right now.';
+          submitBtn.disabled = false;
+        }
+      });
+    }
+
+    function chooseProgram() {
+      const b = getCopy().bot;
+      bot(b.chooseProg);
+      setInteractive(optionButtons(b.programs));
       interactiveArea.querySelectorAll('[data-choice]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const selected = programs[Number(btn.dataset.choice)];
+          const selected = getCopy().bot.programs[Number(btn.dataset.choice)];
           state.program = selected.name;
+          state.programSlug = selected.slug;
           state.priceMAD = selected.mad;
           state.priceUSD = selected.usd;
           user(`${selected.name}${selected.mad ? ` — ${selected.mad}` : ''}`);
@@ -780,24 +1841,24 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
     }
 
     function chooseDate() {
-      bot('Great choice. Please choose your preferred class date from the calendar below.');
+      const b = getCopy().bot;
+      bot(b.chooseDate);
       setInteractive(`
         <div class="picker-card">
-          <h4>Select your class date</h4>
-          <div class="label">Date</div>
+          <h4>${escapeHTML(b.selectDateTitle)}</h4>
+          <div class="label">${escapeHTML(b.dateLbl)}</div>
           <input class="inline-input" id="dateInput" type="date" min="${getTodayDateString()}" />
-          <div class="helper-text">You can choose any date from today onward.</div>
+          <div class="helper-text">${escapeHTML(b.dateHelp)}</div>
           <div style="height:14px"></div>
-          <button class="btn btn-primary" id="dateNext">Continue</button>
+          <button class="btn btn-primary" id="dateNext">${escapeHTML(b.continueBtn)}</button>
         </div>
       `);
 
       document.getElementById('dateNext').addEventListener('click', () => {
+        const curB = getCopy().bot;
         const value = document.getElementById('dateInput').value;
-        if (!value) return alert('Please choose a date.');
-        if (value < getTodayDateString()) {
-          return alert('Past dates cannot be selected. Please choose today or a future date.');
-        }
+        if (!value) return alert(curB.errDateEmpty);
+        if (value < getTodayDateString()) return alert(curB.errDatePast);
         state.dateISO = value;
         state.date = formatDateForDisplay(value);
         user(state.date);
@@ -806,21 +1867,23 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
     }
 
     function chooseTime() {
-      bot('Perfect. Now choose any time that works best for you.');
+      const b = getCopy().bot;
+      bot(b.chooseTime);
       setInteractive(`
         <div class="picker-card">
-          <h4>Select your preferred time</h4>
-          <div class="label">Time</div>
+          <h4>${escapeHTML(b.selectTimeTitle)}</h4>
+          <div class="label">${escapeHTML(b.timeLbl)}</div>
           <input class="inline-input" id="timeInput" type="time" />
-          <div class="helper-text">You may choose any time you prefer.</div>
+          <div class="helper-text">${escapeHTML(b.timeHelp)}</div>
           <div style="height:14px"></div>
-          <button class="btn btn-primary" id="timeNext">Continue</button>
+          <button class="btn btn-primary" id="timeNext">${escapeHTML(b.continueBtn)}</button>
         </div>
       `);
 
       document.getElementById('timeNext').addEventListener('click', () => {
+        const curB = getCopy().bot;
         const value = document.getElementById('timeInput').value;
-        if (!value) return alert('Please choose a time.');
+        if (!value) return alert(curB.errTimeEmpty);
         state.time24 = value;
         state.time = formatTimeForDisplay(value);
         user(state.time);
@@ -829,55 +1892,68 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
     }
 
     function confirmSummary() {
-      bot('Please review your booking details below. If everything looks correct, confirm to continue.');
+      const b = getCopy().bot;
+      bot(b.reviewMsg);
       setInteractive(`
         <div class="summary">
-          <div><strong>Program:</strong> ${state.program}</div>
-          <div><strong>Price:</strong> ${state.priceMAD} ${state.priceUSD ? `(${state.priceUSD})` : ''}</div>
-          <div><strong>Date:</strong> ${state.date}</div>
-          <div><strong>Time:</strong> ${state.time}</div>
+          <div><strong>${escapeHTML(b.summaryProg)}</strong> ${escapeHTML(state.program)}</div>
+          <div><strong>${escapeHTML(b.summaryPrice)}</strong> ${escapeHTML(state.priceMAD)} ${state.priceUSD ? `(${escapeHTML(state.priceUSD)})` : ''}</div>
+          <div><strong>${escapeHTML(b.summaryDate)}</strong> ${escapeHTML(state.date)}</div>
+          <div><strong>${escapeHTML(b.summaryTime)}</strong> ${escapeHTML(state.time)}</div>
         </div>
         <div style="height:14px"></div>
         ${actionButtons()}
       `);
       document.getElementById('confirmBtn').addEventListener('click', () => {
-        user('Confirm');
-        collectName();
+        user(getCopy().bot.confirmBtn);
+        if (state.name && state.email) {
+          collectPhone();
+        } else {
+          collectName();
+        }
       });
       document.getElementById('restartBtn').addEventListener('click', () => {
-        user('Start Over');
+        user(getCopy().bot.restartBtn);
         startFlow();
       });
     }
 
     function collectName() {
-      bot('To generate your PDF confirmation, please enter your full name.');
+      const b = getCopy().bot;
+      bot(b.askName);
       setInteractive(`
-        <div class="label">Full name</div>
-        <input class="inline-input" id="nameInput" placeholder="Your full name" />
+        <div class="label">${escapeHTML(b.fullNameLbl)}</div>
+        <input class="inline-input" id="nameInput" placeholder="${escapeHTML(b.fullNamePh)}" value="${escapeHTML(state.name || '')}" />
         <div style="height:14px"></div>
-        <button class="btn btn-primary" id="nameNext">Continue</button>
+        <button class="btn btn-primary" id="nameNext">${escapeHTML(b.continueBtn)}</button>
       `);
       document.getElementById('nameNext').addEventListener('click', () => {
+        const curB = getCopy().bot;
         const value = document.getElementById('nameInput').value.trim();
-        if (!value) return alert('Please enter your full name.');
+        if (!value) return alert(curB.errNameEmpty);
         state.name = value;
         user(value);
-        collectEmail();
+        if (state.email) {
+          collectPhone();
+        } else {
+          collectEmail();
+        }
       });
     }
 
     function collectEmail() {
-      bot('Please enter your email address.');
+      const b = getCopy().bot;
+      bot(b.askEmail);
       setInteractive(`
-        <div class="label">Email address</div>
-        <input class="inline-input" id="emailInput" type="email" placeholder="name@example.com" />
+        <div class="label">${escapeHTML(b.emailLbl)}</div>
+        <input class="inline-input" id="emailInput" type="email" placeholder="name@example.com" value="${escapeHTML(state.email || '')}" />
         <div style="height:14px"></div>
-        <button class="btn btn-primary" id="emailNext">Continue</button>
+        <button class="btn btn-primary" id="emailNext">${escapeHTML(b.continueBtn)}</button>
       `);
       document.getElementById('emailNext').addEventListener('click', () => {
+        const curB = getCopy().bot;
         const value = document.getElementById('emailInput').value.trim();
-        if (!document.getElementById('emailInput').checkValidity()) return alert('Please enter a valid email address.');
+        if (!document.getElementById('emailInput').checkValidity()) return alert(curB.errEmailInvalid);
         state.email = value;
         user(value);
         collectPhone();
@@ -885,27 +1961,29 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
     }
 
     function collectPhone() {
-      bot('Finally, enter your phone or WhatsApp number.');
+      const b = getCopy().bot;
+      bot(b.askPhone);
       setInteractive(`
-        <div class="label">Phone / WhatsApp</div>
+        <div class="label">${escapeHTML(b.phoneLbl)}</div>
         <input class="inline-input" id="phoneInput" placeholder="+212 ..." />
         <div style="height:14px"></div>
-        <button class="btn btn-primary" id="finishBtn">Submit Booking Request</button>
+        <button class="btn btn-primary" id="finishBtn">${escapeHTML(b.submitBookingBtn)}</button>
         <div id="bookingCaptcha"></div>
         <p id="bookingSubmitStatus" role="status" aria-live="polite"></p>
       `);
       document.getElementById('finishBtn').addEventListener('click', async (event) => {
+        const curB = getCopy().bot;
         const value = document.getElementById('phoneInput').value.trim();
-        if (!value) return alert('Please enter your phone number.');
+        if (!value) return alert(curB.errPhoneEmpty);
         state.phone = value;
         user(value);
         const button = event.currentTarget;
         const status = document.getElementById('bookingSubmitStatus');
         button.disabled = true;
-        status.textContent = 'Submitting your booking request...';
+        status.textContent = curB.submittingBooking;
         try {
           const result = await submitPublicRequest('submit-booking-request', {
-            programSlug: state.program.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+            programSlug: state.programSlug || state.program.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
             requestedDate: state.dateISO,
             requestedTime: state.time24,
             requestedTimezone: state.timezone,
@@ -914,8 +1992,8 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
             phone: state.phone
           }, document.getElementById('bookingCaptcha'));
           state.reference = result.reference;
-          bot(`Your booking request was received. Reference number: ${state.reference}. S+ Academy will contact you to confirm availability.`);
-          setInteractive(`<div class="summary"><strong>Status:</strong> Request received — not yet confirmed<br><strong>Reference:</strong> ${escapeHTML(state.reference)}</div><div style="height:14px"></div><button class="btn btn-outline" id="restartFlowBtn">Start New Booking</button>`);
+          bot(curB.receivedMsg.replace('{ref}', state.reference));
+          setInteractive(`<div class="summary"><strong>${escapeHTML(curB.statusLbl)}</strong> ${escapeHTML(curB.statusVal)}<br><strong>${escapeHTML(curB.ftRefLbl)}</strong> ${escapeHTML(state.reference)}</div><div style="height:14px"></div><button class="btn btn-outline" id="restartFlowBtn">${escapeHTML(curB.startNewBooking)}</button>`);
           document.getElementById('restartFlowBtn').addEventListener('click', startFlow);
           renderPDFActions();
         } catch (error) {
@@ -925,7 +2003,28 @@ body{font-family:Arial,sans-serif;background:#f5f6fb;margin:0;padding:30px;color
       });
     }
 
-    startFlow();
+    document.getElementById('heroFreeTrialBtn')?.addEventListener('click', () => {
+      startFlow().then(() => {
+        user(getCopy().bot.freeTrialBtn);
+        startFreeTrialBookingFlow();
+      });
+    });
+
+    window.addEventListener('splus:langchange', (e) => {
+      applyBookingStaticI18n(e.detail.lang);
+      startFlow();
+    });
+
+    applyBookingStaticI18n(getLang());
+
+    startFlow().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('trial') === '1') {
+        user(getCopy().bot.freeTrialBtn);
+        startFreeTrialBookingFlow();
+        document.getElementById('assistant')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   </script>
 </body>
 </html>

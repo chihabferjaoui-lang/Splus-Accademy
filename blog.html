@@ -5,15 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Opening S+ Academy Blog</title>
+  <script src="js/site-i18n.js"></script>
 </head>
 <body>
-  <p>The blog is part of the S+ Academy home page. <a id="blogLink" href="index.html#blog">Open the S+ Academy blog</a>.</p>
+  <p id="blogNotice">The blog is part of the S+ Academy home page. <a id="blogLink" href="index.html#blog">Open the S+ Academy blog</a>.</p>
   <script>
+    const copy = {
+      en: { title: "Opening S+ Academy Blog", before: "The blog is part of the S+ Academy home page. ", link: "Open the S+ Academy blog" },
+      fr: { title: "Ouverture du blog S+ Academy", before: "Le blog fait partie de la page d'accueil de S+ Academy. ", link: "Ouvrir le blog S+ Academy" },
+      es: { title: "Abriendo el blog de S+ Academy", before: "El blog forma parte de la página principal de S+ Academy. ", link: "Abrir el blog de S+ Academy" },
+      pt: { title: "Abrindo o blog da S+ Academy", before: "O blog faz parte da página inicial da S+ Academy. ", link: "Abrir o blog da S+ Academy" },
+      zh: { title: "正在打开 S+ Academy 博客", before: "博客位于 S+ Academy 首页中。", link: "打开 S+ Academy 博客" },
+      ar: { title: "جارٍ فتح مدونة S+ Academy", before: "المدونة جزء من الصفحة الرئيسية لأكاديمية S+ Academy. ", link: "افتح مدونة S+ Academy" }
+    };
+    const lang = window.SplusI18n ? window.SplusI18n.getLang() : "en";
+    const t = copy[lang] || copy.en;
+    document.title = t.title;
+    const notice = document.getElementById("blogNotice");
+    const linkEl = document.getElementById("blogLink");
+    notice.firstChild.textContent = t.before;
+    linkEl.textContent = t.link;
+
     const article = new URLSearchParams(window.location.search).get("post");
-    const destination = article
+    const rawDest = article
       ? `index.html#blog/${encodeURIComponent(article)}`
       : "index.html#blog";
-    document.getElementById("blogLink").href = destination;
+    const destination = window.SplusI18n ? window.SplusI18n.withLang(rawDest, lang) : rawDest;
+    linkEl.href = destination;
     window.location.replace(destination);
   </script>
 </body>

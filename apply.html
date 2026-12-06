@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Application | S+ English Academy</title>
   <meta name="description" content="Apply to join S+ English Academy. Choose your program, share your schedule, and submit your application in minutes." />
+  <script src="js/site-i18n.js"></script>
 
   <style>
     :root {
@@ -32,6 +33,42 @@
       color: var(--text);
       background: linear-gradient(135deg, #f7f8fd 0%, #f3f5ff 30%, #f9fbff 100%);
       line-height: 1.6;
+    }
+
+    body.rtl {
+      direction: rtl;
+      text-align: right;
+    }
+
+    body.rtl .bubble.bot {
+      border-top-left-radius: 18px;
+      border-top-right-radius: 6px;
+    }
+
+    body.rtl .bubble.user {
+      border-top-right-radius: 18px;
+      border-top-left-radius: 6px;
+    }
+
+    body.rtl .choice-btn {
+      text-align: right;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      border-radius: 12px;
+      border: 1px solid #d8dff0;
+      background: #fff;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -414,29 +451,31 @@
       </a>
 
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#programs">Programs</a>
-        <a href="booking.html">Book a Class</a>
-        <a class="active" href="apply.html">Apply</a>
-        <a href="teacher-apply.html">Teacher Jobs</a>
-        <a href="test.html">Test Your Level</a>
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#about" data-i18n="nav.about">About</a>
+        <a href="index.html#programs" data-i18n="nav.programs">Programs</a>
+        <a href="booking.html" data-i18n="nav.booking">Book a Class</a>
+        <a class="active" href="apply.html" data-i18n="nav.apply">Apply</a>
+        <a href="teacher-apply.html" data-i18n="nav.teacherJobs">Teacher Jobs</a>
+        <a href="test.html" data-i18n="nav.test">Test Your Level</a>
       </nav>
 
-      <a class="btn btn-primary" href="test.html">Test Your Level</a>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="test.html" data-i18n="nav.cta">Test Your Level</a>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Student Application</div>
-        <h1>Apply and secure your seat.</h1>
-        <p class="lead">Complete a guided application in minutes. Choose your program, share your availability, and we’ll confirm your schedule and Zoom access within 24 hours.</p>
-        <p class="sub"><strong>Next step after applying:</strong> our team will reply with confirmation and Zoom details.</p>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Student Application</div>
+        <h1 data-i18n="hero.title">Apply and secure your seat.</h1>
+        <p class="lead" data-i18n="hero.lead">Complete a guided application in minutes. Choose your program, share your availability, and we’ll confirm your schedule and built-in live video classroom access within 24 hours.</p>
+        <p class="sub" data-i18n-html="hero.sub"><strong>Next step after applying:</strong> our team will reply with confirmation and your website live video classroom details.</p>
         <div class="hero-actions">
-          <a href="#studentAssistant" class="btn btn-primary">Start Application</a>
-          <a href="index.html#programs" class="btn btn-outline">View Programs</a>
+          <a href="#studentAssistant" class="btn btn-primary" data-i18n="hero.startBtn">Start Application</a>
+          <a href="index.html#programs" class="btn btn-outline" data-i18n="hero.programsBtn">View Programs</a>
         </div>
       </div>
 
@@ -449,23 +488,23 @@
   <section>
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">How It Works</div>
-        <h2>A premium guided application</h2>
-        <p>One question at a time. No long cold forms. Submit your request and we’ll confirm your session by email/WhatsApp.</p>
+        <div class="eyebrow" data-i18n="how.eyebrow">How It Works</div>
+        <h2 data-i18n="how.title">A premium guided application</h2>
+        <p data-i18n="how.sub">One question at a time. No long cold forms. Submit your request and we’ll confirm your session by email/WhatsApp.</p>
       </div>
 
       <div class="info-grid">
         <div class="info-card">
-          <h3>Choose a program</h3>
-          <p>Business, Exam Prep, Day-to-Day, Private Tutoring, or Speaking classes.</p>
+          <h3 data-i18n="how.c1Title">Choose a program</h3>
+          <p data-i18n="how.c1Text">Business, Exam Prep, Day-to-Day, Private Tutoring, or Speaking classes.</p>
         </div>
         <div class="info-card">
-          <h3>Share schedule & level</h3>
-          <p>We collect your preferred times and your current English level.</p>
+          <h3 data-i18n="how.c2Title">Share schedule &amp; level</h3>
+          <p data-i18n="how.c2Text">We collect your preferred times and your current English level.</p>
         </div>
         <div class="info-card">
-          <h3>Submit in minutes</h3>
-          <p>Your application is emailed directly to the academy for confirmation.</p>
+          <h3 data-i18n="how.c3Title">Submit in minutes</h3>
+          <p data-i18n="how.c3Text">Your application is emailed directly to the academy for confirmation.</p>
         </div>
       </div>
     </div>
@@ -474,15 +513,15 @@
   <section id="studentAssistant">
     <div class="container">
       <div class="section-head">
-        <div class="eyebrow">Interactive Application</div>
-        <h2>Student application assistant</h2>
-        <p>Answer a few short questions, review your details, then submit.</p>
+        <div class="eyebrow" data-i18n="assistant.eyebrow">Interactive Application</div>
+        <h2 data-i18n="assistant.title">Student application assistant</h2>
+        <p data-i18n="assistant.sub">Answer a few short questions, review your details, then submit.</p>
       </div>
 
       <div class="assistant-shell">
         <div class="assistant-top">
-          <h3>S+ Student Application Assistant</h3>
-          <p>Choose program • Share schedule • Submit application</p>
+          <h3 data-i18n="assistant.topTitle">S+ Student Application Assistant</h3>
+          <p data-i18n="assistant.topSub">Choose program • Share schedule • Submit application</p>
         </div>
 
         <div class="assistant-body">
@@ -500,26 +539,25 @@
       <div class="footer-grid">
         <div>
           <h4>S+ Academy</h4>
-          <p>An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
+          <p data-i18n="footer.about">An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h4 data-i18n="footer.linksTitle">Quick Links</h4>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#programs">Programs</a></li>
-            <li><a href="booking.html">Book a Class</a></li>
-            <li><a href="teacher-apply.html">Teacher Jobs</a></li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="index.html#programs" data-i18n="nav.programs">Programs</a></li>
+            <li><a href="booking.html" data-i18n="nav.booking">Book a Class</a></li>
+            <li><a href="teacher-apply.html" data-i18n="nav.teacherJobs">Teacher Jobs</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
-          <p><strong>Email:</strong><br>contact.englishcourse94@gmail.com</p>
-          <p><strong>Phone / WhatsApp:</strong><br>+212 718 613 036</p>
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <p><strong data-i18n="footer.emailLabel">Email:</strong><br>contact.englishcourse94@gmail.com</p>
+          <p><strong data-i18n="footer.phoneLabel">Phone / WhatsApp:</strong><br>+212 718 613 036</p>
         </div>
       </div>
       <div class="bottom">
-        <span>© 2026 S+ English Academy. All rights reserved.</span>
-        <span>Live via Zoom</span>
+        <span data-i18n="footer.copyright">© 2026 S+ English Academy. All rights reserved.</span>
       </div>
     </div>
   </footer>
@@ -527,32 +565,631 @@
   <script type="module">
     import { submitPublicRequest } from "./js/public-submissions.js";
 
+    const applyDict = {
+      en: {
+        pageTitle: "Student Application | S+ English Academy",
+        nav: { home: "Home", about: "About", programs: "Programs", booking: "Book a Class", apply: "Apply", teacherJobs: "Teacher Jobs", test: "Test Your Level", cta: "Test Your Level" },
+        hero: {
+          eyebrow: "Student Application",
+          title: "Apply and secure your seat.",
+          lead: "Complete a guided application in minutes. Choose your program, share your availability, and we’ll confirm your schedule and built-in live video classroom access within 24 hours.",
+          sub: "<strong>Next step after applying:</strong> our team will reply with confirmation and your website live video classroom details.",
+          startBtn: "Start Application",
+          programsBtn: "View Programs"
+        },
+        how: {
+          eyebrow: "How It Works",
+          title: "A premium guided application",
+          sub: "One question at a time. No long cold forms. Submit your request and we’ll confirm your session by email/WhatsApp.",
+          c1Title: "Choose a program",
+          c1Text: "Business, Exam Prep, Day-to-Day, Private Tutoring, or Speaking classes.",
+          c2Title: "Share schedule & level",
+          c2Text: "We collect your preferred times and your current English level.",
+          c3Title: "Submit in minutes",
+          c3Text: "Your application is emailed directly to the academy for confirmation."
+        },
+        assistant: {
+          eyebrow: "Interactive Application",
+          title: "Student application assistant",
+          sub: "Answer a few short questions, review your details, then submit.",
+          topTitle: "S+ Student Application Assistant",
+          topSub: "Choose program • Share schedule • Submit application"
+        },
+        footer: {
+          about: "An elite online English academy for ambitious students and professionals seeking fluency, confidence, and career advancement.",
+          linksTitle: "Quick Links",
+          contactTitle: "Contact",
+          emailLabel: "Email:",
+          phoneLabel: "Phone / WhatsApp:",
+          copyright: "© 2026 S+ English Academy. All rights reserved."
+        },
+        programs: [
+          { value: "Business English", label: "Business English", small: "MAD 800 • $80" },
+          { value: "Exam Preparation", label: "Exam Preparation", small: "MAD 500 • $50" },
+          { value: "Day-to-Day English", label: "Day-to-Day English", small: "MAD 600 • $60" },
+          { value: "Private Tutoring", label: "Private Tutoring", small: "MAD 350 • $35" },
+          { value: "Speaking Classes", label: "Speaking Classes", small: "Contact for pricing" }
+        ],
+        levels: [
+          { value: "A1 (Beginner)", label: "A1 (Beginner)", small: "Basic words and simple sentences" },
+          { value: "A2 (Elementary)", label: "A2 (Elementary)", small: "Everyday phrases, simple conversations" },
+          { value: "B1 (Intermediate)", label: "B1 (Intermediate)", small: "Comfortable daily communication" },
+          { value: "B2 (Upper-Intermediate)", label: "B2 (Upper-Intermediate)", small: "Strong communication at work/social" },
+          { value: "C1 (Advanced)", label: "C1 (Advanced)", small: "Professional/academic confidence" },
+          { value: "C2 (Mastery)", label: "C2 (Mastery)", small: "Near-native control" }
+        ],
+        flow: {
+          welcome: "Welcome to S+ Academy. Let’s complete your student application.",
+          prefillBot: "I see you selected: \"{program}\". If that’s correct, continue. Otherwise choose a program below.",
+          selectedProgram: "Selected program:",
+          continueBtn: "Continue",
+          changeProgramBtn: "Change Program",
+          askProgram: "First: choose the program you want to apply for.",
+          askSchedule: "Great. What days/times work best for you? (Include timezone if possible)",
+          scheduleLabel: "Preferred schedule",
+          schedulePlaceholder: "Example: Mon/Wed/Fri 7pm–9pm (Morocco time), weekends flexible...",
+          errSchedule: "Please enter your preferred schedule.",
+          askLevel: "What is your current English level? (Estimate is fine)",
+          askGoals: "What are your goals? (Work, exams, speaking, travel, confidence, etc.)",
+          goalsLabel: "Your goals",
+          goalsPlaceholder: "Example: Improve speaking confidence for interviews, expand vocabulary, prepare for IELTS...",
+          errGoals: "Please enter your goals.",
+          askName: "What is your full name?",
+          nameLabel: "Full name",
+          namePlaceholder: "Your full name",
+          errName: "Please enter your full name.",
+          askEmail: "Your email address?",
+          emailLabel: "Email",
+          emailPlaceholder: "name@example.com",
+          errEmail: "Please enter a valid email.",
+          askPhone: "Your phone / WhatsApp number?",
+          phoneLabel: "Phone / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          reviewBtn: "Review Application",
+          errPhone: "Please enter your phone/WhatsApp number.",
+          summaryBot: "Perfect. Please review your application before submitting.",
+          sumProgram: "Program:",
+          sumSchedule: "Preferred schedule:",
+          sumLevel: "Level:",
+          sumGoals: "Goals:",
+          sumName: "Name:",
+          sumEmail: "Email:",
+          sumPhone: "Phone:",
+          submitBtn: "Submit Application",
+          restartBtn: "Start Over",
+          readyBot: "Your application is ready to submit securely to S+ Academy.",
+          readyTitle: "Ready to submit",
+          readyDesc: "Complete the security check to submit your application.",
+          finalSendBtn: "Send Application",
+          newAppBtn: "Start New Application",
+          replyNote: "We will reply within 24 hours with confirmation and website live video classroom details.",
+          submitting: "Submitting your application...",
+          submitted: "Your application was submitted successfully. S+ Academy will contact you soon."
+        }
+      },
+      fr: {
+        pageTitle: "Candidature Étudiant | S+ English Academy",
+        nav: { home: "Accueil", about: "À propos", programs: "Programmes", booking: "Réserver un cours", apply: "Postuler", teacherJobs: "Recrutement", test: "Tester votre niveau", cta: "Tester votre niveau" },
+        hero: {
+          eyebrow: "Candidature étudiant",
+          title: "Postulez et réservez votre place.",
+          lead: "Complétez une candidature guidée en quelques minutes. Choisissez votre programme, partagez vos disponibilités et nous confirmerons votre emploi du temps et votre accès à notre service vidéo en direct sous 24 heures.",
+          sub: "<strong>Étape suivante :</strong> notre équipe vous répondra avec la confirmation et les détails de la salle vidéo en direct sur notre site.",
+          startBtn: "Commencer la candidature",
+          programsBtn: "Voir les programmes"
+        },
+        how: {
+          eyebrow: "Comment ça marche",
+          title: "Une candidature guidée simple",
+          sub: "Une question à la fois. Pas de long formulaire. Envoyez votre demande et nous confirmerons par e-mail ou WhatsApp.",
+          c1Title: "Choisissez un programme",
+          c1Text: "Anglais des affaires, préparation aux examens, anglais quotidien, cours particuliers ou expression orale.",
+          c2Title: "Horaires et niveau",
+          c2Text: "Indiquez vos disponibilités préférées et votre niveau d'anglais actuel.",
+          c3Title: "Envoi en quelques minutes",
+          c3Text: "Votre candidature est transmise directement à l'académie pour confirmation."
+        },
+        assistant: {
+          eyebrow: "Candidature interactive",
+          title: "Assistant de candidature étudiant",
+          sub: "Répondez à quelques questions rapides, vérifiez vos informations puis envoyez.",
+          topTitle: "Assistant S+ Candidature Étudiant",
+          topSub: "Programme • Disponibilités • Envoi du dossier"
+        },
+        footer: {
+          about: "Une académie d'anglais en ligne d'excellence pour les étudiants et professionnels ambitieux.",
+          linksTitle: "Liens rapides",
+          contactTitle: "Contact",
+          emailLabel: "E-mail :",
+          phoneLabel: "Téléphone / WhatsApp :",
+          copyright: "© 2026 S+ English Academy. Tous droits réservés."
+        },
+        programs: [
+          { value: "Business English", label: "Anglais des affaires", small: "800 MAD • 80 $" },
+          { value: "Exam Preparation", label: "Préparation aux examens", small: "500 MAD • 50 $" },
+          { value: "Day-to-Day English", label: "Anglais quotidien", small: "600 MAD • 60 $" },
+          { value: "Private Tutoring", label: "Cours particuliers", small: "350 MAD • 35 $" },
+          { value: "Speaking Classes", label: "Cours d'expression orale", small: "Nous contacter pour les tarifs" }
+        ],
+        levels: [
+          { value: "A1 (Beginner)", label: "A1 (Débutant)", small: "Mots de base et phrases simples" },
+          { value: "A2 (Elementary)", label: "A2 (Élémentaire)", small: "Expressions courantes, échanges simples" },
+          { value: "B1 (Intermediate)", label: "B1 (Intermédiaire)", small: "Communication quotidienne à l'aise" },
+          { value: "B2 (Upper-Intermediate)", label: "B2 (Intermédiaire supérieur)", small: "Communication solide au travail et au quotidien" },
+          { value: "C1 (Advanced)", label: "C1 (Avancé)", small: "Aisance professionnelle et académique" },
+          { value: "C2 (Mastery)", label: "C2 (Maîtrise)", small: "Maîtrise quasi native" }
+        ],
+        flow: {
+          welcome: "Bienvenue à S+ Academy. Complétons ensemble votre candidature étudiant.",
+          prefillBot: "Vous avez sélectionné : « {program} ». Si c'est exact, continuez. Sinon, choisissez un autre programme ci-dessous.",
+          selectedProgram: "Programme sélectionné :",
+          continueBtn: "Continuer",
+          changeProgramBtn: "Changer de programme",
+          askProgram: "Tout d'abord : choisissez le programme souhaité.",
+          askSchedule: "Parfait. Quels jours et horaires vous conviennent le mieux ? (Indiquez votre fuseau horaire)",
+          scheduleLabel: "Disponibilités préférées",
+          schedulePlaceholder: "Exemple : Lun/Mer/Ven 19h–21h (heure du Maroc), week-end flexible...",
+          errSchedule: "Veuillez saisir vos disponibilités.",
+          askLevel: "Quel est votre niveau actuel d'anglais ? (Une estimation suffit)",
+          askGoals: "Quels sont vos objectifs ? (Travail, examens, oral, voyage, confiance, etc.)",
+          goalsLabel: "Vos objectifs",
+          goalsPlaceholder: "Exemple : Gagner en confiance à l'oral pour les entretiens, préparer l'IELTS...",
+          errGoals: "Veuillez préciser vos objectifs.",
+          askName: "Quel est votre nom complet ?",
+          nameLabel: "Nom complet",
+          namePlaceholder: "Votre nom complet",
+          errName: "Veuillez saisir votre nom complet.",
+          askEmail: "Votre adresse e-mail ?",
+          emailLabel: "E-mail",
+          emailPlaceholder: "nom@exemple.com",
+          errEmail: "Veuillez saisir une adresse e-mail valide.",
+          askPhone: "Votre numéro de téléphone / WhatsApp ?",
+          phoneLabel: "Téléphone / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          reviewBtn: "Vérifier ma candidature",
+          errPhone: "Veuillez saisir votre numéro de téléphone / WhatsApp.",
+          summaryBot: "Parfait. Vérifiez votre candidature avant de l'envoyer.",
+          sumProgram: "Programme :",
+          sumSchedule: "Disponibilités :",
+          sumLevel: "Niveau :",
+          sumGoals: "Objectifs :",
+          sumName: "Nom :",
+          sumEmail: "E-mail :",
+          sumPhone: "Téléphone :",
+          submitBtn: "Envoyer la candidature",
+          restartBtn: "Recommencer",
+          readyBot: "Votre candidature est prête à être envoyée en toute sécurité à S+ Academy.",
+          readyTitle: "Prêt à envoyer",
+          readyDesc: "Effectuez la vérification de sécurité pour soumettre votre candidature.",
+          finalSendBtn: "Envoyer la candidature",
+          newAppBtn: "Nouvelle candidature",
+          replyNote: "Nous vous répondrons sous 24 heures avec votre confirmation et l'accès à notre salle vidéo en direct.",
+          submitting: "Envoi de votre candidature...",
+          submitted: "Votre candidature a été envoyée avec succès. S+ Academy vous contactera bientôt."
+        }
+      },
+      es: {
+        pageTitle: "Solicitud de Estudiante | S+ English Academy",
+        nav: { home: "Inicio", about: "Nosotros", programs: "Programas", booking: "Reservar clase", apply: "Solicitar", teacherJobs: "Empleo docentes", test: "Prueba tu nivel", cta: "Prueba tu nivel" },
+        hero: {
+          eyebrow: "Solicitud de estudiante",
+          title: "Solicita y asegura tu plaza.",
+          lead: "Completa una solicitud guiada en minutos. Elige tu programa, comparte tu horario y confirmaremos tus clases y el acceso a nuestro servicio de video en vivo en 24 horas.",
+          sub: "<strong>Siguiente paso:</strong> nuestro equipo responderá con la confirmación y los detalles de tu aula de video en vivo en el sitio web.",
+          startBtn: "Iniciar solicitud",
+          programsBtn: "Ver programas"
+        },
+        how: {
+          eyebrow: "Cómo funciona",
+          title: "Una solicitud guiada y sencilla",
+          sub: "Una pregunta a la vez. Sin formularios largos. Envía tu solicitud y la confirmaremos por correo o WhatsApp.",
+          c1Title: "Elige un programa",
+          c1Text: "Inglés de negocios, preparación de exámenes, inglés diario, clases privadas o conversación.",
+          c2Title: "Horario y nivel",
+          c2Text: "Recogemos tus horarios preferidos y tu nivel actual de inglés.",
+          c3Title: "Envía en minutos",
+          c3Text: "Tu solicitud se envía directamente a la academia para su confirmación."
+        },
+        assistant: {
+          eyebrow: "Solicitud interactiva",
+          title: "Asistente de solicitud estudiantil",
+          sub: "Responde unas preguntas breves, revisa tus datos y envía.",
+          topTitle: "Asistente S+ de Solicitud Estudiantil",
+          topSub: "Programa • Horario • Enviar solicitud"
+        },
+        footer: {
+          about: "Una academia de inglés en línea para estudiantes y profesionales que buscan fluidez, confianza y progreso.",
+          linksTitle: "Enlaces rápidos",
+          contactTitle: "Contacto",
+          emailLabel: "Correo:",
+          phoneLabel: "Teléfono / WhatsApp:",
+          copyright: "© 2026 S+ English Academy. Todos los derechos reservados."
+        },
+        programs: [
+          { value: "Business English", label: "Inglés de negocios", small: "MAD 800 • $80" },
+          { value: "Exam Preparation", label: "Preparación de exámenes", small: "MAD 500 • $50" },
+          { value: "Day-to-Day English", label: "Inglés cotidiano", small: "MAD 600 • $60" },
+          { value: "Private Tutoring", label: "Clases privadas", small: "MAD 350 • $35" },
+          { value: "Speaking Classes", label: "Clases de conversación", small: "Consultar precios" }
+        ],
+        levels: [
+          { value: "A1 (Beginner)", label: "A1 (Principiante)", small: "Palabras básicas y frases simples" },
+          { value: "A2 (Elementary)", label: "A2 (Elemental)", small: "Frases cotidianas y conversaciones simples" },
+          { value: "B1 (Intermediate)", label: "B1 (Intermedio)", small: "Comunicación diaria cómoda" },
+          { value: "B2 (Upper-Intermediate)", label: "B2 (Intermedio alto)", small: "Sólida comunicación laboral y social" },
+          { value: "C1 (Advanced)", label: "C1 (Avanzado)", small: "Confianza profesional y académica" },
+          { value: "C2 (Mastery)", label: "C2 (Maestría)", small: "Dominio casi nativo" }
+        ],
+        flow: {
+          welcome: "Bienvenido a S+ Academy. Completemos tu solicitud de estudiante.",
+          prefillBot: "Seleccionaste: \"{program}\". Si es correcto, continúa. Si no, elige otro programa abajo.",
+          selectedProgram: "Programa seleccionado:",
+          continueBtn: "Continuar",
+          changeProgramBtn: "Cambiar programa",
+          askProgram: "Primero: elige el programa al que quieres inscribirte.",
+          askSchedule: "Genial. ¿Qué días y horarios te funcionan mejor? (Incluye tu zona horaria)",
+          scheduleLabel: "Horario preferido",
+          schedulePlaceholder: "Ejemplo: Lun/Mié/Vie 19:00–21:00 (hora de Marruecos), fines de semana flexibles...",
+          errSchedule: "Por favor indica tu horario preferido.",
+          askLevel: "¿Cuál es tu nivel actual de inglés? (Una estimación está bien)",
+          askGoals: "¿Cuáles son tus objetivos? (Trabajo, exámenes, conversación, viajes, etc.)",
+          goalsLabel: "Tus objetivos",
+          goalsPlaceholder: "Ejemplo: Mejorar la fluidez para entrevistas, ampliar vocabulario, preparar IELTS...",
+          errGoals: "Por favor escribe tus objetivos.",
+          askName: "¿Cuál es tu nombre completo?",
+          nameLabel: "Nombre completo",
+          namePlaceholder: "Tu nombre completo",
+          errName: "Por favor escribe tu nombre completo.",
+          askEmail: "¿Tu correo electrónico?",
+          emailLabel: "Correo electrónico",
+          emailPlaceholder: "nombre@ejemplo.com",
+          errEmail: "Por favor introduce un correo válido.",
+          askPhone: "¿Tu número de teléfono / WhatsApp?",
+          phoneLabel: "Teléfono / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          reviewBtn: "Revisar solicitud",
+          errPhone: "Por favor escribe tu número de teléfono / WhatsApp.",
+          summaryBot: "Perfecto. Revisa tu solicitud antes de enviarla.",
+          sumProgram: "Programa:",
+          sumSchedule: "Horario preferido:",
+          sumLevel: "Nivel:",
+          sumGoals: "Objetivos:",
+          sumName: "Nombre:",
+          sumEmail: "Correo:",
+          sumPhone: "Teléfono:",
+          submitBtn: "Enviar solicitud",
+          restartBtn: "Empezar de nuevo",
+          readyBot: "Tu solicitud está lista para enviarse de forma segura a S+ Academy.",
+          readyTitle: "Listo para enviar",
+          readyDesc: "Completa la verificación de seguridad para enviar tu solicitud.",
+          finalSendBtn: "Enviar solicitud",
+          newAppBtn: "Nueva solicitud",
+          replyNote: "Responderemos en menos de 24 horas con confirmación y el enlace de nuestra aula de video en vivo.",
+          submitting: "Enviando tu solicitud...",
+          submitted: "Tu solicitud se envió correctamente. S+ Academy se pondrá en contacto contigo pronto."
+        }
+      },
+      pt: {
+        pageTitle: "Inscrição de Aluno | S+ English Academy",
+        nav: { home: "Início", about: "Sobre", programs: "Programas", booking: "Agendar aula", apply: "Inscrever-se", teacherJobs: "Vagas docentes", test: "Testar nível", cta: "Testar nível" },
+        hero: {
+          eyebrow: "Inscrição de aluno",
+          title: "Inscreva-se e garanta sua vaga.",
+          lead: "Conclua uma inscrição guiada em minutos. Escolha seu programa, informe sua disponibilidade e confirmaremos seu horário e o acesso ao nosso serviço de vídeo ao vivo em até 24 horas.",
+          sub: "<strong>Próximo passo:</strong> nossa equipe responderá com a confirmação e os detalhes da sala de vídeo ao vivo no site.",
+          startBtn: "Iniciar inscrição",
+          programsBtn: "Ver programas"
+        },
+        how: {
+          eyebrow: "Como funciona",
+          title: "Uma inscrição guiada e simples",
+          sub: "Uma pergunta por vez. Sem formulários longos. Envie seu pedido e confirmaremos por e-mail ou WhatsApp.",
+          c1Title: "Escolha um programa",
+          c1Text: "Inglês para negócios, preparatório para exames, inglês diário, aulas particulares ou conversação.",
+          c2Title: "Horário e nível",
+          c2Text: "Informamos seus melhores horários e seu nível atual de inglês.",
+          c3Title: "Envio em minutos",
+          c3Text: "Sua inscrição é enviada diretamente para confirmação da academia."
+        },
+        assistant: {
+          eyebrow: "Inscrição interativa",
+          title: "Assistente de inscrição de aluno",
+          sub: "Responda algumas perguntas rápidas, confira seus dados e envie.",
+          topTitle: "Assistente S+ de Inscrição",
+          topSub: "Programa • Disponibilidade • Envio da inscrição"
+        },
+        footer: {
+          about: "Uma academia de inglês online para estudantes e profissionais que buscam fluência, confiança e crescimento.",
+          linksTitle: "Links rápidos",
+          contactTitle: "Contato",
+          emailLabel: "E-mail:",
+          phoneLabel: "Telefone / WhatsApp:",
+          copyright: "© 2026 S+ English Academy. Todos os direitos reservados."
+        },
+        programs: [
+          { value: "Business English", label: "Inglês para Negócios", small: "MAD 800 • $80" },
+          { value: "Exam Preparation", label: "Preparatório para Exames", small: "MAD 500 • $50" },
+          { value: "Day-to-Day English", label: "Inglês do Dia a Dia", small: "MAD 600 • $60" },
+          { value: "Private Tutoring", label: "Aulas Particulares", small: "MAD 350 • $35" },
+          { value: "Speaking Classes", label: "Aulas de Conversação", small: "Consulte valores" }
+        ],
+        levels: [
+          { value: "A1 (Beginner)", label: "A1 (Iniciante)", small: "Palavras básicas e frases simples" },
+          { value: "A2 (Elementary)", label: "A2 (Básico)", small: "Frases do dia a dia e diálogos simples" },
+          { value: "B1 (Intermediate)", label: "B1 (Intermediário)", small: "Comunicação diária confortável" },
+          { value: "B2 (Upper-Intermediate)", label: "B2 (Intermediário superior)", small: "Boa comunicação no trabalho e socialmente" },
+          { value: "C1 (Advanced)", label: "C1 (Avançado)", small: "Segurança profissional e acadêmica" },
+          { value: "C2 (Mastery)", label: "C2 (Domínio)", small: "Controle quase nativo" }
+        ],
+        flow: {
+          welcome: "Bem-vindo à S+ Academy. Vamos concluir sua inscrição de aluno.",
+          prefillBot: "Você selecionou: \"{program}\". Se estiver correto, continue. Caso contrário, escolha outro programa abaixo.",
+          selectedProgram: "Programa selecionado:",
+          continueBtn: "Continuar",
+          changeProgramBtn: "Alterar programa",
+          askProgram: "Primeiro: escolha o programa em que deseja se inscrever.",
+          askSchedule: "Ótimo. Quais dias e horários funcionam melhor para você? (Inclua o fuso horário)",
+          scheduleLabel: "Horário preferido",
+          schedulePlaceholder: "Exemplo: Seg/Qua/Sex 19h–21h (horário de Marrocos), fins de semana flexíveis...",
+          errSchedule: "Informe sua disponibilidade de horário.",
+          askLevel: "Qual é o seu nível atual de inglês? (Uma estimativa serve)",
+          askGoals: "Quais são os seus objetivos? (Trabalho, exames, conversação, viagens, etc.)",
+          goalsLabel: "Seus objetivos",
+          goalsPlaceholder: "Exemplo: Ganhar confiança em entrevistas, ampliar vocabulário, preparar para o IELTS...",
+          errGoals: "Informe seus objetivos.",
+          askName: "Qual é o seu nome completo?",
+          nameLabel: "Nome completo",
+          namePlaceholder: "Seu nome completo",
+          errName: "Informe seu nome completo.",
+          askEmail: "Seu endereço de e-mail?",
+          emailLabel: "E-mail",
+          emailPlaceholder: "nome@exemplo.com",
+          errEmail: "Informe um e-mail válido.",
+          askPhone: "Seu telefone / WhatsApp?",
+          phoneLabel: "Telefone / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          reviewBtn: "Revisar inscrição",
+          errPhone: "Informe seu número de telefone / WhatsApp.",
+          summaryBot: "Perfeito. Confira sua inscrição antes de enviar.",
+          sumProgram: "Programa:",
+          sumSchedule: "Horário preferido:",
+          sumLevel: "Nível:",
+          sumGoals: "Objetivos:",
+          sumName: "Nome:",
+          sumEmail: "E-mail:",
+          sumPhone: "Telefone:",
+          submitBtn: "Enviar inscrição",
+          restartBtn: "Recomeçar",
+          readyBot: "Sua inscrição está pronta para envio seguro à S+ Academy.",
+          readyTitle: "Pronto para enviar",
+          readyDesc: "Conclua a verificação de segurança para enviar sua inscrição.",
+          finalSendBtn: "Enviar inscrição",
+          newAppBtn: "Nova inscrição",
+          replyNote: "Responderemos em até 24 horas com a confirmação e os detalhes da nossa sala de vídeo ao vivo.",
+          submitting: "Enviando sua inscrição...",
+          submitted: "Sua inscrição foi enviada com sucesso. A S+ Academy entrará em contato em breve."
+        }
+      },
+      zh: {
+        pageTitle: "学员报名申请 | S+ English Academy",
+        nav: { home: "首页", about: "关于我们", programs: "课程项目", booking: "预约课程", apply: "报名申请", teacherJobs: "教师招聘", test: "水平测试", cta: "水平测试" },
+        hero: {
+          eyebrow: "学员报名",
+          title: "立即申请并锁定名额。",
+          lead: "几分钟即可完成引导式报名。选择课程、填写您的空闲时间，我们将在 24 小时内确认课表与网站内置直播视频教室访问信息。",
+          sub: "<strong>提交后的下一步：</strong>我们的团队将回复确认邮件与网站直播视频教室详情。",
+          startBtn: "开始申请",
+          programsBtn: "查看课程"
+        },
+        how: {
+          eyebrow: "申请流程",
+          title: "清晰顺畅的引导式报名",
+          sub: "一次回答一个问题，无需填写冗长表格。提交后我们将通过邮件或 WhatsApp 确认课程。",
+          c1Title: "选择课程",
+          c1Text: "商务英语、考试备考、日常英语、一对一私教或口语提升课程。",
+          c2Title: "时间与水平",
+          c2Text: "填写您偏好的上课时间以及目前的英语水平。",
+          c3Title: "数分钟完成",
+          c3Text: "申请会直接发送至学院审核并安排确认。"
+        },
+        assistant: {
+          eyebrow: "在线报名助手",
+          title: "学员报名助手",
+          sub: "回答几个简短问题，核对信息后提交即可。",
+          topTitle: "S+ 学员报名助手",
+          topSub: "选择课程 • 填写时间 • 提交申请"
+        },
+        footer: {
+          about: "面向追求流利口语、自信表达与职业进阶学员的高品质在线英语学院。",
+          linksTitle: "快速链接",
+          contactTitle: "联系方式",
+          emailLabel: "电子邮箱：",
+          phoneLabel: "电话 / WhatsApp：",
+          copyright: "© 2026 S+ English Academy. 保留所有权利。"
+        },
+        programs: [
+          { value: "Business English", label: "商务英语", small: "MAD 800 • $80" },
+          { value: "Exam Preparation", label: "考试备考", small: "MAD 500 • $50" },
+          { value: "Day-to-Day English", label: "日常实用英语", small: "MAD 600 • $60" },
+          { value: "Private Tutoring", label: "一对一私教", small: "MAD 350 • $35" },
+          { value: "Speaking Classes", label: "口语训练课程", small: "咨询具体报价" }
+        ],
+        levels: [
+          { value: "A1 (Beginner)", label: "A1（入门）", small: "基础词汇与简单句型" },
+          { value: "A2 (Elementary)", label: "A2（基础）", small: "日常短语与简单对话" },
+          { value: "B1 (Intermediate)", label: "B1（中级）", small: "日常交流较为顺畅" },
+          { value: "B2 (Upper-Intermediate)", label: "B2（中高级）", small: "工作与社交沟通能力较强" },
+          { value: "C1 (Advanced)", label: "C1（高级）", small: "能够自信应对专业与学术场景" },
+          { value: "C2 (Mastery)", label: "C2（精通）", small: "接近母语者水平" }
+        ],
+        flow: {
+          welcome: "欢迎来到 S+ Academy，让我们一起完成您的学员报名申请。",
+          prefillBot: "您已选择课程：“{program}”。如无误请点击继续，如需更改请在下方重新选择。",
+          selectedProgram: "已选课程：",
+          continueBtn: "继续",
+          changeProgramBtn: "更换课程",
+          askProgram: "第一步：请选择您想报名的课程项目。",
+          askSchedule: "很好。哪些日期和时段最方便您上课？（如方便请注明所在时区）",
+          scheduleLabel: "偏好上课时间",
+          schedulePlaceholder: "例如：周一/周三/周五 19:00–21:00（摩洛哥时间），周末时间灵活...",
+          errSchedule: "请填写您的偏好上课时间。",
+          askLevel: "您目前的英语水平大约处于哪个阶段？（估算即可）",
+          askGoals: "您的学习目标是什么？（工作、考试、口语、旅行、自信表达等）",
+          goalsLabel: "学习目标",
+          goalsPlaceholder: "例如：提升面试口语自信、扩大词汇量、备考雅思...",
+          errGoals: "请填写您的学习目标。",
+          askName: "请问您的姓名是？",
+          nameLabel: "姓名",
+          namePlaceholder: "您的姓名",
+          errName: "请输入您的姓名。",
+          askEmail: "您的电子邮箱地址？",
+          emailLabel: "电子邮箱",
+          emailPlaceholder: "name@example.com",
+          errEmail: "请输入有效的电子邮箱。",
+          askPhone: "您的手机 / WhatsApp 号码？",
+          phoneLabel: "电话 / WhatsApp",
+          phonePlaceholder: "+212 ...",
+          reviewBtn: "核对申请信息",
+          errPhone: "请输入您的手机或 WhatsApp 号码。",
+          summaryBot: "太棒了，请在提交前核对您的申请信息。",
+          sumProgram: "课程：",
+          sumSchedule: "偏好时间：",
+          sumLevel: "当前水平：",
+          sumGoals: "学习目标：",
+          sumName: "姓名：",
+          sumEmail: "邮箱：",
+          sumPhone: "电话：",
+          submitBtn: "提交申请",
+          restartBtn: "重新开始",
+          readyBot: "您的申请已准备好安全提交至 S+ Academy。",
+          readyTitle: "准备提交",
+          readyDesc: "请完成安全验证以提交您的报名申请。",
+          finalSendBtn: "发送申请",
+          newAppBtn: "发起新的申请",
+          replyNote: "我们将在 24 小时内回复确认信息与网站直播视频教室详情。",
+          submitting: "正在提交您的申请...",
+          submitted: "您的申请已成功提交，S+ Academy 将尽快与您联系。"
+        }
+      },
+      ar: {
+        pageTitle: "طلب التسجيل للطلاب | S+ English Academy",
+        nav: { home: "الرئيسية", about: "من نحن", programs: "البرامج", booking: "احجز حصة", apply: "قدّم الآن", teacherJobs: "وظائف المعلمين", test: "اختبر مستواك", cta: "اختبر مستواك" },
+        hero: {
+          eyebrow: "طلب تسجيل طالب",
+          title: "قدّم طلبك واحجز مقعدك.",
+          lead: "أكمل طلب تسجيل موجّه خلال دقائق. اختر برنامجك، وشاركنا أوقاتك المتاحة، وسنؤكد لك الجدول والوصول إلى خدمة الفيديو المباشر في موقعنا خلال 24 ساعة.",
+          sub: "<strong>الخطوة التالية:</strong> سيتواصل معك فريقنا لتأكيد الحجز وإرسال تفاصيل قاعة الفيديو المباشرة.",
+          startBtn: "ابدأ التقديم",
+          programsBtn: "عرض البرامج"
+        },
+        how: {
+          eyebrow: "كيف يعمل",
+          title: "طلب تقديم واضح وموجّه",
+          sub: "سؤال واحد في كل خطوة دون نماذج معقدة. أرسل طلبك وسنؤكده عبر البريد الإلكتروني أو واتساب.",
+          c1Title: "اختر البرنامج",
+          c1Text: "إنجليزية الأعمال، التحضير للامتحانات، الإنجليزية اليومية، الدروس الخصوصية أو حصص المحادثة.",
+          c2Title: "شارك المواعيد والمستوى",
+          c2Text: "نجمع الأوقات المناسبة لك ومستواك الحالي في اللغة الإنجليزية.",
+          c3Title: "إرسال خلال دقائق",
+          c3Text: "يُرسل طلبك مباشرة إلى الأكاديمية للمراجعة والتأكيد."
+        },
+        assistant: {
+          eyebrow: "التقديم التفاعلي",
+          title: "مساعد طلب تسجيل الطالب",
+          sub: "أجب عن بعض الأسئلة القصيرة، راجع بياناتك، ثم أرسل الطلب.",
+          topTitle: "مساعد S+ لتسجيل الطلاب",
+          topSub: "اختر البرنامج • حدد المواعيد • أرسل الطلب"
+        },
+        footer: {
+          about: "أكاديمية إنجليزية إلكترونية متميزة للطلاب والمهنيين الساعين إلى الطلاقة والثقة والتطور المهني.",
+          linksTitle: "روابط سريعة",
+          contactTitle: "التواصل",
+          emailLabel: "البريد الإلكتروني:",
+          phoneLabel: "الهاتف / واتساب:",
+          copyright: "© 2026 S+ English Academy. جميع الحقوق محفوظة."
+        },
+        programs: [
+          { value: "Business English", label: "إنجليزية الأعمال", small: "800 درهم • 80 دولار" },
+          { value: "Exam Preparation", label: "التحضير للامتحانات", small: "500 درهم • 50 دولار" },
+          { value: "Day-to-Day English", label: "الإنجليزية اليومية", small: "600 درهم • 60 دولار" },
+          { value: "Private Tutoring", label: "دروس خصوصية فردية", small: "350 درهم • 35 دولار" },
+          { value: "Speaking Classes", label: "حصص المحادثة", small: "تواصل معنا لمعرفة الأسعار" }
+        ],
+        levels: [
+          { value: "A1 (Beginner)", label: "A1 (مبتدئ)", small: "كلمات أساسية وجمل بسيطة" },
+          { value: "A2 (Elementary)", label: "A2 (أساسي)", small: "عبارات يومية ومحادثات بسيطة" },
+          { value: "B1 (Intermediate)", label: "B1 (متوسط)", small: "تواصل يومي مريح" },
+          { value: "B2 (Upper-Intermediate)", label: "B2 (فوق المتوسط)", small: "تواصل قوي في العمل والحياة اليومية" },
+          { value: "C1 (Advanced)", label: "C1 (متقدم)", small: "ثقة عالية في السياق المهني والأكاديمي" },
+          { value: "C2 (Mastery)", label: "C2 (إتقان)", small: "تحكم قريب من مستوى المتحدثين الأصليين" }
+        ],
+        flow: {
+          welcome: "مرحباً بك في S+ Academy. لنُكمل معاً طلب تسجيلك كطالب.",
+          prefillBot: "نرى أنك اخترت: «{program}». إذا كان ذلك صحيحاً يمكنك المتابعة، أو اختيار برنامج آخر أدناه.",
+          selectedProgram: "البرنامج المختار:",
+          continueBtn: "متابعة",
+          changeProgramBtn: "تغيير البرنامج",
+          askProgram: "أولاً: اختر البرنامج الذي ترغب في التسجيل به.",
+          askSchedule: "ممتاز. ما الأيام والأوقات الأنسب لك؟ (يُفضل ذكر المنطقة الزمنية)",
+          scheduleLabel: "الجدول المفضل",
+          schedulePlaceholder: "مثال: الإثنين/الأربعاء/الجمعة 7–9 مساءً (بتوقيت المغرب)، مرن في عطلة نهاية الأسبوع...",
+          errSchedule: "يرجى إدخال الأوقات المناسبة لك.",
+          askLevel: "ما مستواك الحالي في اللغة الإنجليزية؟ (يكفي تقدير تقريبي)",
+          askGoals: "ما أهدافك؟ (العمل، الامتحانات، المحادثة، السفر، الثقة، إلخ)",
+          goalsLabel: "أهدافك",
+          goalsPlaceholder: "مثال: تعزيز الثقة في مقابلات العمل، توسيع المفردات، التحضير لاختبار IELTS...",
+          errGoals: "يرجى كتابة أهدافك.",
+          askName: "ما اسمك الكامل؟",
+          nameLabel: "الاسم الكامل",
+          namePlaceholder: "اسمك الكامل",
+          errName: "يرجى إدخال اسمك الكامل.",
+          askEmail: "ما بريدك الإلكتروني؟",
+          emailLabel: "البريد الإلكتروني",
+          emailPlaceholder: "name@example.com",
+          errEmail: "يرجى إدخال بريد إلكتروني صحيح.",
+          askPhone: "ما رقم هاتفك / واتساب؟",
+          phoneLabel: "الهاتف / واتساب",
+          phonePlaceholder: "+212 ...",
+          reviewBtn: "مراجعة الطلب",
+          errPhone: "يرجى إدخال رقم الهاتف / واتساب.",
+          summaryBot: "رائع. يرجى مراجعة بيانات طلبك قبل الإرسال.",
+          sumProgram: "البرنامج:",
+          sumSchedule: "الجدول المفضل:",
+          sumLevel: "المستوى:",
+          sumGoals: "الأهداف:",
+          sumName: "الاسم:",
+          sumEmail: "البريد الإلكتروني:",
+          sumPhone: "الهاتف:",
+          submitBtn: "إرسال الطلب",
+          restartBtn: "البدء من جديد",
+          readyBot: "طلبك جاهز للإرسال بأمان إلى S+ Academy.",
+          readyTitle: "جاهز للإرسال",
+          readyDesc: "أكمل التحقق الأمني لإرسال طلب التسجيل.",
+          finalSendBtn: "إرسال الطلب",
+          newAppBtn: "طلب تسجيل جديد",
+          replyNote: "سنرد عليك خلال 24 ساعة بالتأكيد وتفاصيل قاعة الفيديو المباشرة في موقعنا.",
+          submitting: "جارٍ إرسال طلبك...",
+          submitted: "تم إرسال طلبك بنجاح. سيتواصل معك فريق S+ Academy قريباً."
+        }
+      }
+    };
+
+    function getCurrentDict() {
+      const lang = window.SplusI18n ? window.SplusI18n.getLang() : 'en';
+      return applyDict[lang] || applyDict.en;
+    }
+
     const state = {
       program: '',
+      programDisplay: '',
       schedule: '',
       level: '',
+      levelDisplay: '',
       goals: '',
       name: '',
       email: '',
       phone: ''
     };
-
-    const programs = [
-      { label: 'Business English', small: 'MAD 800 • $80' },
-      { label: 'Exam Preparation', small: 'MAD 500 • $50' },
-      { label: 'Day-to-Day English', small: 'MAD 600 • $60' },
-      { label: 'Private Tutoring', small: 'MAD 350 • $35' },
-      { label: 'Speaking Classes', small: 'Contact for pricing' }
-    ];
-
-    const levels = [
-      { label: 'A1 (Beginner)', small: 'Basic words and simple sentences' },
-      { label: 'A2 (Elementary)', small: 'Everyday phrases, simple conversations' },
-      { label: 'B1 (Intermediate)', small: 'Comfortable daily communication' },
-      { label: 'B2 (Upper-Intermediate)', small: 'Strong communication at work/social' },
-      { label: 'C1 (Advanced)', small: 'Professional/academic confidence' },
-      { label: 'C2 (Mastery)', small: 'Near-native control' }
-    ];
 
     const messages = document.getElementById('messages');
     const interactiveArea = document.getElementById('interactiveArea');
@@ -582,6 +1219,21 @@
       interactiveArea.innerHTML = html;
     }
 
+    function showInlineError(msg) {
+      let el = document.getElementById('applyInlineError');
+      if (!el) {
+        el = document.createElement('p');
+        el.id = 'applyInlineError';
+        el.style.cssText = 'margin:8px 0 0;color:#a32637;font-size:0.9rem;font-weight:700;';
+        interactiveArea.appendChild(el);
+      }
+      el.textContent = msg;
+    }
+
+    function clearInlineError() {
+      document.getElementById('applyInlineError')?.remove();
+    }
+
     function choiceButtons(items) {
       return `<div class="choice-grid">
         ${items.map((item, i) => `
@@ -599,42 +1251,55 @@
       return p ? p.trim() : '';
     }
 
+    function resolveProgramDisplay(rawProgram) {
+      const dict = getCurrentDict();
+      const match = dict.programs.find(
+        (item) => item.value.toLowerCase() === String(rawProgram || '').toLowerCase()
+      );
+      return match ? match.label : rawProgram;
+    }
+
     function startFlow() {
+      const dict = getCurrentDict();
+      const f = dict.flow;
       messages.innerHTML = '';
       interactiveArea.innerHTML = '';
       resultArea.innerHTML = '';
 
       state.program = '';
+      state.programDisplay = '';
       state.schedule = '';
       state.level = '';
+      state.levelDisplay = '';
       state.goals = '';
       state.name = '';
       state.email = '';
       state.phone = '';
 
-      bot('Welcome to S+ Academy. Let’s complete your student application.');
+      bot(f.welcome);
       const prefill = getPrefilledProgram();
 
       if (prefill) {
         state.program = prefill;
-        bot(`I see you selected: "${prefill}". If that’s correct, continue. Otherwise choose a program below.`);
+        state.programDisplay = resolveProgramDisplay(prefill);
+        bot(f.prefillBot.replace('{program}', state.programDisplay));
         setInteractive(`
           <div class="summary">
-            <div><strong>Selected program:</strong> ${escapeHTML(prefill)}</div>
+            <div><strong>${escapeHTML(f.selectedProgram)}</strong> ${escapeHTML(state.programDisplay)}</div>
           </div>
           <div class="action-row">
-            <button class="btn btn-primary" id="keepProgramBtn">Continue</button>
-            <button class="btn btn-outline" id="changeProgramBtn">Change Program</button>
+            <button class="btn btn-primary" id="keepProgramBtn">${escapeHTML(f.continueBtn)}</button>
+            <button class="btn btn-outline" id="changeProgramBtn">${escapeHTML(f.changeProgramBtn)}</button>
           </div>
         `);
 
         document.getElementById('keepProgramBtn').addEventListener('click', () => {
-          user('Continue');
+          user(f.continueBtn);
           askSchedule();
         });
 
         document.getElementById('changeProgramBtn').addEventListener('click', () => {
-          user('Change Program');
+          user(f.changeProgramBtn);
           askProgram();
         });
 
@@ -645,32 +1310,36 @@
     }
 
     function askProgram() {
-      bot('First: choose the program you want to apply for.');
-      setInteractive(choiceButtons(programs));
+      const dict = getCurrentDict();
+      bot(dict.flow.askProgram);
+      setInteractive(choiceButtons(dict.programs));
 
       interactiveArea.querySelectorAll('[data-choice]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const selected = programs[Number(btn.dataset.choice)].label;
-          state.program = selected;
-          user(selected);
+          const item = dict.programs[Number(btn.dataset.choice)];
+          state.program = item.value;
+          state.programDisplay = item.label;
+          user(item.label);
           askSchedule();
         });
       });
     }
 
     function askSchedule() {
-      bot('Great. What days/times work best for you? (Include timezone if possible)');
+      const f = getCurrentDict().flow;
+      bot(f.askSchedule);
       setInteractive(`
-        <div class="label">Preferred schedule</div>
-        <textarea class="inline-textarea" id="scheduleInput" placeholder="Example: Mon/Wed/Fri 7pm–9pm (Morocco time), weekends flexible..."></textarea>
+        <div class="label">${escapeHTML(f.scheduleLabel)}</div>
+        <textarea class="inline-textarea" id="scheduleInput" placeholder="${escapeHTML(f.schedulePlaceholder)}"></textarea>
         <div class="action-row">
-          <button class="btn btn-primary" id="scheduleNext">Continue</button>
+          <button class="btn btn-primary" id="scheduleNext">${escapeHTML(f.continueBtn)}</button>
         </div>
       `);
 
       document.getElementById('scheduleNext').addEventListener('click', () => {
         const value = document.getElementById('scheduleInput').value.trim();
-        if (!value) return alert('Please enter your preferred schedule.');
+        if (!value) return showInlineError(f.errSchedule);
+        clearInlineError();
         state.schedule = value;
         user(value);
         askLevel();
@@ -678,32 +1347,36 @@
     }
 
     function askLevel() {
-      bot('What is your current English level? (Estimate is fine)');
-      setInteractive(choiceButtons(levels));
+      const dict = getCurrentDict();
+      bot(dict.flow.askLevel);
+      setInteractive(choiceButtons(dict.levels));
 
       interactiveArea.querySelectorAll('[data-choice]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const selected = levels[Number(btn.dataset.choice)].label;
-          state.level = selected;
-          user(selected);
+          const item = dict.levels[Number(btn.dataset.choice)];
+          state.level = item.value;
+          state.levelDisplay = item.label;
+          user(item.label);
           askGoals();
         });
       });
     }
 
     function askGoals() {
-      bot('What are your goals? (Work, exams, speaking, travel, confidence, etc.)');
+      const f = getCurrentDict().flow;
+      bot(f.askGoals);
       setInteractive(`
-        <div class="label">Your goals</div>
-        <textarea class="inline-textarea" id="goalsInput" placeholder="Example: Improve speaking confidence for interviews, expand vocabulary, prepare for IELTS..."></textarea>
+        <div class="label">${escapeHTML(f.goalsLabel)}</div>
+        <textarea class="inline-textarea" id="goalsInput" placeholder="${escapeHTML(f.goalsPlaceholder)}"></textarea>
         <div class="action-row">
-          <button class="btn btn-primary" id="goalsNext">Continue</button>
+          <button class="btn btn-primary" id="goalsNext">${escapeHTML(f.continueBtn)}</button>
         </div>
       `);
 
       document.getElementById('goalsNext').addEventListener('click', () => {
         const value = document.getElementById('goalsInput').value.trim();
-        if (!value) return alert('Please enter your goals.');
+        if (!value) return showInlineError(f.errGoals);
+        clearInlineError();
         state.goals = value;
         user(value);
         askName();
@@ -711,18 +1384,20 @@
     }
 
     function askName() {
-      bot('What is your full name?');
+      const f = getCurrentDict().flow;
+      bot(f.askName);
       setInteractive(`
-        <div class="label">Full name</div>
-        <input class="inline-input" id="nameInput" placeholder="Your full name" />
+        <div class="label">${escapeHTML(f.nameLabel)}</div>
+        <input class="inline-input" id="nameInput" placeholder="${escapeHTML(f.namePlaceholder)}" />
         <div class="action-row">
-          <button class="btn btn-primary" id="nameNext">Continue</button>
+          <button class="btn btn-primary" id="nameNext">${escapeHTML(f.continueBtn)}</button>
         </div>
       `);
 
       document.getElementById('nameNext').addEventListener('click', () => {
         const value = document.getElementById('nameInput').value.trim();
-        if (!value) return alert('Please enter your full name.');
+        if (!value) return showInlineError(f.errName);
+        clearInlineError();
         state.name = value;
         user(value);
         askEmail();
@@ -730,18 +1405,21 @@
     }
 
     function askEmail() {
-      bot('Your email address?');
+      const f = getCurrentDict().flow;
+      bot(f.askEmail);
       setInteractive(`
-        <div class="label">Email</div>
-        <input class="inline-input" id="emailInput" type="email" placeholder="name@example.com" />
+        <div class="label">${escapeHTML(f.emailLabel)}</div>
+        <input class="inline-input" id="emailInput" type="email" placeholder="${escapeHTML(f.emailPlaceholder)}" />
         <div class="action-row">
-          <button class="btn btn-primary" id="emailNext">Continue</button>
+          <button class="btn btn-primary" id="emailNext">${escapeHTML(f.continueBtn)}</button>
         </div>
       `);
 
       document.getElementById('emailNext').addEventListener('click', () => {
-        const value = document.getElementById('emailInput').value.trim();
-        if (!value || !document.getElementById('emailInput').checkValidity()) return alert('Please enter a valid email.');
+        const input = document.getElementById('emailInput');
+        const value = input.value.trim();
+        if (!value || !input.checkValidity()) return showInlineError(f.errEmail);
+        clearInlineError();
         state.email = value;
         user(value);
         askPhone();
@@ -749,18 +1427,20 @@
     }
 
     function askPhone() {
-      bot('Your phone / WhatsApp number?');
+      const f = getCurrentDict().flow;
+      bot(f.askPhone);
       setInteractive(`
-        <div class="label">Phone / WhatsApp</div>
-        <input class="inline-input" id="phoneInput" placeholder="+212 ..." />
+        <div class="label">${escapeHTML(f.phoneLabel)}</div>
+        <input class="inline-input" id="phoneInput" placeholder="${escapeHTML(f.phonePlaceholder)}" />
         <div class="action-row">
-          <button class="btn btn-primary" id="phoneNext">Review Application</button>
+          <button class="btn btn-primary" id="phoneNext">${escapeHTML(f.reviewBtn)}</button>
         </div>
       `);
 
       document.getElementById('phoneNext').addEventListener('click', () => {
         const value = document.getElementById('phoneInput').value.trim();
-        if (!value) return alert('Please enter your phone/WhatsApp number.');
+        if (!value) return showInlineError(f.errPhone);
+        clearInlineError();
         state.phone = value;
         user(value);
         showSummary();
@@ -768,45 +1448,47 @@
     }
 
     function showSummary() {
-      bot('Perfect. Please review your application before submitting.');
+      const f = getCurrentDict().flow;
+      bot(f.summaryBot);
       setInteractive(`
         <div class="summary">
-          <div><strong>Program:</strong> ${escapeHTML(state.program)}</div>
-          <div><strong>Preferred schedule:</strong> ${escapeHTML(state.schedule)}</div>
-          <div><strong>Level:</strong> ${escapeHTML(state.level)}</div>
-          <div><strong>Goals:</strong> ${escapeHTML(state.goals)}</div>
-          <div><strong>Name:</strong> ${escapeHTML(state.name)}</div>
-          <div><strong>Email:</strong> ${escapeHTML(state.email)}</div>
-          <div><strong>Phone:</strong> ${escapeHTML(state.phone)}</div>
+          <div><strong>${escapeHTML(f.sumProgram)}</strong> ${escapeHTML(state.programDisplay || state.program)}</div>
+          <div><strong>${escapeHTML(f.sumSchedule)}</strong> ${escapeHTML(state.schedule)}</div>
+          <div><strong>${escapeHTML(f.sumLevel)}</strong> ${escapeHTML(state.levelDisplay || state.level)}</div>
+          <div><strong>${escapeHTML(f.sumGoals)}</strong> ${escapeHTML(state.goals)}</div>
+          <div><strong>${escapeHTML(f.sumName)}</strong> ${escapeHTML(state.name)}</div>
+          <div><strong>${escapeHTML(f.sumEmail)}</strong> ${escapeHTML(state.email)}</div>
+          <div><strong>${escapeHTML(f.sumPhone)}</strong> ${escapeHTML(state.phone)}</div>
         </div>
         <div class="action-row">
-          <button class="btn btn-primary" id="submitBtn">Submit Application</button>
-          <button class="btn btn-outline" id="restartBtn">Start Over</button>
+          <button class="btn btn-primary" id="submitBtn">${escapeHTML(f.submitBtn)}</button>
+          <button class="btn btn-outline" id="restartBtn">${escapeHTML(f.restartBtn)}</button>
         </div>
       `);
 
       document.getElementById('submitBtn').addEventListener('click', submitApplication);
       document.getElementById('restartBtn').addEventListener('click', () => {
-        user('Start Over');
+        user(f.restartBtn);
         startFlow();
       });
     }
 
     function submitApplication() {
-      user('Submit Application');
-      bot('Your application is ready to submit securely to S+ Academy.');
+      const f = getCurrentDict().flow;
+      user(f.submitBtn);
+      bot(f.readyBot);
 
       resultArea.innerHTML = `
         <div class="success-card">
-          <h4>Ready to submit</h4>
-          <p>Complete the security check to submit your application.</p>
+          <h4>${escapeHTML(f.readyTitle)}</h4>
+          <p>${escapeHTML(f.readyDesc)}</p>
           <div id="studentApplicationCaptcha"></div>
           <p id="studentApplicationStatus" role="status" aria-live="polite"></p>
           <div class="action-row">
-            <button class="btn btn-primary" id="finalSendBtn">Send Application</button>
-            <button class="btn btn-outline" id="newAppBtn">Start New Application</button>
+            <button class="btn btn-primary" id="finalSendBtn">${escapeHTML(f.finalSendBtn)}</button>
+            <button class="btn btn-outline" id="newAppBtn">${escapeHTML(f.newAppBtn)}</button>
           </div>
-          <p style="margin-top:10px;">We will reply within 24 hours with confirmation and Zoom details.</p>
+          <p style="margin-top:10px;">${escapeHTML(f.replyNote)}</p>
         </div>
       `;
 
@@ -814,7 +1496,7 @@
         const button = event.currentTarget;
         const status = document.getElementById('studentApplicationStatus');
         button.disabled = true;
-        status.textContent = 'Submitting your application...';
+        status.textContent = f.submitting;
         try {
           await submitPublicRequest('submit-student-application', {
             programSlug: state.program.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
@@ -825,7 +1507,7 @@
             currentLevel: state.level,
             learningGoals: state.goals
           }, document.getElementById('studentApplicationCaptcha'));
-          status.textContent = 'Your application was submitted successfully. S+ Academy will contact you soon.';
+          status.textContent = f.submitted;
           button.hidden = true;
         } catch (error) {
           status.textContent = error.message;
@@ -843,6 +1525,21 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    function applyPageLocalization(lang) {
+      const valid = window.SplusI18n ? window.SplusI18n.applyDictionary(applyDict, lang) : 'en';
+      const dict = applyDict[valid] || applyDict.en;
+      if (dict.pageTitle) document.title = dict.pageTitle;
+    }
+
+    if (window.SplusI18n) {
+      window.SplusI18n.mountLanguageSelect('.nav-actions', { prepend: true });
+      applyPageLocalization(window.SplusI18n.getLang());
+      window.addEventListener('splus:langchange', (e) => {
+        applyPageLocalization(e.detail?.lang);
+        startFlow();
+      });
     }
 
     startFlow();

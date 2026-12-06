@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Authorized S+ Academy administrator sign-in.">
-  <title>Admin Login | S+ Academy</title>
+  <meta name="description" content="Authorized S+ Academy staff and teacher sign-in.">
+  <title>Staff &amp; Teacher Login | S+ Academy</title>
   <link rel="stylesheet" href="css/portal.css">
 </head>
 <body data-login-role="admin">
@@ -14,43 +14,62 @@
       <img src="assets/logo.png" alt="">
       <span>S+ Academy</span>
     </a>
-    <nav class="portal-header-links" aria-label="Account navigation">
-      <a href="student-login.html">Student login</a>
-      <a href="index.html">Home</a>
+    <nav class="portal-header-links" aria-label="Account navigation" data-i18n-aria="nav.aria">
+      <a href="student-login.html" data-i18n="nav.studentLogin">Student login</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
     </nav>
   </header>
 
   <main class="portal-shell">
     <section class="portal-card auth-card" aria-labelledby="admin-login-title">
-      <p class="portal-note">S+ Academy administrator account</p>
-      <h1 class="portal-heading" id="admin-login-title">Administrator login</h1>
-      <p class="portal-subtitle">Sign in with the administrator account assigned by the academy owner.</p>
-      <div class="portal-message" data-auth-message role="status" aria-live="polite">Connecting to the secure account service…</div>
+      <p class="portal-note" data-i18n="admin.kicker">S+ Academy Staff &amp; Teacher Workspace</p>
+      <h1 class="portal-heading" id="admin-login-title" data-i18n="admin.title">Staff &amp; Teacher Sign-In</h1>
+      <p class="portal-subtitle" data-i18n="admin.subtitle">Sign in only. Teacher accounts are created exclusively by the administrator inside the backend.</p>
+      <div class="portal-message" data-auth-message role="status" aria-live="polite" data-i18n="status.connecting">Connecting to the secure account service…</div>
+
+      <section data-admin-claim hidden style="margin-bottom: 18px; padding: 14px 16px; border: 1px solid #c7d2fe; background: #eef2ff; border-radius: 12px;">
+        <h2 style="margin: 0 0 6px; font-size: 16px; color: #1e1b4b;" data-i18n="claim.heading">Owner Administrator Access Setup</h2>
+        <p class="portal-note" style="margin: 0 0 12px;" data-i18n="claim.note">One-time setup for the academy owner to sign into the backend. Teachers cannot use this form and cannot create accounts on the front end.</p>
+        <form class="auth-form" data-claim-form>
+          <label><span data-i18n="claim.fullName">Owner full name</span>
+            <input name="fullName" type="text" autocomplete="name" minlength="2" maxlength="120" data-i18n-placeholder="claim.fullNamePlaceholder" placeholder="e.g. Chihab" required>
+          </label>
+          <label><span data-i18n="claim.email">Administrator email</span>
+            <input name="email" type="email" autocomplete="email" maxlength="254" data-i18n-placeholder="claim.emailPlaceholder" placeholder="you@yourdomain.com" required>
+          </label>
+          <label><span data-i18n="claim.password">Create administrator password (min. 8 characters)</span>
+            <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          </label>
+          <button type="submit" data-i18n="claim.submitBtn">Claim owner administrator account</button>
+        </form>
+      </section>
+
       <form class="auth-form" data-login-form>
-        <label>Administrator email
+        <label><span data-i18n="admin.emailLabel">Staff or teacher email</span>
           <input name="email" type="email" autocomplete="username" maxlength="254" required>
         </label>
-        <label>Password
+        <label><span data-i18n="common.passwordLabel">Password</span>
           <input name="password" type="password" autocomplete="current-password" required>
         </label>
-        <button type="submit" disabled>Sign in to admin workspace</button>
-        <button type="button" class="portal-link-button" data-show-reset>Forgot your password?</button>
+        <button type="submit" disabled data-i18n="admin.signInBtn">Sign in to workspace</button>
+        <button type="button" class="portal-link-button" data-show-reset data-i18n="common.forgotPassword">Forgot your password?</button>
       </form>
       <form class="auth-form" data-reset-form hidden>
-        <h2>Reset your administrator password</h2>
-        <p class="portal-note">We’ll email a secure reset link to the registered administrator address.</p>
-        <label>Administrator email
+        <h2 data-i18n="reset.heading">Reset your password</h2>
+        <p class="portal-note" data-i18n="admin.resetNote">Administrators can request a reset email; teachers should contact the academy administrator to update credentials.</p>
+        <label><span data-i18n="admin.resetEmailLabel">Account email</span>
           <input name="email" type="email" autocomplete="username" maxlength="254" required>
         </label>
         <div data-reset-captcha></div>
-        <button type="submit" disabled>Send password reset email</button>
-        <button type="button" class="portal-link-button" data-cancel-reset>Back to sign in</button>
+        <button type="submit" disabled data-i18n="reset.sendBtn">Send password reset email</button>
+        <button type="button" class="portal-link-button" data-cancel-reset data-i18n="reset.backBtn">Back to sign in</button>
       </form>
-      <p class="portal-note">Admin access is checked against the protected database role; creating a student account cannot grant it.</p>
+      <p class="portal-note" data-i18n="admin.footerNote">Teachers cannot register or create accounts from the front end. Only the administrator can create teacher accounts inside the backend workspace.</p>
     </section>
   </main>
 
+  <script src="js/site-i18n.js"></script>
   <script src="js/supabase-config.js"></script>
-  <script type="module" src="js/login.js"></script>
+  <script type="module" src="js/login.js?v=20261206a"></script>
 </body>
 </html>
